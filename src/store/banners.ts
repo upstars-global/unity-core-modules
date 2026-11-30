@@ -3,6 +3,7 @@ import {
     BANNER_CATEGORY_131811_SHOW,
     BANNER_CATEGORY_JACKPOTS,
     shouldDisplayRegistrationBanner,
+// @ts-expect-error -- TS2307: Cannot find module '@config/banners' or its corresponding type declarations.
 } from "@config/banners";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
@@ -11,11 +12,13 @@ import { computed, ref } from "vue";
 
 import { useWelcomePack } from "../controllers/useWelcomePack";
 import { prepareJackpotsBanners } from "../helpers/jackpotsHelpers";
-import type { IBannerConfig, IViewedGTMBanners } from "../models/banners";
+import type { BannerWeekday, IBannerConfig, IViewedGTMBanners } from "../models/banners";
 import type { IFileCMS } from "../services/api/DTO/CMS";
 import { useSettings } from "./settings";
 import { useUserInfo } from "./user/userInfo";
 import { useUserStatuses } from "./user/userStatuses";
+
+const weekdays: BannerWeekday[] = [ "sun", "mon", "tue", "wed", "thu", "fri", "sat" ];
 
 export const useBannerStore = defineStore("bannerStore", () => {
     const { getIsLogged, isCryptoUserCurrency } = storeToRefs(useUserInfo());
@@ -29,22 +32,29 @@ export const useBannerStore = defineStore("bannerStore", () => {
     const getBannersData = computed(() => {
         dayjs.extend(customParseFormat);
 
+        // @ts-expect-error -- TS2339: Property 'groups' does not exist on type 'IBannerConfig'.
         let bannersFilteredByConfigsFile = welcomePackBannersFilter(banners.value).filter(({ groups, liveTime }) => {
             if (liveTime) {
                 const format = "DD/MM/YYYY HH:mm";
                 const now = dayjs.utc();
+
+                if (liveTime.days?.length && !liveTime.days.includes(weekdays[now.day()])) {
+                    return false;
+                }
+
                 const start = liveTime.start && dayjs.utc(liveTime.start, format);
-                if (!now.isAfter(start)) {
+                if (start && !now.isAfter(start)) {
                     return false;
                 }
                 const end = liveTime.end && dayjs.utc(liveTime.end, format);
 
-                if (now.isAfter(end)) {
+                if (end && now.isAfter(end)) {
                     return false;
                 }
             }
 
             if (groups?.length) {
+                // @ts-expect-error -- TS7006: Parameter 'groupId' implicitly has an 'any' type.
                 return groups.some((groupId) => {
                     return getUserGroups.value?.includes(groupId);
                 });

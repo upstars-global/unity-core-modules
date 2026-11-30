@@ -1,14 +1,24 @@
 import { type NavigationFailure } from "vue-router";
 
-import ABTestController from "../controllers/ABTest/ABTestController";
 import CoveryController from "../controllers/CoveryController";
 import { log } from "../controllers/Logger";
+import { CloudflareChallengeReason } from "../models/cloudflareChallenge";
 import { IRespIbizaService } from "../models/common";
 import { IUserFormData, IUserInfo } from "../models/user";
 import { EventBus as bus } from "../plugins/EventBus";
 import { useUserInfo } from "../store/user/userInfo";
 import { checkEmail, registerUser, signIn, signOut } from "./api/requests/auth";
-import { changeUserToGroup } from "./user";
+function resolveLoginChallengeReason(customLoginReg?: string): CloudflareChallengeReason {
+    return customLoginReg === "yes"
+        ? CloudflareChallengeReason.Registration
+        : CloudflareChallengeReason.Login;
+}
+
+interface LoginFormData extends IUserFormData {
+    route?: string;
+    challengeReason?: CloudflareChallengeReason;
+    challengeReturnTo?: string;
+}
 
 export async function checkEmailVerify(email: string): Promise<IRespIbizaService> {
     return checkEmail(email);
@@ -33,13 +43,13 @@ interface LogoutDeps {
 
 interface RegistrationDeps {
     loadAuthData: LoadAuthData;
-    enableABReg: boolean;
 }
 
 export function createLoginTwoFactor({ loadAuthData }: LoginTwoFactorDeps) {
     return async function loginTwoFactor(otp: string) {
         try {
             const { toggleUserIsLogged } = useUserInfo();
+            // @ts-expect-error -- TS2353: Object literal may only specify known properties, and 'otp_attempt' does not exist in type 'IUserFormData'.
             const data = await signIn({ otp_attempt: otp });
 
             await loadAuthData();
@@ -55,9 +65,17 @@ export function createLoginTwoFactor({ loadAuthData }: LoginTwoFactorDeps) {
 }
 
 export function createLogin({ loadAuthData, clearFreshChatUser }: LoginDeps) {
-    return async function login(formData: IUserFormData & { route: string }) {
+    return async function login(formData: LoginFormData) {
         try {
-            const { email, password, captcha, route, custom_login_reg } = formData;
+            const {
+                email,
+                password,
+                captcha,
+                route,
+                custom_login_reg,
+                challengeReason,
+                challengeReturnTo,
+            } = formData;
             const { toggleUserIsLogged } = useUserInfo();
             await clearFreshChatUser();
 
@@ -67,6 +85,11 @@ export function createLogin({ loadAuthData, clearFreshChatUser }: LoginDeps) {
                 dfpc: CoveryController.deviceFingerprint(),
                 captcha,
                 custom_login_reg,
+            }, {
+                challengeContext: {
+                    reason: challengeReason || resolveLoginChallengeReason(custom_login_reg),
+                    returnTo: challengeReturnTo,
+                },
             });
 
             await loadAuthData({ route });
@@ -94,7 +117,7 @@ export function createLogout({ clearFreshChatUser, resetAuthData }: LogoutDeps) 
     };
 }
 
-export function createRegistration({ loadAuthData, enableABReg }: RegistrationDeps) {
+export function createRegistration({ loadAuthData }: RegistrationDeps) {
     // @ts-expect-error arameter 'registrationData' implicitly has an 'any' type.
     return async function registration(registrationData) {
         if (registrationData.user) {
@@ -105,11 +128,8 @@ export function createRegistration({ loadAuthData, enableABReg }: RegistrationDe
             const data = await registerUser(registrationData);
             const { setUserData, toggleUserIsLogged } = useUserInfo();
 
+            // @ts-expect-error -- TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Partial<IUserData>'.
             setUserData(data);
-
-            if (enableABReg) {
-                await changeUserToGroup(ABTestController.groupById);
-            }
 
             await loadAuthData();
             toggleUserIsLogged(true);

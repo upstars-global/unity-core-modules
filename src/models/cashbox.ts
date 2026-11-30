@@ -1,7 +1,3 @@
-import type { Currencies } from "./enums/currencies";
-
-export type ICoinspaidAddresses = Record<Currencies, string>;
-
 export type CurrencyCode =
     "EUR" | "USD" | "GBP" | "CAD" | "AUD" | "NZD" | "BRL" | "NOK" |
     "JPY" | "BTC" | "LTC" | "ETH" | "BCH" | "DOG" | "USDT";
@@ -20,7 +16,10 @@ export type CurrencyConfig = {
 
 export type PaymentType = "deposit" | "cashout";
 
-export type CurrencyData = Record<CurrencyCode, CurrencyConfig>;
+export type CurrencyData = {
+  default: Partial<Record<CurrencyCode, CurrencyConfig>>;
+  [key: string]: Partial<Record<CurrencyCode, Partial<CurrencyConfig>>>;
+};
 
 export interface IPaymentHistoryPayload {
   page_size?: number,

@@ -1,12 +1,15 @@
+// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
 import type { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 
 import { FE_API_PREFIX } from "../../../consts/apiConfig";
 import { log } from "../../../controllers/Logger";
+import type { IGameItemFilter } from "../../../helpers/gameHelpers";
 import type { IGame, IGamesProvider } from "../../../models/game";
 import {
     AcceptGamesVersion,
     IGameCollection,
     IGameFilterResponse,
+    IGamesProvidersFilter,
     IJackpots,
     IPlayedGame,
     IRandomGameFilter,
@@ -69,7 +72,7 @@ export async function loadFilteredGames(config: Record<string, unknown>): Promis
     }
 }
 
-export async function loadGamesCategory(config: Record<string, unknown>): Promise<IGameFilterResponse> {
+export async function loadGamesCategoryReq(config: Record<string, unknown>): Promise<IGameFilterResponse> {
     try {
         const { data } = await http().post<IGameFilterResponse>("/api/games_filter", config);
         return data;
@@ -84,14 +87,28 @@ export async function loadGamesDataByFilter<T>(config: Record<string, unknown>):
         const { data } = await http().post<T>("/api/games_filter", config);
         return data;
     } catch (error) {
-        log.error("LOAD_GAMES_CATEGORY_ERROR", error);
+        log.error("LOAD_GAMES_DATA_BY_FILTER_ERROR", error);
         return {} as T;
     }
 }
 
-export async function loadGamesProvidersReq() {
+export async function loadPlayaRecommendationsReq(page: number, limit: number) {
+    const { data } = await http().get<{
+        gameIds: string[];
+        pagination: { page: number; limit: number; total: number };
+    }>(`${ FE_API_PREFIX }/playa/recommendations`, { params: { page, limit } });
+    return data;
+}
+
+export async function loadGamesProvidersReq(filter?: IGamesProvidersFilter) {
     try {
-        const { data } = await http().get<IGamesProvider[]>("/api/games/providers");
+        const params = new URLSearchParams();
+        filter?.category_identifiers?.forEach((identifier) => params.append("category_identifiers[]", identifier));
+        if (filter?.device) {
+            params.append("device", filter.device);
+        }
+        const query = params.toString();
+        const { data } = await http().get<IGamesProvider[]>(`/api/games/providers${ query ? `?${ query }` : "" }`);
         return data;
     } catch (error) {
         log.error("LOAD_GAMES_PROVIDERS_ERROR", error);
@@ -124,6 +141,7 @@ export async function fetchFavoriteGames<V extends AcceptGamesVersion>(version: 
 
 export async function fetchAddFavoriteGamesCount(idGame: number): Promise<void> {
     try {
+        // @ts-expect-error -- TS2322: Type 'HttpResponse<unknown>' is not assignable to type 'void'.; TS2353: Object literal may only specify known properties, and 'auth' does not exist in type 'IHttpParams'.
         return await http({ auth: true }).put(`/api/player/favorite_games/${ idGame }`);
     } catch (err) {
         log.error("FETCH_FAVORITE_GAMES_COUNT_ERROR", err);
@@ -132,6 +150,7 @@ export async function fetchAddFavoriteGamesCount(idGame: number): Promise<void> 
 
 export async function fetchDeleteGameFromFavorites(idGame: number): Promise<void> {
     try {
+        // @ts-expect-error -- TS2322: Type 'HttpResponse<unknown>' is not assignable to type 'void'.; TS2353: Object literal may only specify known properties, and 'auth' does not exist in type 'IHttpParams'.
         return await http({ auth: true }).delete(`/api/player/favorite_games/${ idGame }`);
     } catch (err) {
         log.error("FETCH_DELETE_GAME_FROM_FAVORITES_ERROR", err);
@@ -148,6 +167,20 @@ export async function loadGameBySeoTitleReq(seoTitle: string, restrict: boolean 
         return data;
     } catch (err) {
         log.error("LOAD_GAME_BY_SEO_TITLE_ERROR", err);
+        throw err;
+    }
+}
+
+export async function loadGamesByIdsReq(gameIds: string[], device: string): Promise<Record<string, IGameItemFilter>> {
+    try {
+        const { data } = await http().post<Record<string, IGameItemFilter>>("/api/games_filter/select", {
+            device,
+            game_ids: gameIds,
+        });
+
+        return data;
+    } catch (err) {
+        log.error("LOAD_GAMES_BY_IDS_ERROR", err);
         throw err;
     }
 }

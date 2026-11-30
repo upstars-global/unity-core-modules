@@ -1,11 +1,11 @@
 import { FE_API_PREFIX } from "../../../consts/apiConfig";
 import { log } from "../../../controllers/Logger";
 import { type CurrencyData } from "../../../models/cashbox";
-import { type IStagByReferName, type ISurveyConfig } from "../../../models/configs";
-import { type IBettingConfig } from "../../../models/configs";
+import {IGameSearchMetaTagsConfig, type IStagByReferName, type ISurveyConfig} from "../../../models/configs";
+import { type IBettingConfig, type IGamesAliasesConfig } from "../../../models/configs";
 import { type IEnabledGames } from "../../../models/game";
 import { type LimitsDepositConfigData } from "../../../models/limitsDepositConfig";
-import { type MainWidgetItem } from "../../../models/mainWidget";
+import { type IMainWidgetConfig } from "../../../models/mainWidget";
 import { type IProvidersList } from "../../../models/providers";
 import { type UserGroup } from "../../../models/user";
 import { type IVipManager } from "../../../models/vipManagers";
@@ -70,7 +70,7 @@ const loadAdditionalDepositGiftsConfigReq = () => loadConfig(
     `${ FE_API_PREFIX }/config/additional-gifts`,
     "LOAD_ADDITIONAL_DEPOSIT_GIFTS_CONFIG_ERROR",
 );
-const loadMainWidgetConfigReq = () => loadConfig<{ widgets?: MainWidgetItem[] }>(
+const loadMainWidgetConfigReq = () => loadConfig<Partial<IMainWidgetConfig>>(
     `${ FE_API_PREFIX }/config/main-widget-config`,
     "LOAD_MAIN_WIDGET_CONFIG_ERROR",
 );
@@ -106,6 +106,15 @@ const loadWelcomeOfferConfigReq = () => loadConfig<IWelcomeOfferConfigDTO>(
     `${ FE_API_PREFIX }/config/welcome-offer-config`,
     "LOAD_WELCOME_OFFER_CONFIG_ERROR",
 );
+const loadGamesAliasesConfigReq = () => loadConfig<IGamesAliasesConfig>(
+    `${ FE_API_PREFIX }/config/games-aliases-config`,
+    "LOAD_GAMES_ALIASES_CONFIG_ERROR",
+);
+
+const loadGamesSearchMetaTagsConfigReq = () => loadConfig<IGameSearchMetaTagsConfig>(
+    `${ FE_API_PREFIX }/config/search-meta-tags`,
+    "LOAD_GAMES_SEARCH_META_TAGS_ERROR",
+);
 
 export {
     loadAdditionalDepositGiftsConfigReq,
@@ -118,6 +127,8 @@ export {
     loadEnabledGamesConfigReq,
     loadExcludedPromoStagsReq,
     loadFooterPaymentsConfigReq,
+    loadGamesAliasesConfigReq,
+    loadGamesSearchMetaTagsConfigReq,
     loadLimitsDepositConfigReq,
     loadMainWidgetConfigReq,
     loadManagersConfigReq,
@@ -127,5 +138,4 @@ export {
     loadSurveyConfigReq,
     loadVipAdventuresConfigReq,
     loadVipProgramConfigReq,
-    loadWelcomeOfferConfigReq,
-};
+    loadWelcomeOfferConfigReq};

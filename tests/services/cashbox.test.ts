@@ -11,8 +11,8 @@ import * as playerRequests from "../../src/services/api/requests/player";
 import { useCashBoxService } from "../../src/services/cashbox";
 import * as paymentsApiModule from "../../src/services/paymentsAPI";
 import * as userBalanceModule from "../../src/services/userBalance";
-import { useCashboxStore } from "../../src/store/cashboxStore";
 import * as cashboxStoreModule from "../../src/store/cashboxStore";
+import { useCashboxStore } from "../../src/store/cashboxStore";
 
 
 const PAYMENT_HIDE = "test_hide_payment";
@@ -94,14 +94,13 @@ const playerPaymentTemplate: IPlayerPayment = {
     recallable: false,
     created_at: "2024-08-19T14:02:27.597Z",
     finished_at: "2024-08-23T14:20:27.514Z",
-    system_name: "coinspaid",
+    system_name: "cpp",
     state: IPlayerPaymentState.pending,
-    brand: "coinspaid",
+    brand: "cpp",
     success: false,
 };
 
 vi.mock("@config/cashbox", () => ({
-    getTargetWallets: vi.fn((items: IUserAccount[]) => items.map((item) => item.currency)),
     srcPaymentImage: vi.fn((item) => item),
 }));
 vi.mock("../../src/plugins/EventBus", () => ({
@@ -157,7 +156,6 @@ describe("useCashBoxService", () => {
         beforeEach(() => {
             vi.resetAllMocks();
             vi.spyOn(cashboxStoreModule, "useCashboxStore").mockReturnValue({
-                coinspaidAddresses: ref([]),
                 paymentHistory: ref([]),
                 historyDeposits: ref([]),
                 historyPayouts: ref([]),
@@ -263,47 +261,11 @@ describe("useCashBoxService", () => {
         });
     });
 
-    /* describe("loadUserCoinspaidAddresses", () => {
-        beforeEach(async () => {
-            vi.resetModules();
-            vi.doMock("../../src/store/cashboxStore", () => ({
-                useCashboxStore: vi.fn(() => ({
-                    coinspaidAddresses: ref([]),
-                    paymentHistory: ref([]),
-                    historyDeposits: ref([]),
-                    historyPayouts: ref([]),
-                    paymentSystems: ref([]),
-                    payoutSystems: ref(),
-                })),
-            }));
-        });
-        it("retrieves coinspaid addresses correctly", async () => {
-            const { useCashBoxService } = await import("../../src/services/cashbox");
-
-            const coinspaidAddressesMock = {methodFields: [{ address: "address1" }, { address: "address2" }]};
-            const getMethodFieldsMock = vi.fn(() => Promise.resolve(coinspaidAddressesMock));
-
-            vi.spyOn(paymentsApiModule, "usePaymentsAPI").mockReturnValue({
-                getPaymentMethodFields: getMethodFieldsMock,
-                getPaymentMethods: vi.fn(() => Promise.resolve(depositMethodMock)),
-                resetCache: vi.fn(),
-                isExistPaymentsAPI: vi.fn(() => true),
-            });
-
-            const service = useCashBoxService();
-            const addresses = await service.loadUserCoinspaidAddresses();
-
-            expect(getMethodFieldsMock).toHaveBeenCalled();
-            expect(addresses).toEqual(coinspaidAddressesMock);
-        });
-    });*/
-
     describe("removeWithdrawRequestById", () => {
         beforeEach(async () => {
             vi.resetModules();
             vi.clearAllMocks();
             vi.spyOn(cashboxStoreModule, "useCashboxStore").mockReturnValue({
-                coinspaidAddresses: ref([]),
                 paymentHistory: ref([]),
                 historyDeposits: ref([]),
                 historyPayouts: ref([]),

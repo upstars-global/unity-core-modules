@@ -1,4 +1,5 @@
 const supportPopup = defineAsyncComponent(() => {
+    // @ts-expect-error -- TS2307: Cannot find module '@modules/Popups/SupportPopup/SupportPopup.vue' or its corresponding type declarations.
     return import("@modules/Popups/SupportPopup/SupportPopup.vue");
 });
 

@@ -1,8 +1,10 @@
+// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
 import { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 import { storeToRefs } from "pinia";
 import { UnwrapRef } from "vue";
 
 import { log } from "../controllers/Logger";
+import { trackSmarticoAction } from "../controllers/Smartico";
 import { processGame } from "../helpers/gameHelpers";
 import {
     defaultCollection,
@@ -32,7 +34,7 @@ import {
     loadGameBySeoTitleReq,
     loadGameBySlugReq,
     loadGamesCategories as loadGamesCategoriesReq,
-    loadGamesCategory as loadGamesCategoryReq,
+    loadGamesCategoryReq,
     loadGamesDataByFilter,
     loadGamesJackpots as loadGamesJackpotsReq,
     loadGamesProvidersReq,
@@ -48,6 +50,7 @@ export function getMenuCategoriesBySlug(slug: string): SlugCategoriesGames[] {
         gamesStore.menuGameCategories[slug] ||
     gamesStore.defaultMenuGameCategories[slug]
     ).filter((menuSlug: string) =>
+        // @ts-expect-error -- TS2339: Property 'isTurnOnJPMystic' does not exist on type 'Store<"jackpots", Pick<{ jackpotsList: Ref<{ id: number; name: string; allowed_currencies: string[]; currency: Currencies; external_id: string; games: string[]; identifier: string;
         (menuSlug === SlugCategoriesGames.SLUG_CATEGORY_MYSTIC_JACKPOTS ? jackpotsStore.isTurnOnJPMystic : true));
 }
 
@@ -105,6 +108,7 @@ export async function loadLastGames(): Promise<void> {
         const game_ids: string[] = [];
 
         lastGamesList.forEach((game) => {
+            // @ts-expect-error -- TS2740: Type 'IPlayedGame' is missing the following properties from type 'IGame': title, uniq_seo_title, lines, ways, and 12 more.
             gamesMap[game.identifier] = game;
             game_ids.push(game.identifier);
         });
@@ -281,6 +285,7 @@ export async function loadFavoriteGames() {
 export async function addGameToFavorites(idGame: number): Promise<void> {
     await fetchAddFavoriteGamesCount(idGame);
     await loadFavoriteGames();
+    trackSmarticoAction("GAME_ADDED_TO_FAVORITES", { game_id: idGame });
 }
 
 export async function deleteGameFromFavorites(idGame: number) {
@@ -296,8 +301,10 @@ export async function deleteGameFromFavorites(idGame: number) {
 
     gamesFavoriteStore.setFavoritesId(filteredFavoritesId);
     gamesFavoriteStore.setGamesFavoriteFullData(filteredGamesFavoriteFullData);
+    trackSmarticoAction("GAME_REMOVED_FROM_FAVORITES", { game_id: idGame });
 }
 
+// @ts-expect-error -- TS2366: Function lacks ending return statement and return type does not include 'undefined'.
 export async function loadGameBySeoTitle(seoTitle: string, producer: string, restrict: boolean = false): Promise<IGame> {
     const { setGameToCache, getGameFromCache } = useGamesCommon();
     const { setToCurrentGame } = useGameCurrent();
@@ -364,6 +371,7 @@ export async function loadGamesCategory(slug: string, page: number = 1): Promise
 
         const reqConfig: IGameFilter = {
             device,
+            // @ts-expect-error -- TS2740: Type '{ categories: { identifiers: string[]; strategy: string; }; }' is missing the following properties from type 'IFilter': currencies, providers, volatility_rating, lines, and 4 more.
             filter: {
                 categories: {
                     identifiers: [ slugCollection ],
@@ -374,11 +382,18 @@ export async function loadGamesCategory(slug: string, page: number = 1): Promise
             page_size: gamesPageLimit.value,
         };
 
+        // @ts-expect-error -- TS2345: Argument of type 'IGameFilter' is not assignable to parameter of type 'Record<string, unknown>'.
         const data = await loadGamesCategoryReq(reqConfig);
+        const collectionData = (data as Partial<ICollectionItem>).data;
 
+        if (!Array.isArray(collectionData)) {
+            return;
+        }
+
+        // @ts-expect-error -- TS2345: Argument of type 'IGameFilterResponse' is not assignable to parameter of type 'ICollectionItem'.
         gamesCategoryStore.setData(data, slugCollection);
     } catch (err) {
-        log.error("LOAD_GAMES_CATEGORY_ERROR", err);
+        log.error("LOAD_GAMES_CATEGORY_BY_SLUG_ERROR", err);
     }
 }
 

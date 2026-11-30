@@ -1,10 +1,11 @@
 import { isExistData } from "../helpers/isExistData";
+import type { MainWidgetItem } from "../models/mainWidget";
 import { useCommon } from "../store/common";
 import { useConfigStore } from "../store/configStore";
 import {
     loadBettingConfigReq,
     loadCurrencyConfigReq,
-    loadExcludedPromoStagsReq,
+    loadExcludedPromoStagsReq, loadGamesSearchMetaTagsConfigReq,
     loadLimitsDepositConfigReq,
     loadMainWidgetConfigReq, loadVipProgramConfigReq,
     loadWelcomeOfferConfigReq,
@@ -62,7 +63,8 @@ export async function loadMainWidgetConfig() {
     const response = await loadMainWidgetConfigReq();
 
     if (response?.widgets) {
-        commonStore.setMainWidgetConfig(response.widgets);
+        commonStore.setMainWidgetConfig(response.widgets as MainWidgetItem[]);
+        commonStore.setMainWidgetFullConfig({ ...response, widgets: response.widgets });
     }
 }
 
@@ -104,5 +106,19 @@ export async function loadWelcomeOfferConfig() {
 
     if (config) {
         configStore.setWelcomeOfferConfig(config);
+    }
+}
+
+export async function loadSearchMetaTagsConfig() {
+    const configStore = useConfigStore();
+
+    if (isExistData(configStore.searchMetaTagsConfig)) {
+        return;
+    }
+
+    const config = await loadGamesSearchMetaTagsConfigReq();
+
+    if (config) {
+        configStore.setSearchMetaTagsConfig(config);
     }
 }

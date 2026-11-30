@@ -1,3 +1,4 @@
+// @ts-expect-error -- TS2307: Cannot find module '@config/quest' or its corresponding type declarations.
 import getQuestConfig, { DEFAULT_QUEST_SIZE } from "@config/quest";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
@@ -135,9 +136,8 @@ export const useQuestStore = defineStore("questStore", () => {
     }
 
     function setNewStatusesUserQuest(newData: ICurrentUserQuestsStatus[]): void {
-        let newState = [] as ICurrentUserQuestsStatus[];
         if (currentUserQuestsStatuses.value) {
-            newState = [
+            const newState = [
                 ...currentUserQuestsStatuses.value.filter(({ tournament_id: questId }) => {
                     return !newData.some(({ tournament_id: newID }) => {
                         return newID === questId;

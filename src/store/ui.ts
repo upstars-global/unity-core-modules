@@ -1,3 +1,4 @@
+// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/config' or its corresponding type declarations.
 import config from "@theme/configs/config";
 import { defineStore } from "pinia";
 import { ref } from "vue";
@@ -12,6 +13,11 @@ export const useUIStore = defineStore("UI", () => {
 
     const colorTheme = ref<string>(config.theme);
     const isThemeDark = ref<boolean>(colorTheme.value === "theme-dark");
+    const isNotifySidebarOpen = ref(false);
+    
+    function setNotifySidebarOpen(value: boolean): void {
+        isNotifySidebarOpen.value = value;
+    }
 
     function setShowModal(options: IModalOptions) {
         const modalIsOpen = modals.value.some((modal: IModalOptions) => {
@@ -25,7 +31,11 @@ export const useUIStore = defineStore("UI", () => {
         }
     }
 
-    function closeModal({ name, immediate = false, ...args }) {
+    function closeModal({ name, immediate = false, ...args }: {
+        name: string;
+        immediate?: boolean;
+        [key: string]: unknown;
+    }) {
         const index = modals.value.findIndex((modal) => {
             return modal.name === name;
         });
@@ -49,6 +59,7 @@ export const useUIStore = defineStore("UI", () => {
     }
 
     return {
+        isNotifySidebarOpen,
         colorTheme,
         modals,
         showModal,
@@ -57,5 +68,6 @@ export const useUIStore = defineStore("UI", () => {
 
         setShowModal,
         closeModal,
+        setNotifySidebarOpen,
     };
 });

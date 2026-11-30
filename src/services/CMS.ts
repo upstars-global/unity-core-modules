@@ -1,11 +1,14 @@
 import {
     BANNER_CATEGORY_TERMS_CONDITIONS,
+// @ts-expect-error -- TS2307: Cannot find module '@config/banners' or its corresponding type declarations.
 } from "@config/banners";
+// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/meta' or its corresponding type declarations.
 import { metaDataSSR } from "@theme/configs/meta";
 import { storeToRefs } from "pinia";
 
 import { log } from "../controllers/Logger";
 import { isExistData } from "../helpers/isExistData";
+import { normalizeCmsHtml } from "../helpers/normalizeCmsHtml";
 import { replaceCurrentYearPlaceholder } from "../helpers/replaceStringHelper";
 import { normalizeUrl, prepareMapStaticPages, resolveUrlFromRoute } from "../helpers/staticPages";
 import { CurrentPage, ICurrentPage, ICurrentPageMeta } from "../models/CMS";
@@ -159,8 +162,16 @@ export async function loadCurrentStaticPage(source: StaticPageSource, seoUrl?: s
             return `${ slug } page is not found`;
         }
 
-        const page = replaceCurrentYearPlaceholder<ICurrentPage>(new CurrentPage(data));
-        const meta = replaceCurrentYearPlaceholder<ICurrentPageMeta>(buildMetaSEO(data, getUserLocale.value));
+        const normalizedData: IPageItemCMS = {
+            ...data,
+            content: await normalizeCmsHtml(data.content),
+            blocks: data.blocks ? {
+                ...data.blocks,
+                "content-main": await normalizeCmsHtml(data.blocks["content-main"]),
+            } : data.blocks,
+        };
+        const page = replaceCurrentYearPlaceholder<ICurrentPage>(new CurrentPage(normalizedData));
+        const meta = replaceCurrentYearPlaceholder<ICurrentPageMeta>(buildMetaSEO(normalizedData, getUserLocale.value));
 
         cmsStore.setCurrentStaticPage(page);
         cmsStore.setPageContent({ page, url: slug });

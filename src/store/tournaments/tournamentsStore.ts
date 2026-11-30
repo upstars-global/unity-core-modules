@@ -6,11 +6,20 @@ import { isAchievement } from "../../helpers/achievementHelpers";
 import { parseJson } from "../../helpers/parseJson";
 import { promoFilterAndSettings, statusForTournament } from "../../helpers/promoHelpers";
 import { isQuest } from "../../helpers/questHelpers";
+import { sanitizeUserTourStatuses } from "../../helpers/tournaments";
 import { PromoType } from "../../models/enums/tournaments";
 import type { ISnippetItemCMS } from "../../services/api/DTO/CMS";
 import type { IPlayersList, ITournament, ITournamentsList } from "../../services/api/DTO/tournamentsDTO";
+import { loadBatchTournamentStatusesReq } from "../../services/api/requests/tournaments";
 import { useBannerStore } from "../banners";
 import { useCMS } from "../CMS";
+import { useUserStatuses } from "../user/userStatuses";
+
+type CustomTournament = ITournament & {
+    custom: true;
+    status: ReturnType<typeof statusForTournament>;
+    type: PromoType.TOURNAMENT;
+};
 
 export const useTournamentsStore = defineStore("tournamentsStore", () => {
     const currentTournament = ref<Partial<ITournament> | null>(null);
@@ -20,6 +29,7 @@ export const useTournamentsStore = defineStore("tournamentsStore", () => {
     const userTournaments = ref<ITournamentsList>([]);
     const { snippets } = storeToRefs(useCMS());
     const { banners } = storeToRefs(useBannerStore());
+    const { getUserGroups } = storeToRefs(useUserStatuses());
 
     const getAllTournamentsOnlyUser = computed(() => {
         return promoFilterAndSettings(tournamentsList.value, PromoType.TOURNAMENT);
@@ -34,24 +44,32 @@ export const useTournamentsStore = defineStore("tournamentsStore", () => {
 
     const getCustomTournamentsList = computed(() => {
         try {
-            const tournaments = snippets.value
-                .filter((snippet: ISnippetItemCMS) => {
-                    return snippet.categories.includes("tournament");
-                })
-                .map(({ content }) => {
-                    return parseJson(content, "PARSE_TOURNAMENT_ITEM_ERROR");
-                });
-
-            return tournaments.map((tour: ITournament) => {
-                if (tour) {
-                    return {
-                        ...tour,
-                        custom: true,
-                        status: statusForTournament(tour),
-                        type: PromoType.TOURNAMENT,
-                    };
+            const userGroups = new Set(getUserGroups.value);
+            return snippets.value.reduce<CustomTournament[]>((result, snippet: ISnippetItemCMS) => {
+                if (!snippet.categories.includes("tournament")) {
+                    return result;
                 }
-            });
+
+                const tournament = parseJson(
+                    snippet.content,
+                    "PARSE_TOURNAMENT_ITEM_ERROR",
+                    snippet.id,
+                ) as ITournament | undefined;
+
+                if (
+                    tournament &&
+                    (!tournament.group_ids?.length || tournament.group_ids.some((groupId) => userGroups.has(groupId)))
+                ) {
+                    result.push({
+                        ...tournament,
+                        custom: true,
+                        status: statusForTournament(tournament),
+                        type: PromoType.TOURNAMENT,
+                    });
+                }
+
+                return result;
+            }, []);
         } catch (error) {
             log.error("GET_CUSTOM_TOURNAMENTS_LIST_ERROR", error);
             return [];
@@ -166,6 +184,27 @@ export const useTournamentsStore = defineStore("tournamentsStore", () => {
         userTournaments.value[indexTourForUpdate].top_players[indexUserForUpdate] = newStatus;
     }
 
+    async function fetchStatuses(ids: number[]): Promise<void> {
+        if (ids.length === 0) {
+            return;
+        }
+
+        try {
+            const hasUserTourStatuses = Boolean(currentUserTournamentsStatuses.value.length);
+
+            const statusesMap = await loadBatchTournamentStatusesReq(ids);
+            const statuses = ids.map((id) => statusesMap[id]).filter(Boolean);
+
+            const newStatuses = hasUserTourStatuses ?
+                sanitizeUserTourStatuses(currentUserTournamentsStatuses.value, statuses) :
+                statuses;
+
+            setCurrentUserTournamentsStatuses(newStatuses);
+        } catch (error) {
+            log.error("FETCH_TOURNAMENT_STATUSES_ERROR", error);
+        }
+    }
+
     return {
         currentTournament,
         currentUserTournamentsStatuses,
@@ -192,5 +231,6 @@ export const useTournamentsStore = defineStore("tournamentsStore", () => {
         setRecentTournaments,
         clearTournamentUserData,
         updateUserTournament,
+        fetchStatuses,
     };
 });

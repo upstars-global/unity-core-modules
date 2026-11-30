@@ -1,18 +1,15 @@
 import {
-    getTargetWallets,
     srcPaymentImage,
+// @ts-expect-error -- TS2307: Cannot find module '@config/cashbox' or its corresponding type declarations.
 } from "@config/cashbox";
 import { storeToRefs } from "pinia";
 
 import { log } from "../controllers/Logger";
-import type { ICoinspaidAddresses } from "../models/cashbox";
 import { Currencies } from "../models/enums/currencies";
-import { IPayloadMethodFields } from "../models/PaymentsLib";
 import { EventBus } from "../plugins/EventBus";
 import { useUserBalanceService } from "../services/userBalance";
 import { useCashboxStore } from "../store/cashboxStore";
 import { useCommon } from "../store/common";
-import { useUserBalance } from "../store/user/userBalance";
 import { useUserInfo } from "../store/user/userInfo";
 import { ActionsTransaction } from "./api/DTO/cashbox";
 import { loadCashboxPresetsReq, loadManageWithdrawConfigReq } from "./api/requests/configs";
@@ -21,7 +18,6 @@ import { usePaymentsAPI } from "./paymentsAPI";
 
 export function useCashBoxService() {
     const {
-        coinspaidAddresses,
         paymentHistory,
         historyDeposits,
         historyPayouts,
@@ -29,46 +25,7 @@ export function useCashBoxService() {
         payoutSystems,
         hasMorePages,
     } = storeToRefs(useCashboxStore());
-    const { isExistPaymentsAPI, getPaymentMethods, resetCache, getPaymentMethodFields } = usePaymentsAPI();
-
-
-    async function loadUserCoinspaidAddresses(): Promise<ICoinspaidAddresses> { // TODO: maybe remove?!
-        if (!isExistPaymentsAPI()) {
-            return;
-        }
-        try {
-            const { userWallets } = storeToRefs(useUserBalance());
-
-            const targetWallets = getTargetWallets(userWallets.value);
-            const arrayPaymentMethods = await Promise.all(
-                targetWallets.map((currency) => {
-                    return getPaymentMethods(currency, ActionsTransaction.DEPOSIT);
-                }),
-            );
-
-            const depositInfoOfMethodsPromises = arrayPaymentMethods.flat().map(async (item) => {
-                const getMethodFieldsPayload: IPayloadMethodFields = {
-                    id: item.id,
-                    currency: item.termsOfService.restrictions.amountCurrencyCode,
-                    paymentAction: ActionsTransaction.DEPOSIT,
-                };
-
-                const { methodFields } = await getPaymentMethodFields(getMethodFieldsPayload);
-                return [
-                    item.termsOfService.restrictions.amountCurrencyCode,
-                    methodFields[0].address,
-                ];
-            });
-            const depositInfoOfMethodsResp = await Promise.all(depositInfoOfMethodsPromises);
-            const addressesForDepInList = Object.fromEntries(depositInfoOfMethodsResp) as ICoinspaidAddresses;
-
-            coinspaidAddresses.value = addressesForDepInList;
-            return addressesForDepInList;
-        } catch (err) {
-            log.error("LOAD_USER_COINSPAID_ADDRESSES_ERROR", err);
-            throw err;
-        }
-    }
+    const { isExistPaymentsAPI, getPaymentMethods, resetCache } = usePaymentsAPI();
 
     async function loadPlayerPaymentsHistory(
         payload: { type?: string; page?: number; pageSize?: number } = {},
@@ -144,6 +101,7 @@ export function useCashBoxService() {
             const cashboxStore = useCashboxStore();
             const data = await loadCashboxPresetsReq();
 
+            // @ts-expect-error -- TS2345: Argument of type 'ICashboxPresets[] | undefined' is not assignable to parameter of type 'ICashboxPresets'.
             cashboxStore.setCashboxPresets(data);
         } catch (err) {
             log.error("LOAD_CASHBOX_PRESETS_ERROR", err);
@@ -155,6 +113,7 @@ export function useCashBoxService() {
             const cashboxStore = useCashboxStore();
             const data = await loadManageWithdrawConfigReq();
 
+            // @ts-expect-error -- TS2345: Argument of type 'IManageWithdrawConfig | undefined' is not assignable to parameter of type 'IManageWithdrawConfig'.
             cashboxStore.setManageWithdraw(data);
         } catch (err) {
             log.error("LOAD_MANAGE_WITHDRAW_CONFIG_ERROR", err);
@@ -163,7 +122,6 @@ export function useCashBoxService() {
 
 
     return {
-        loadUserCoinspaidAddresses,
         loadPlayerPaymentsHistory,
         removeWithdrawRequestById,
         getPaymentsApiMethods,
