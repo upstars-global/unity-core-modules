@@ -1,3 +1,10 @@
+## [1.130.0](https://github.com/upstars-global/unity-core-modules/compare/v1.129.0...v1.130.0) (2026-11-30)
+
+### 🚀 Features
+
+* **UN-3427:** add Sports Advent widget type ([#430](https://github.com/upstars-global/unity-core-modules/issues/430))
+ ([3c8d448](https://github.com/upstars-global/unity-core-modules/commit/3c8d448ef6692b766030d340d702eafe56f30dfd))
+
 ## [1.129.0](https://github.com/upstars-global/unity-core-modules/compare/v1.128.0...v1.129.0) (2026-11-26)
 
 ### 🚀 Features
