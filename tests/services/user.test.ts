@@ -2,11 +2,14 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { computed, reactive, ref } from "vue";
 
+import { log } from "../../src/controllers/Logger";
 import type { IPlayerFieldsInfo } from "../../src/models/common";
 import { EnumFormFields } from "../../src/models/common";
+import type { IUserStatus } from "../../src/models/user";
 import * as playerRequests from "../../src/services/api/requests/player";
 import { updateLocale } from "../../src/services/localization";
 import {
+    changeUserToGroup,
     checkUserState,
     loadPlayerFieldsInfo,
     loadUserProfile,
@@ -40,7 +43,7 @@ const defaultUser = () => ({
 const userInfoRef = ref(defaultUser());
 const freshchatRestoreIdLoaded = ref(true);
 const freshchatRestoreId = ref("");
-let userGroups: number[] = [];
+let userStatuses: IUserStatus[] = [];
 
 vi.mock("../../src/store/user/userInfo", () => ({
     useUserInfo: vi.fn(() => ({
@@ -55,7 +58,8 @@ vi.mock("../../src/store/user/userInfo", () => ({
 vi.mock("../../src/store/user/userStatuses", () => ({
     useUserStatuses: vi.fn(() =>
         reactive({
-            getUserGroups: computed(() => userGroups),
+            getUserGroups: computed(() => userStatuses.map(({ id }) => Number(id) || id)),
+            getUserStatuses: computed(() => userStatuses),
             changeUserToGroup: changeUserToGroupMock,
         }),
     ),
@@ -105,7 +109,7 @@ describe("user service helpers", () => {
     beforeEach(() => {
         setActivePinia(createPinia());
         vi.clearAllMocks();
-        userGroups = [];
+        userStatuses = [];
         userInfoRef.value = defaultUser();
         freshchatRestoreIdLoaded.value = true;
         freshchatRestoreId.value = "";
@@ -113,6 +117,51 @@ describe("user service helpers", () => {
         getFieldsTypeMock.mockReset();
         vi.mocked(playerRequests.loadPlayerFieldsInfoRequest).mockResolvedValue(undefined as unknown as IPlayerFieldsInfo);
         vi.mocked(playerRequests.sendUserDataReq).mockResolvedValue({ status: 200 } as never);
+    });
+
+    describe("changeUserToGroup", () => {
+        it.each([ [ 1401, "1401" ], [ "1401", 1401 ] ])("does not add %j when %j is already in the profile", async (addId, currentId) => {
+            userStatuses = [ { id: currentId, name: "PWA" } ];
+
+            await changeUserToGroup(addId);
+
+            expect(useUserInfoMock.addUserGroup).not.toHaveBeenCalled();
+            expect(playerRequests.changePlayerGroup).not.toHaveBeenCalled();
+        });
+
+        it.each([ 1401, "1401" ])("replaces a group from the profile using %j for removal", async (removeId) => {
+            userStatuses = [ { id: "1401", name: "PWA" } ];
+
+            await changeUserToGroup("pick:next", removeId);
+
+            expect(useUserInfoMock.addUserGroup).toHaveBeenCalledExactlyOnceWith({ id: "pick:next", name: "pick:next" });
+            expect(useUserInfoMock.removeUserGroup).toHaveBeenCalledExactlyOnceWith({ id: removeId, name: removeId });
+            expect(playerRequests.changePlayerGroup).toHaveBeenCalledExactlyOnceWith("pick:next", removeId);
+        });
+
+        it("skips a swap between number and string forms of the same group", async () => {
+            userStatuses = [ { id: "1401", name: "PWA" } ];
+
+            await changeUserToGroup("1401", 1401);
+
+            expect(log.error).toHaveBeenCalledWith("CHANGE_PLAYER_GROUP_SAME_PARAMS", {
+                groupForAdding: "1401",
+                groupForRemoving: "1401",
+            });
+            expect(useUserInfoMock.addUserGroup).not.toHaveBeenCalled();
+            expect(useUserInfoMock.removeUserGroup).not.toHaveBeenCalled();
+            expect(playerRequests.changePlayerGroup).not.toHaveBeenCalled();
+        });
+
+        it("adds a missing group passed as a string", async () => {
+            userStatuses = [ { id: "pick:current", name: "Current gift" } ];
+
+            await changeUserToGroup("1401");
+
+            expect(useUserInfoMock.addUserGroup).toHaveBeenCalledExactlyOnceWith({ id: "1401", name: "1401" });
+            expect(useUserInfoMock.removeUserGroup).not.toHaveBeenCalled();
+            expect(playerRequests.changePlayerGroup).toHaveBeenCalledExactlyOnceWith("1401", null);
+        });
     });
 
     describe("loadPlayerFieldsInfo", () => {

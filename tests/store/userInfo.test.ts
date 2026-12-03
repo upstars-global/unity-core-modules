@@ -72,18 +72,21 @@ describe("useUserInfo store", () => {
         expect(store.isCryptoUserCurrency).toBe(true);
     });
 
-    it("addUserGroup and removeUserGroup mutate statuses list", () => {
+    it.each([ [ 1401, 1401 ], [ 1401, "1401" ], [ "1401", 1401 ] ])("adds group %j and removes it by ID %j", (storedId, removalId) => {
         const store = useUserInfo();
-        const status: IUserStatus = { id: 1, name: "vip", slug: "vip" };
+        const status: IUserStatus = { id: storedId, name: "PWA" };
+        const removalStatus: IUserStatus = { id: removalId, name: "PWA" };
+        const gift = { id: "pick:bonus", name: "Bonus" };
+        store.setUserStatuses([ gift ]);
 
         store.addUserGroup(status);
-        expect(store.getUserInfo.statuses).toEqual([ status ]);
+        expect(store.getUserInfo.statuses).toEqual([ gift, status ]);
 
-        store.removeUserGroup(status);
-        expect(store.getUserInfo.statuses).toEqual([]);
+        store.removeUserGroup(removalStatus);
+        expect(store.getUserInfo.statuses).toEqual([ gift ]);
 
-        store.removeUserGroup(status);
-        expect(store.getUserInfo.statuses).toEqual([]);
+        store.removeUserGroup(removalStatus);
+        expect(store.getUserInfo.statuses).toEqual([ gift ]);
     });
 
     it("setUserInfo replaces info data", () => {
@@ -112,19 +115,18 @@ describe("useUserInfo store", () => {
         expect(store.getIsLogged).toBe(false);
     });
 
-    it("addUserStatuses replaces existing status with the same id", () => {
+    it.each([ 1, "1" ])("addUserStatuses replaces the existing status with id %j", (id) => {
         const store = useUserInfo();
         const initialStatuses: IUserStatus[] = [
             { id: 1, name: "old", slug: "old" },
             { id: 2, name: "second", slug: "second" },
         ];
-        const updatedStatus: IUserStatus = { id: 1, name: "new", slug: "new" };
+        const updatedStatus: IUserStatus = { id, name: "new" };
 
         store.setUserStatuses(initialStatuses);
         store.addUserStatuses(updatedStatus);
 
-        expect(store.getUserInfo.statuses).toHaveLength(2);
-        expect(store.getUserInfo.statuses.find(({ id }) => id === 1)).toEqual(updatedStatus);
+        expect(store.getUserInfo.statuses).toEqual([ initialStatuses[1], updatedStatus ]);
     });
 
     it("getSubunitsToUnitsByCode returns correct subunits for currencies", () => {

@@ -1,3 +1,4 @@
+import { createPinia, setActivePinia } from "pinia";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const BUS_EVENTS = {
@@ -105,6 +106,45 @@ describe("http client", () => {
         expect(options.headers).toMatchObject({
             "Content-Type": "application/json",
         });
+    });
+
+    it.each([
+        [ 1529, undefined, '{"groups":{"add":["1529"],"remove":[]}}' ],
+        [ null, 1401, '{"groups":{"add":[],"remove":["1401"]}}' ],
+        [ "click_interac", "pick:bonus", '{"groups":{"add":["click_interac"],"remove":["pick:bonus"]}}' ],
+    ])("sends player groups as strings when adding %j and removing %j", async (add, remove, body) => {
+        await loadHttpModule(false);
+        const { changePlayerGroup } = await import("../../src/services/api/requests/player");
+        const fetchMock = vi.fn().mockResolvedValueOnce(new Response(null, { status: 204 }));
+        vi.stubGlobal("fetch", fetchMock);
+
+        await changePlayerGroup(add, remove);
+
+        expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/api/player/groups", expect.objectContaining({
+            method: "POST",
+            body,
+        }));
+    });
+
+    it("removes a group from the store and sends one request for either ID representation", async () => {
+        await loadHttpModule(false);
+        const { changeUserToGroup } = await import("../../src/services/user");
+        const { useUserInfo } = await import("../../src/store/user/userInfo");
+        setActivePinia(createPinia());
+        const user = useUserInfo();
+        const bonus = { id: "pick:bonus", name: "Bonus" };
+        user.setUserStatuses([ { id: "1401", name: "PWA" }, bonus ]);
+        const fetchMock = vi.fn().mockResolvedValueOnce(new Response(null, { status: 204 }));
+        vi.stubGlobal("fetch", fetchMock);
+
+        await changeUserToGroup(null, 1401);
+        await changeUserToGroup(null, "1401");
+
+        expect(user.getUserInfo.statuses).toEqual([ bonus ]);
+        expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/api/player/groups", expect.objectContaining({
+            method: "POST",
+            body: '{"groups":{"add":[],"remove":["1401"]}}',
+        }));
     });
 
     it("removes Content-Type for FormData body", async () => {
