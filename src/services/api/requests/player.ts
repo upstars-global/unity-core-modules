@@ -41,8 +41,8 @@ export interface LoadPlayerPaymentsParams {
 export async function changePlayerGroup(groupForAdding?: IPlayerGroup, groupForRemoving?: IPlayerGroup): Promise<void> {
     const bodyReq = {
         groups: {
-            add: groupForAdding ? [ groupForAdding ] : [],
-            remove: groupForRemoving ? [ groupForRemoving ] : [],
+            add: groupForAdding ? [ String(groupForAdding) ] : [],
+            remove: groupForRemoving ? [ String(groupForRemoving) ] : [],
         },
     };
 
