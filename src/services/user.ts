@@ -597,7 +597,7 @@ export async function loadUserProfile({ reload = false, route }: { reload?: bool
 }
 export async function changeUserToGroup(groupForAdding?: IPlayerGroup, groupForRemoving?: IPlayerGroup): Promise<void> {
     const userStore = useUserInfo();
-    const { getUserGroups } = storeToRefs(useUserStatuses());
+    const { getUserStatuses } = storeToRefs(useUserStatuses());
 
     if (!groupForAdding && !groupForRemoving) {
         log.error("CHANGE_PLAYER_GROUP_EMPTY_PARAMS", {
@@ -608,7 +608,7 @@ export async function changeUserToGroup(groupForAdding?: IPlayerGroup, groupForR
         return;
     }
 
-    if (groupForAdding === groupForRemoving) {
+    if (groupForAdding && groupForRemoving && String(groupForAdding) === String(groupForRemoving)) {
         log.error("CHANGE_PLAYER_GROUP_SAME_PARAMS", {
             groupForAdding: String(groupForAdding),
             groupForRemoving: String(groupForRemoving),
@@ -617,8 +617,9 @@ export async function changeUserToGroup(groupForAdding?: IPlayerGroup, groupForR
         return;
     }
 
-    const allowedToAddGroup = groupForAdding && !getUserGroups.value.includes(groupForAdding);
-    const allowedToRemoveGroup = groupForRemoving && getUserGroups.value.includes(groupForRemoving);
+    const userGroupIds = getUserStatuses.value.map(({ id }) => String(id));
+    const allowedToAddGroup = groupForAdding && !userGroupIds.includes(String(groupForAdding));
+    const allowedToRemoveGroup = groupForRemoving && userGroupIds.includes(String(groupForRemoving));
 
     if (!allowedToAddGroup && !allowedToRemoveGroup) {
         return;

@@ -121,7 +121,7 @@ export const useUserInfo = defineStore("userInfo", () => {
     }
 
     function removeUserGroup(userGroup: IUserStatus) {
-        const indexCurrentGroup = info.value.statuses.findIndex((status) => status.id === userGroup.id);
+        const indexCurrentGroup = info.value.statuses.findIndex(({ id }) => String(id) === String(userGroup.id));
 
         if (indexCurrentGroup >= 0) {
             info.value.statuses.splice(indexCurrentGroup, 1);
@@ -151,8 +151,9 @@ export const useUserInfo = defineStore("userInfo", () => {
     }
 
     function addUserStatuses(newStatus: IUserStatus) {
+        const statusId = String(newStatus.id);
         info.value.statuses = [
-            ...info.value.statuses.filter(({ id }) => id !== newStatus.id),
+            ...info.value.statuses.filter(({ id }) => String(id) !== statusId),
             newStatus,
         ];
     }
