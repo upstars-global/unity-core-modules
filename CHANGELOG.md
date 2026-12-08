@@ -1,3 +1,23 @@
+## [1.131.0](https://github.com/upstars-global/unity-core-modules/compare/v1.130.1...v1.131.0) (2026-12-07)
+
+### 🚀 Features
+
+* UNS-81 removed guest related code ([#425](https://github.com/upstars-global/unity-core-modules/issues/425))
+ ([091c76d](https://github.com/upstars-global/unity-core-modules/commit/091c76d40e16291688a856e14022ee1e6a5e541e))
+
+
+
+    UNS-81 removed guest related code
+
+    Co-authored-by: Eduard Grabchak <edgrwork@gmail.com>
+
+## [1.130.1](https://github.com/upstars-global/unity-core-modules/compare/v1.130.0...v1.130.1) (2026-12-03)
+
+### 🐛 Bug Fixes
+
+* UN-3551 hotfix for group type ([#433](https://github.com/upstars-global/unity-core-modules/issues/433))
+ ([9485f83](https://github.com/upstars-global/unity-core-modules/commit/9485f83ddde2a81b2d0bfa366ec1da564222b881))
+
 ## [1.130.0](https://github.com/upstars-global/unity-core-modules/compare/v1.129.0...v1.130.0) (2026-11-30)
 
 ### 🚀 Features
