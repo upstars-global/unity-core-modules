@@ -2,7 +2,7 @@ import { FE_API_PREFIX } from "../../../consts/apiConfig";
 import { log } from "../../../controllers/Logger";
 import { type CurrencyData } from "../../../models/cashbox";
 import {IGameSearchMetaTagsConfig, type IStagByReferName, type ISurveyConfig} from "../../../models/configs";
-import { type IBettingConfig, type IGamesAliasesConfig } from "../../../models/configs";
+import { type IBettingConfig, type IGamesAliasesConfig, type IReferralProgramConfig } from "../../../models/configs";
 import { type IEnabledGames } from "../../../models/game";
 import { type LimitsDepositConfigData } from "../../../models/limitsDepositConfig";
 import { type IMainWidgetConfig } from "../../../models/mainWidget";
@@ -34,6 +34,10 @@ const loadStagByReferNameReq = () => loadConfig<IStagByReferName>(
 const loadSurveyConfigReq = () => loadConfig<ISurveyConfig>(
     `${ FE_API_PREFIX }/config/survey-config`,
     "LOAD_SURVEY_CONFIG_ERROR");
+const loadReferralProgramConfigReq = () => loadConfig<IReferralProgramConfig>(
+    `${ FE_API_PREFIX }/config/referral-program-config`,
+    "LOAD_REFERRAL_PROGRAM_CONFIG_ERROR",
+);
 const loadBettingConfigReq = () => loadConfig<IBettingConfig>(
     `${ FE_API_PREFIX }/config/betting-config`,
     "LOAD_BETTING_CONFIG_ERROR",
@@ -134,6 +138,7 @@ export {
     loadManagersConfigReq,
     loadManageWithdrawConfigReq,
     loadModifyGiftsConfigReq,
+    loadReferralProgramConfigReq,
     loadStagByReferNameReq,
     loadSurveyConfigReq,
     loadVipAdventuresConfigReq,
