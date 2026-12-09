@@ -11,8 +11,8 @@ import * as playerRequests from "../../src/services/api/requests/player";
 import { useCashBoxService } from "../../src/services/cashbox";
 import * as paymentsApiModule from "../../src/services/paymentsAPI";
 import * as userBalanceModule from "../../src/services/userBalance";
-import { useCashboxStore } from "../../src/store/cashboxStore";
 import * as cashboxStoreModule from "../../src/store/cashboxStore";
+import { useCashboxStore } from "../../src/store/cashboxStore";
 
 
 const PAYMENT_HIDE = "test_hide_payment";
