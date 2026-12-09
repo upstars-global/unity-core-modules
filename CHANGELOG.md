@@ -1,3 +1,10 @@
+## [1.131.1](https://github.com/upstars-global/unity-core-modules/compare/v1.131.0...v1.131.1) (2026-12-08)
+
+### 🔨 Refactoring
+
+* UNS-95 move typescript to devdep ([#431](https://github.com/upstars-global/unity-core-modules/issues/431))
+ ([f5952e7](https://github.com/upstars-global/unity-core-modules/commit/f5952e7bdd275487e2979a7e7ba7256dbf077f1b))
+
 ## [1.131.0](https://github.com/upstars-global/unity-core-modules/compare/v1.130.1...v1.131.0) (2026-12-07)
 
 ### 🚀 Features
