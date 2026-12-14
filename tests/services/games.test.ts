@@ -20,23 +20,10 @@ describe("loadGameLaunchUrl", () => {
         expect(loadGameLaunchOptionsReq).toHaveBeenCalledWith("bgmng/BurningChilli243/419776");
     });
 
-    it("recognizes the personal_limit response observed on SS", async() => {
-        vi.mocked(loadGameLaunchOptionsReq).mockRejectedValue(Object.assign(new Error("HTTP 403"), {
+    it("propagates the original personal_limit HTTP error", async() => {
+        const error = Object.assign(new Error("HTTP 403"), {
             response: { status: 403, data: { error: "personal_limit" } },
-        }));
-
-        expect(await loadGameLaunchUrl("bgmng/BurningChilli243/419776")).toBeNull();
-    });
-
-    it.each([
-        { status: 403, data: { error: "phone_verification" } },
-        { status: 404, data: { error: "personal_limit" } },
-        { status: 403, data: null },
-        { status: 403, data: "Forbidden" },
-        { status: 500, data: {} },
-        undefined,
-    ])("does not treat an unrelated failure as a personal limit: %j", async(response) => {
-        const error = Object.assign(new Error("request failed"), { response });
+        });
         vi.mocked(loadGameLaunchOptionsReq).mockRejectedValue(error);
 
         await expect(loadGameLaunchUrl("bgmng/BurningChilli243/419776")).rejects.toBe(error);

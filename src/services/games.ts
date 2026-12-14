@@ -24,7 +24,6 @@ import { useGamesCommon } from "../store/games/gamesStore";
 import { useJackpots } from "../store/jackpots";
 import { useRootStore } from "../store/root";
 import { AcceptsGamesVariants, IGameFilter } from "./api/DTO/gamesDTO";
-import { isHttpError } from "./api/http";
 import { loadEnabledGamesConfigReq } from "./api/requests/configs";
 import {
     fetchAddFavoriteGamesCount,
@@ -429,21 +428,8 @@ export async function getRandomGame(category?: string): Promise<IGame | undefine
     randomGameCounter = 0;
 }
 
-// null means SS refused the launch because a personal limit was reached.
-export async function loadGameLaunchUrl(gamePath: string): Promise<string | null> {
-    try {
-        const data = await loadGameLaunchOptionsReq(gamePath);
+export async function loadGameLaunchUrl(gamePath: string): Promise<string> {
+    const data = await loadGameLaunchOptionsReq(gamePath);
 
-        return data.launch_url;
-    } catch (error) {
-        if (isHttpError(error) && error.response?.status === 403) {
-            const data = error.response.data;
-
-            if (data && typeof data === "object" && "error" in data && data.error === "personal_limit") {
-                return null;
-            }
-        }
-
-        throw error;
-    }
+    return data.launch_url;
 }
