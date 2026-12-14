@@ -61,6 +61,8 @@ export interface IManageWithdrawConfig {
     unverifiedUsersGeo: IWithdrawRestrictionsConfig
     kycAlert: IWithdrawRestrictionsConfig
     multiAccAlert: IWithdrawRestrictionsConfig
+    disableCashbox?: boolean
+    disableDepositsAndWithdrawals?: boolean
 }
 
 export default {};
