@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import {computed, ref, shallowRef} from "vue";
 
-import {type IBettingConfig, IGameSearchMetaTagsConfig} from "../models/configs";
+import {type IBettingConfig, IGameSearchMetaTagsConfig, IReferralProgramConfig} from "../models/configs";
 import { IDisabledGamesProvider } from "../models/game";
 import type { IVipProgramConfig, Level, Rewards, VipLevelSave } from "../models/levels";
 import { type IActiveSeason } from "../models/user";
@@ -12,6 +12,7 @@ import { useUserStatuses } from "./user/userStatuses";
 
 export const useConfigStore = defineStore("configStore", () => {
     const gamesPageLimit = ref<number>(40);
+    const referralProgramConfig = ref<IReferralProgramConfig | null>(null);
     const bettingConfig = ref<IBettingConfig | null>(null);
     const vipProgramConfig = shallowRef<IVipProgramConfig | null>(null);
     const disabledGamesProviders = ref<IDisabledGamesProvider>({});
@@ -43,6 +44,10 @@ export const useConfigStore = defineStore("configStore", () => {
 
     function setGamesPageLimit(limit: number) {
         gamesPageLimit.value = limit;
+    }
+
+    function setReferralProgramConfig(config: IReferralProgramConfig) {
+        referralProgramConfig.value = config;
     }
 
     function setBettingConfig(config: IBettingConfig | null) {
@@ -101,6 +106,8 @@ export const useConfigStore = defineStore("configStore", () => {
     return {
         gamesPageLimit,
         setGamesPageLimit,
+        referralProgramConfig,
+        setReferralProgramConfig,
         bettingConfig,
         setBettingConfig,
         vipProgramConfig,
