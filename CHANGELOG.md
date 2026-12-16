@@ -1,3 +1,10 @@
+## [1.132.0](https://github.com/upstars-global/unity-core-modules/compare/v1.131.1...v1.132.0) (2026-12-16)
+
+### 🚀 Features
+
+* **UN-3457:** add referral program config ([#434](https://github.com/upstars-global/unity-core-modules/issues/434))
+ ([ab4a7ed](https://github.com/upstars-global/unity-core-modules/commit/ab4a7ed910dfe741eedc000efcbf163a8a7156a3))
+
 ## [1.131.1](https://github.com/upstars-global/unity-core-modules/compare/v1.131.0...v1.131.1) (2026-12-08)
 
 ### 🔨 Refactoring
