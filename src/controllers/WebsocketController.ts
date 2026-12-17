@@ -13,6 +13,7 @@ import { useUserInfo } from "../store/user/userInfo";
 
 let sock: LegacyCentrifugeClient | null = null;
 let notificationCenterClient: Centrifuge | null = null;
+let latestStartId = 0;
 let bettingClient: Centrifuge | null = null;
 let $bus: Partial<IBus> = {};
 
@@ -52,7 +53,7 @@ const CHANNELS_BY_TYPE = {
         "payments_changes",
         "payment_methods_updated",
         "balance",
-        "game_insufficient_funds"
+        "game_insufficient_funds_prediction",
     ],
 } as const;
 
@@ -93,7 +94,9 @@ function subscribeNotificationCenterChannels(
         const sub = client.newSubscription(channelName, {});
 
         sub.on("publication", (pub) => {
-            $bus.$emit?.(`websocket.${channel}`, pub);
+            if (client === notificationCenterClient) {
+                $bus.$emit?.(`websocket.${channel}`, pub);
+            }
         });
 
         sub.subscribe();
@@ -117,9 +120,15 @@ function handleNotificationCenterDisconnect(client: Centrifuge) {
     stopNotificationCenterFlow();
 }
 
-async function startNotificationCenterFlow() {
+async function startNotificationCenterFlow(startId: number) {
     try {
+        const user = useUserInfo();
+        const userId = user.getUserInfo.id;
         const settings = await loadNotificationCenterSubscriptionReq();
+
+        if (startId !== latestStartId || user.getUserInfo.id !== userId) {
+            return false;
+        }
 
         if (!settings?.url || !settings?.token || !settings?.client_name) {
             return false;
@@ -147,7 +156,9 @@ async function startNotificationCenterFlow() {
 
         return true;
     } catch (err) {
-        stopNotificationCenterFlow();
+        if (startId === latestStartId) {
+            stopNotificationCenterFlow();
+        }
         log.error("START_NOTIFICATION_CENTER_REALTIME_ERROR", err);
         return false;
     }
@@ -164,12 +175,13 @@ async function start() {
         return;
     }
 
+    const startId = ++latestStartId;
     disconnect();
 
     const shouldUseNotificationCenter = await shouldUseNotificationCenterFlow();
 
-    if (shouldUseNotificationCenter) {
-        await startNotificationCenterFlow();
+    if (shouldUseNotificationCenter && startId === latestStartId) {
+        await startNotificationCenterFlow(startId);
         return;
     }
 }
