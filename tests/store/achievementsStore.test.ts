@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { reactive, ref } from "vue";
 
+import { TOUR_ID_ACHIEV_SPIN_COUNT, TOURNAMENT_IDS_FOR_ACHIEV } from "../../src/consts/achievements";
 import { STATUS_PROMO } from "../../src/models/enums/tournaments";
 import { useAchievements } from "../../src/store/achievements";
 import { useCashboxStore } from "../../src/store/cashboxStore";
@@ -38,22 +39,6 @@ vi.mock("../../src/store/user/userStatuses", () => ({
         getUserStatuses: mockUserStatuses.value,
         getUserGroups: mockUserGroups.value,
     })),
-}));
-vi.mock("@config/achievements", () => ({
-    ACHIEV_ID_COMPOINT_CHANGE: 4,
-    ACHIEV_ID_DEP_COUNT: 6,
-    ACHIEV_ID_DEP_PS: 5,
-    ACHIEV_ID_EMAIL_CONFIRM: 1,
-    ACHIEV_ID_EMAIL_CONFIRM_AND_MORE: 2,
-    ACHIEV_ID_EXCHANGE_COIN: 3,
-    ACHIEV_IDS_ALL: {
-        EMAIL_CONFIRM: [ 1 ],
-        EMAIL_CONFIRM_AND_MORE: [ 2 ],
-        DEP_PS: [ 5 ],
-        DEP_COUNT: [ 6 ],
-    },
-    TOUR_ID_ACHIEV_SPIN_COUNT: 100,
-    TOURNAMENT_IDS_FOR_ACHIEV: [ 100, 101 ],
 }));
 vi.mock("@theme/configs/featureFlags", () => ({
     default: { enableConpoints: true },
@@ -142,7 +127,7 @@ describe("useAchievements", () => {
             { id: 1, frontend_identifier: 1, status: "active", money_budget_cents: "100", name: "Group1" },
         ];
         mockTournaments.value = [
-            { id: 100, frontend_identifier: 100, status: "active", money_budget_cents: "200" },
+            { id: 100, frontend_identifier: TOUR_ID_ACHIEV_SPIN_COUNT, status: "active", money_budget_cents: "200" },
         ];
         mockUserStatuses.value = [ { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 } ];
 
@@ -164,7 +149,7 @@ describe("useAchievements", () => {
 
     it("getAchievementsActive respects tournament progress for spin count", () => {
         mockGroups.value = [
-            { id: 1, frontend_identifier: 100, status: "active", money_budget_cents: "200" },
+            { id: 1, frontend_identifier: TOUR_ID_ACHIEV_SPIN_COUNT, status: "active", money_budget_cents: "200" },
         ];
         mockUserStatuses.value = [ { id: 1 } ];
 
@@ -174,7 +159,7 @@ describe("useAchievements", () => {
         expect(storeBlocked.getAchievementsActive).toEqual([]);
 
         mockGroups.value = [
-            { id: 1, frontend_identifier: 100, status: "active", money_budget_cents: "200" },
+            { id: 1, frontend_identifier: TOUR_ID_ACHIEV_SPIN_COUNT, status: "active", money_budget_cents: "200" },
         ];
         mockStatusById.mockReturnValueOnce({ games_taken: 10 });
         mockBetSunCompletedInTour.mockReturnValueOnce(false);
@@ -185,7 +170,7 @@ describe("useAchievements", () => {
 
     it("getAchievementsActive respects tournament progress for bet cents", () => {
         mockTournaments.value = [
-            { id: 101, frontend_identifier: 101, status: "active", money_budget_cents: "200" },
+            { id: 101, frontend_identifier: TOURNAMENT_IDS_FOR_ACHIEV[0], status: "active", money_budget_cents: "200" },
         ];
         mockStatusById.mockReturnValueOnce({ bet_cents: 10 });
         mockBetSunCompletedInTour.mockReturnValueOnce(true);

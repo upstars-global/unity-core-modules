@@ -1,5 +1,8 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/quest' or its corresponding type declarations.
-import getQuestConfig from "@config/quest";
+import { getUnityConfig } from "../core/registry";
+
+function getQuestConfig(questSize: string) {
+    return getUnityConfig("quest").getQuestConfig(questSize);
+}
 
 const SEPARATOR_QUEST_FRONT_IS = "--";
 const PLACE_SLUG_IN_FRONT_ID = 2;

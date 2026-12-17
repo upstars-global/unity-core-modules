@@ -1,19 +1,8 @@
-import {
-    ACHIEV_ID_COMPOINT_CHANGE,
-    ACHIEV_ID_DEP_COUNT,
-    ACHIEV_ID_DEP_PS,
-    ACHIEV_ID_EMAIL_CONFIRM,
-    ACHIEV_ID_EMAIL_CONFIRM_AND_MORE,
-    ACHIEV_ID_EXCHANGE_COIN,
-    ACHIEV_IDS_ALL,
-    TOUR_ID_ACHIEV_SPIN_COUNT,
-    TOURNAMENT_IDS_FOR_ACHIEV,
-// @ts-expect-error -- TS2307: Cannot find module '@config/achievements' or its corresponding type declarations.
-} from "@config/achievements";
 import dayjs from "dayjs";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 
+import { TOUR_ID_ACHIEV_SPIN_COUNT, TOURNAMENT_IDS_FOR_ACHIEV } from "../consts/achievements";
 import { getUnityConfig } from "../core/registry";
 import { betSunCompletedInTour, containAchievIdInUserStatuses } from "../helpers/achievementHelpers";
 import { STATUS_PROMO } from "../models/enums/tournaments";
@@ -34,39 +23,48 @@ type IAchievement = Omit<IStatuses, "status" | "id"> & {
 };
 
 function showAchievByUserStatus(userStatuses: IUserStatus[], isEnableConpoints: boolean): number[] {
+    const {
+        idCompointChange,
+        idDepCount,
+        idDepPs,
+        idEmailConfirm,
+        idEmailConfirmAndMore,
+        idExchangeCoin,
+        idsAll,
+    } = getUnityConfig("achievements");
     const showAchievEmail = userStatuses.some((status) => {
-        return ACHIEV_IDS_ALL.EMAIL_CONFIRM.includes(Number(status.id));
+        return idsAll.EMAIL_CONFIRM.includes(Number(status.id));
     });
 
     const showAchievEmailConfirmAndAction = userStatuses.some((status) => {
-        return ACHIEV_IDS_ALL.EMAIL_CONFIRM_AND_MORE.includes(Number(status.id));
+        return idsAll.EMAIL_CONFIRM_AND_MORE.includes(Number(status.id));
     });
 
     /*
     // uncomment if you want ot enable AchievReceivePromo
     const showAchievReceivePromo = userStatuses.some((status) => {
-        return Boolean(ACHIEV_IDS_ALL.RECEIVE_PROMOS.includes(Number(status.id)));
+        return Boolean(idsAll.RECEIVE_PROMOS.includes(Number(status.id)));
     }); */
 
     const showAchievExCoin = userStatuses.some((status) => {
-        return [ ACHIEV_ID_EXCHANGE_COIN, ACHIEV_ID_COMPOINT_CHANGE ].includes(Number(status.id));
+        return [ idExchangeCoin, idCompointChange ].includes(Number(status.id));
     });
 
     const showAchievDepPS = userStatuses.some((status) => {
-        return ACHIEV_IDS_ALL.DEP_PS.includes(Number(status.id));
+        return idsAll.DEP_PS.includes(Number(status.id));
     });
 
     const showAchievDepCount = userStatuses.some((status) => {
-        return ACHIEV_IDS_ALL.DEP_COUNT.includes(Number(status.id));
+        return idsAll.DEP_COUNT.includes(Number(status.id));
     });
 
     // display/hide some achiev for user by status
     return [
-        ...(showAchievEmail ? [ ACHIEV_ID_EMAIL_CONFIRM ] : []),
-        ...(showAchievEmailConfirmAndAction ? [ ACHIEV_ID_EMAIL_CONFIRM_AND_MORE ] : []),
-        ...(showAchievExCoin && isEnableConpoints ? [ ACHIEV_ID_COMPOINT_CHANGE ] : []),
-        ...(showAchievDepPS ? [ ACHIEV_ID_DEP_PS ] : []),
-        ...(showAchievDepCount ? [ ACHIEV_ID_DEP_COUNT ] : []),
+        ...(showAchievEmail ? [ idEmailConfirm ] : []),
+        ...(showAchievEmailConfirmAndAction ? [ idEmailConfirmAndMore ] : []),
+        ...(showAchievExCoin && isEnableConpoints ? [ idCompointChange ] : []),
+        ...(showAchievDepPS ? [ idDepPs ] : []),
+        ...(showAchievDepCount ? [ idDepCount ] : []),
     ];
 }
 
@@ -78,7 +76,7 @@ export const useAchievements = defineStore("achievements", () => {
 
     const getTournamentForAchiev = computed<IAchievement[]>(() => {
         return tournamentsStore.getAllTournamentsOnlyUser.filter((tour) => {
-            return TOURNAMENT_IDS_FOR_ACHIEV.includes(tour.frontend_identifier);
+            return TOURNAMENT_IDS_FOR_ACHIEV.includes(String(tour.frontend_identifier));
         }) as unknown as IAchievement[];
     });
 
@@ -143,7 +141,7 @@ export const useAchievements = defineStore("achievements", () => {
             if (!frontID) {
                 // Костыль на случай некорректной работы апи, когда возвращает 2 варианта айди для активного и неактивного статуса
                 // В этом случае делаем ачивку неактивной
-                const achievValues: number[][] = Object.values(ACHIEV_IDS_ALL);
+                const achievValues: number[][] = Object.values(getUnityConfig("achievements").idsAll);
                 const achievArr = achievValues.find((arr) => arr?.includes(itemAchiev.id));
 
                 if (achievArr?.every((id) => userStatuses.getUserGroups.includes(id))) {

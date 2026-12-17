@@ -27,10 +27,6 @@ const mocks = vi.hoisted(() => {
     };
 });
 
-vi.mock("@config/gift", () => ({
-    excludeNotificationTitles: [],
-}));
-
 vi.mock("@helpers/generateNotifications", () => ({
     eventsHandlers: {},
 }));

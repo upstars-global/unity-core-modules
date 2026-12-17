@@ -53,10 +53,6 @@ vi.mock("@theme/configs/meta", () => ({
     })),
 }));
 
-vi.mock("@config/banners", () => ({
-    BANNER_CATEGORY_TERMS_CONDITIONS: "terms",
-}));
-
 vi.mock("@i18n", () => ({
     default: () => ({}),
 }));

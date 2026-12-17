@@ -87,6 +87,51 @@ export function createTestUnityConfig(overrides: UnityConfigOverrides = {}): Uni
                 return country === "CA" ? STATE_POSTS_CA_START[postCode[0].toUpperCase()] : null;
             },
         },
+        achievements: {
+            idEmailConfirm: 1,
+            idEmailConfirmAndMore: 2,
+            idExchangeCoin: 3,
+            idCompointChange: 4,
+            idDepPs: 5,
+            idDepCount: 6,
+            idsAll: {
+                EMAIL_CONFIRM: [ 1 ],
+                EMAIL_CONFIRM_AND_MORE: [ 2 ],
+                RECEIVE_PROMOS: [],
+                DEP_PS: [ 5 ],
+                DEP_COUNT: [ 6 ],
+            },
+        },
+        banners: {
+            shouldDisplayRegistrationBanner: () => () => true,
+        },
+        cashbox: {
+            srcPaymentImage: (method) => ({ ...method, image: "" }),
+            hideSofortGroupId: 631,
+        },
+        compPoints: {
+            coinShopPageSlug: "coin-shop",
+        },
+        customerIO: {
+            siteId: "some-site-id",
+            organizationId: "",
+            productId: "product",
+        },
+        gifts: {
+            excludeNotificationTitles: [],
+        },
+        quest: {
+            getQuestConfig: () => ({ mockLevels: {} }),
+        },
+        userStatuses: {
+            statusLabels: { 1: "PLATINUM", 2: "STAR", 3: "BRONZE", 4: "SILVER", 5: "GOLD", 6: "TEST" },
+            ironStatus: "vip_level_1",
+            enabledNoticesGroupIds: [],
+            allLevels: [],
+            testGroupId: 11,
+            vipClubStatuses: { 1: "Bronze", 2: "Silver", 3: "Gold", 4: "Platinum", 5: "Diamond" },
+            backofficeProfileLink: "https://backoffice.example/players/",
+        },
         ...overrides,
         featureFlags: {
             enableConpoints: true,

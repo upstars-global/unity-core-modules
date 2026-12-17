@@ -2,10 +2,12 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { setUnityConfig } from "../../../src/core/registry";
 import { CompPointRatesTypes, CompPointsTypes } from "../../../src/models/enums/compPoints";
 import { Currencies } from "../../../src/models/enums/currencies";
 import type { IRedeemableCards } from "../../../src/services/api/DTO/compPoints";
 import { checkHasAvailableCards, useRedeemableCompPointsStore } from "../../../src/store/compPoints/redeemableCompPointsStore";
+import { createTestUnityConfig } from "../../mocks/unityConfig";
 
 const mockCard = (overrides = {}): IRedeemableCards => ({
     type: CompPointRatesTypes.MONEY,
@@ -18,9 +20,6 @@ const mockCard = (overrides = {}): IRedeemableCards => ({
 });
 
 vi.mock("@router/routeNames", () => ({}));
-vi.mock("@config/compPoints", () => ({
-    CoinShopPageSlug: "test-slug",
-}));
 vi.mock("@theme/configs/meta", () => ({}));
 
 const isLogged = ref(true);
@@ -86,6 +85,7 @@ describe("checkHasAvailableCards", () => {
 
 describe("useRedeemableCompPointsStore", () => {
     beforeEach(() => {
+        setUnityConfig(createTestUnityConfig({ compPoints: { coinShopPageSlug: "test-slug" } }));
         setActivePinia(createPinia());
     });
 

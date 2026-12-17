@@ -83,6 +83,15 @@ const { show } = await getUnityAdapter("modal");
 3. Хелперы проекта: `gameImage`, `lootBoxes`, `user`, `generateNotifications`.
 4. UI и роутинг: `@plugins/Modal`, `@plugins/Toast`, `@modules/*`, `@router/routeNames`, `@i18n`, логотипы.
 
+Правило для значений: одинаковые в обоих проектах API-значения (статусы, типы, slug-и) — константы
+библиотеки в `src/consts`; ID групп, ачивок, ключи сервисов и функции проекта — срезы конфига.
+
+Сделано в группе 2:
+- в `src/consts`: `gifts` (статусы и типы подарков), `banners` (категории), `cashbox` (`PAYMENT_HIDE_SOFORT`),
+  `achievements` (slug-и турниров ачивок), `quest` (`DEFAULT_QUEST_SIZE`);
+- новые срезы: `achievements`, `banners`, `cashbox`, `compPoints`, `customerIO`, `gifts`, `quest`,
+  `userStatuses` (в нём же `profile.linkProfile` и `VIP_CLUB_STATUSES`).
+
 После этапа:
 - ESLint `no-restricted-imports` запрещает алиасы проекта в `src`;
 - удалены `@ts-expect-error`, связанные с алиасами.

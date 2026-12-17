@@ -1,7 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/gift' or its corresponding type declarations.
-import { excludeNotificationTitles } from "@config/gift";
-// @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
-import { ENABLED_NOTICES_USER_GROUP_IDS } from "@config/user-statuses";
 // @ts-expect-error -- TS2307: Cannot find module '@helpers/generateNotifications' or its corresponding type declarations.
 import { eventsHandlers } from "@helpers/generateNotifications";
 import { defineStore, storeToRefs } from "pinia";
@@ -10,6 +6,7 @@ import { computed, ref } from "vue";
 
 import { IndexedDBEvents } from "../controllers/indexedDB/consts";
 import { useNotificationDB } from "../controllers/indexedDB/notificationsDB";
+import { getUnityConfig } from "../core/registry";
 import { isServer } from "../helpers/ssrHelpers";
 import type { UserGroup } from "../models/user";
 import type {
@@ -33,7 +30,7 @@ export const useNoticesStore = defineStore("notices", () => {
 
     const enabledNotices = computed(() => {
         return getUserGroups.value.some((group: UserGroup) => {
-            return ENABLED_NOTICES_USER_GROUP_IDS.includes(Number(group));
+            return getUnityConfig("userStatuses").enabledNoticesGroupIds.includes(Number(group));
         });
     });
 
@@ -70,7 +67,8 @@ export const useNoticesStore = defineStore("notices", () => {
         type: WSNotificationName | WSBettingNotificationName,
     ): void {
         if (eventsHandlers[type]) {
-            const hasExcludedTitle = excludeNotificationTitles.some((title: string) => data.title?.includes(title));
+            const { excludeNotificationTitles } = getUnityConfig("gifts");
+            const hasExcludedTitle = excludeNotificationTitles.some((title) => data.title?.includes(title));
 
             if (hasExcludedTitle) {
                 return;

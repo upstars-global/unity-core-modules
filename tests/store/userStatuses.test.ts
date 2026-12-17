@@ -4,25 +4,20 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { setUnityConfig } from "../../src/core/registry";
 import type { IUserStatus } from "../../src/models/user";
 import { useLevelsStore } from "../../src/store/levels/levelsStore";
 import { useUserInfo } from "../../src/store/user/userInfo";
 import { useUserStatuses } from "../../src/store/user/userStatuses";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const ALL_LEVELS = [ 10, 20, 30 ];
-const ID_GROUP_FOR_MULTI_ACC = 77;
 const TEST_GROUP_ID = 11;
 
 const mockUserInfo = ref<{ statuses: IUserStatus[] }>({
     statuses: [],
 });
 const mockGetLevelsById = vi.fn();
-
-vi.mock("@config/user-statuses", () => ({
-    ALL_LEVELS: [ 10, 20, 30 ],
-    ID_GROUP_FOR_MULTI_ACC: 77,
-    TEST_GROUP_ID: 11,
-}));
 
 vi.mock("@helpers/user", () => ({
     getUserVipGroup: vi.fn(),
@@ -42,6 +37,11 @@ describe("useUserStatuses", () => {
     const mockedGetUserIsDiamond = vi.mocked(getUserIsDiamond);
 
     beforeEach(() => {
+        const config = createTestUnityConfig();
+        setUnityConfig({
+            ...config,
+            userStatuses: { ...config.userStatuses, allLevels: ALL_LEVELS, testGroupId: TEST_GROUP_ID },
+        });
         setActivePinia(createPinia());
         vi.clearAllMocks();
         mockUserInfo.value = { statuses: [] };

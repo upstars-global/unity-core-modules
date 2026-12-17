@@ -1,9 +1,6 @@
-import {
-    BANNER_CATEGORY_TERMS_CONDITIONS,
-// @ts-expect-error -- TS2307: Cannot find module '@config/banners' or its corresponding type declarations.
-} from "@config/banners";
 import { storeToRefs } from "pinia";
 
+import { BANNER_CATEGORY_TERMS_CONDITIONS } from "../consts/banners";
 import { log } from "../controllers/Logger";
 import { getUnityConfig } from "../core/registry";
 import { isExistData } from "../helpers/isExistData";

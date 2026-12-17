@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
-import { IRON_STATUS } from "@config/user-statuses";
 import { storeToRefs } from "pinia";
 
 import CoveryController from "../controllers/CoveryController";
@@ -798,7 +796,7 @@ export async function loadDepositInsuranceStatus(): Promise<void> {
         }
 
         const eligibleForDepositInsurance =
-            Boolean(isVip.value) && userVipGroup.value !== IRON_STATUS;
+            Boolean(isVip.value) && userVipGroup.value !== getUnityConfig("userStatuses").ironStatus;
 
         if (!eligibleForDepositInsurance) {
             giftsStore.setDepositInsuranceGift(undefined);
