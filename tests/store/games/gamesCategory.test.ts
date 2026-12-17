@@ -3,12 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
 import { log } from "../../../src/controllers/Logger";
+import { setUnityConfig } from "../../../src/core/registry";
 import { processGameForNewAPI } from "../../../src/helpers/gameHelpers";
 import type { ICollectionItem, IGame, IGamesProvider } from "../../../src/models/game";
 import { IEnabledGames } from "../../../src/models/game";
 import { loadGamesCategoryReq } from "../../../src/services/api/requests/games";
 import { loadGamesCategory } from "../../../src/services/games";
 import { useGamesCategory } from "../../../src/store/games/gamesCategory";
+import { createTestUnityConfig } from "../../mocks/unityConfig";
 
 vi.mock("../../../src/controllers/Logger", () => ({
     log: {
@@ -51,11 +53,6 @@ vi.mock("../../../src/store/user/userInfo", () => ({
 vi.mock("../../../src/store/configStore", () => ({
     useConfigStore: () => ({
         gamesPageLimit: ref(20),
-        $defaultProjectConfig: {
-            featureFlags: {
-                enableAllProviders: false,
-            },
-        },
     }),
 }));
 
@@ -77,6 +74,7 @@ vi.mock("../../../src/store/games/gamesStore", () => ({
 describe("store/games/gamesCategory", () => {
     beforeEach(() => {
         setActivePinia(createPinia());
+        setUnityConfig(createTestUnityConfig({ featureFlags: { enableAllProviders: false } }));
         vi.clearAllMocks();
         mockUserGeo.value = "";
         mockIsLogged.value = false;

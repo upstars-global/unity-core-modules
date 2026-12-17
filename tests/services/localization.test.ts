@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
+import { createTestUnityConfig } from "../mocks/unityConfig";
+
 const loadLocalesReqMock = vi.fn();
 const updateLocalesReqMock = vi.fn();
 const getUrlSearchParamsMock = vi.fn();
@@ -48,20 +51,11 @@ vi.mock("../../src/store/multilang", () => ({
     })),
 }));
 
-const configStoreState = {
-    $defaultProjectConfig: {
-        referralStag: "224448_69d4c6b3e69e08fffd0bb573",
-    },
-};
-
-vi.mock("../../src/store/configStore", () => ({
-    useConfigStore: vi.fn(() => configStoreState),
-}));
 
 describe("localization service referral stag handling", () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        configStoreState.$defaultProjectConfig.referralStag = "224448_69d4c6b3e69e08fffd0bb573";
+        setUnityConfig(createTestUnityConfig({ referralStag: "224448_69d4c6b3e69e08fffd0bb573" }));
 
         getUrlSearchParamsMock.mockReturnValue(new URLSearchParams());
         getAffbIdMock.mockReturnValue(undefined);
@@ -114,7 +108,7 @@ describe("localization service referral stag handling", () => {
     });
 
     it("does not set referral stag when project config has no referralStag", async () => {
-        configStoreState.$defaultProjectConfig.referralStag = undefined;
+        setUnityConfig(createTestUnityConfig({ referralStag: undefined }));
         getUrlSearchParamsMock.mockReturnValue(new URLSearchParams("ref_code=ref123"));
         getStagMock.mockReturnValue("old_stag");
         getStagHoldMock.mockReturnValue(undefined);

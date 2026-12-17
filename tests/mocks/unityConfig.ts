@@ -1,10 +1,19 @@
-import type { UnityConfig } from "../../types/configProjectTypes";
+import type { UnityConfig } from "../../src/core/types";
 
-export const baseUnityConfig = {
-    featureFlags: {
-        enableConpoints: true,
-        enableAllProviders: false,
-        enableMysticJackpots: false,
-    },
-// @ts-expect-error -- TS1360: Type '{ featureFlags: { enableConpoints: true; enableAllProviders: false; enableMysticJackpots: false; }; }' does not satisfy the expected type 'UnityConfig'.
-} satisfies UnityConfig;
+type UnityConfigOverrides = Partial<Omit<UnityConfig, "featureFlags">> & {
+    featureFlags?: UnityConfig["featureFlags"];
+};
+
+export function createTestUnityConfig(overrides: UnityConfigOverrides = {}): UnityConfig {
+    return {
+        disabledCurrencies: [],
+        referralStag: undefined,
+        ...overrides,
+        featureFlags: {
+            enableConpoints: true,
+            enableAllProviders: true,
+            enableMysticJackpots: false,
+            ...overrides.featureFlags,
+        },
+    };
+}

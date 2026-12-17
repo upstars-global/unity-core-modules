@@ -5,10 +5,10 @@ import { AFFB_ID_KEY, STAG_PARTNER_KEY } from "@theme/configs/stagConsts";
 import type { Composer, VueI18n } from "vue-i18n";
 
 import { StagController } from "../controllers/StagController";
+import { getUnityConfig } from "../core/registry";
 import { getDefaultLocaleByHostname } from "../helpers/getDefaultLocaleByHostname";
 import { redirectToLang } from "../helpers/redirectToLang";
 import { getUrlSearchParams } from "../helpers/urlHelpers";
-import { useConfigStore } from "../store/configStore";
 import { useMultilangStore } from "../store/multilang";
 import type { LocaleName, Locales } from "./api/DTO/multilang";
 import { loadLocalesReq, updateLocalesReq } from "./api/requests/multilang";
@@ -24,8 +24,7 @@ function getRequestQueryParams() {
 
         const stag = StagController.getStag();
         const stagHold = StagController.getStagHold();
-        const { $defaultProjectConfig } = useConfigStore();
-        const referralStag = $defaultProjectConfig?.referralStag;
+        const referralStag = getUnityConfig("referralStag");
 
         if ((!stag || !stagHold) && referralStag) {
             StagController.setStag(referralStag);

@@ -14,12 +14,12 @@ import dayjs from "dayjs";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import { betSunCompletedInTour, containAchievIdInUserStatuses } from "../helpers/achievementHelpers";
 import { STATUS_PROMO } from "../models/enums/tournaments";
 import { type IUserStatus } from "../models/user";
 import { type IStatuses } from "../services/api/DTO/statuses";
 import { useCashboxStore } from "./cashboxStore";
-import { useConfigStore } from "./configStore";
 import { useLevelsStore } from "./levels/levelsStore";
 import { useTournamentsStore } from "./tournaments/tournamentsStore";
 import { useUserStatuses } from "./user/userStatuses";
@@ -75,7 +75,6 @@ export const useAchievements = defineStore("achievements", () => {
     const tournamentsStore = useTournamentsStore();
     const { historyDeposits } = storeToRefs(useCashboxStore());
     const { groups } = storeToRefs(useLevelsStore());
-    const { $defaultProjectConfig } = useConfigStore();
 
     const getTournamentForAchiev = computed<IAchievement[]>(() => {
         return tournamentsStore.getAllTournamentsOnlyUser.filter((tour) => {
@@ -86,7 +85,7 @@ export const useAchievements = defineStore("achievements", () => {
     const getAchievementsAll = computed<IAchievement[]>(() => {
         const arrayAchievId = showAchievByUserStatus(
             userStatuses.getUserStatuses,
-            $defaultProjectConfig.featureFlags.enableConpoints,
+            getUnityConfig("featureFlags").enableConpoints,
         );
         const achievByGroups = groups.value.map((itemGroup) => {
             return {

@@ -1,29 +1,13 @@
 import { beforeEach, vi } from "vitest";
 
-vi.mock("pinia", async () => {
-    const actual = await vi.importActual<typeof import("pinia")>("pinia");
-    const { createUnityConfigPlugin } = await import("../src/plugins/ConfigPlugin");
-    const { baseUnityConfig } = await import("./mocks/unityConfig");
-    return {
-        ...actual,
-        createPinia: () => {
-            const pinia = actual.createPinia();
-            // @ts-expect-error -- TS2345: Argument of type '{ featureFlags: { enableConpoints: true; enableAllProviders: false; enableMysticJackpots: false; }; }' is not assignable to parameter of type 'UnityConfig'.
-            pinia.use(createUnityConfigPlugin(baseUnityConfig));
-            return pinia;
-        },
-    };
-});
-
 beforeEach(async () => {
     const { createPinia, setActivePinia } = await import("pinia");
+    const { setUnityAdapters, setUnityConfig } = await import("../src/core/registry");
+    const { createTestUnityConfig } = await import("./mocks/unityConfig");
+
+    setUnityConfig(createTestUnityConfig());
+    setUnityAdapters({});
     setActivePinia(createPinia());
-});
-
-vi.mock("../src/store/configStore", async () => {
-    const { createConfigStoreMock } = await import("./test-utils/configStoreMock");
-
-    return createConfigStoreMock();
 });
 
 vi.mock("@helpers/lootBoxes", () => ({}));

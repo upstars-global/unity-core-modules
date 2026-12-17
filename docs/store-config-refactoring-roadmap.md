@@ -1,0 +1,135 @@
+# Роадмап: изоляция сторов unity-core-modules
+
+Цель: библиотека собирается отдельно, не знает структуру проектов, получает конфигурацию при ините
+и не тянет в стартовый чанк сторы, которые на старте не нужны.
+
+## Исходное состояние (замер на v1.130.0, frontera/alpa)
+
+| Проблема | Цифры |
+|---|---|
+| Импорты алиасов проекта в `src` (`@theme`, `@config`, `@helpers`, `@modules`, `@plugins`, `@router`, `@i18n`, `@types`, `@src`) | 46 файлов |
+| `@ts-expect-error` / `@ts-ignore` в `src` | 201, из них ~60 из-за неразрешимых алиасов |
+| Конфиг проекта | один объект `UnityConfig` (3 поля), доступен только `configStore` через `$defaultProjectConfig` |
+| Сборка | нет: `vite.config.ts` ссылается на отсутствующий `src/index.ts`, приложения импортируют сырые `unity-core-modules/src/...` |
+| Файлы с импортом `unity-core-modules/src/...` | frontera 766, king-front 570 |
+| Сторы в статическом графе `entry-client.ts` | 43 из 50 |
+
+Хабы, через которые на старте подтягиваются почти все сторы:
+
+- приложение: `layouts/App/App.vue` (42 стора), `router/index.ts` (41), `controllers/authController.ts` (27);
+- библиотека: `services/cashbox.ts` (16), `services/userBalance.ts` (15), `services/user.ts` (13),
+  `services/compPoints.ts` (13), `controllers/handlerGlobalAttrs.ts` (13),
+  `controllers/userTermsAcceptingPopup.ts` (13), `controllers/WebsocketController.ts` (9).
+
+## Принятые решения
+
+1. **Реестр**, а не фабрики сторов: импорты `useXxx` в приложениях не меняются по смыслу.
+2. **Реестр на уровне модуля**: нужен и вне pinia (`http.ts`, хелперы, `StagController`).
+   Конфиг зависит только от билда проекта, между SSR-запросами не меняется.
+3. **Ленивые адаптеры только там, где вызов уже асинхронный** (попапы, тосты, нотификации).
+   Остальное передаётся синхронно и маленьким.
+4. **Сборка обязательна**: независимая проверка типов, отсутствие ошибок типов в проектах,
+   быстрее сборка приложений, гарантия, что библиотека не знает проект.
+5. **Импорт из корня пакета** (`import { useUserInfo } from "unity-core-modules"`) с рабочим
+   tree-shaking. Глубокие подпути остаются для моков и точечных импортов.
+
+## Целевой API
+
+```ts
+// приложение, store/pinia.ts
+import { createUnityCore } from "unity-core-modules/core";
+
+pinia.use(createUnityCore({
+    config: {
+        featureFlags, disabledCurrencies, referralStag,
+        locales, cookies, stag, cashbox, userStatuses, quest, banners,
+        gamesCategories, games, freshChat, gift, profile, vipClubs, compPoints, achievements,
+        customerIO, limits, brand: { logo, logoMob }, routes: { routeNames },
+    },
+    adapters: {
+        modal: () => import("@plugins/Modal"),
+        toast: () => import("@plugins/Toast"),
+        supportPopup: () => import("@modules/Popups/SupportPopup/SupportPopup.vue"),
+        notifications: () => import("@helpers/generateNotifications"),
+        gameImage, lootBoxes, userHelpers, i18n,
+    },
+}));
+
+// библиотека
+import { getUnityConfig, getUnityAdapter } from "../core/registry";
+const { DIAMOND_STATUS } = getUnityConfig("userStatuses");
+const { show } = await getUnityAdapter("modal");
+```
+
+- `UnityConfig` — интерфейс со срезами по доменам, расширяется через module augmentation.
+- `getUnityConfig` бросает понятную ошибку, если срез не зарегистрирован.
+- Обращения к конфигу на верхнем уровне модуля становятся ленивыми геттерами.
+- `$defaultProjectConfig` и `createUnityConfigPlugin` остаются deprecated-обёртками до конца миграции.
+
+## Этапы
+
+Все этапы — один тикет, три MR: unity-core-modules → frontera → king-front.
+
+### 1. Ядро реестра
+- `src/core/registry.ts`: `setUnityConfig`, `getUnityConfig`, `getUnityAdapter`, типы срезов.
+- `createUnityCore` (pinia-плагин и заполнение реестра).
+- Перевод `gameHelpers.ts`, `localization.ts`, `userBalance.ts` с `$defaultProjectConfig` на реестр.
+- Тесты реестра: незарегистрированный срез, ленивый адаптер, повторный init.
+
+### 2. Удаление алиасов по доменам
+Порядок от простого к сложному:
+1. Константы: `constsLocales`, `constsCookies`, `stagConsts`, `config`, `currencies`, `meta`, `games`, `stateFieldConfig`.
+2. Доменные конфиги: `@config/*` (cashbox, banners, quest, gift, user-statuses, vip-clubs, profile, compPoints, achievements, customerIO).
+3. Хелперы проекта: `gameImage`, `lootBoxes`, `user`, `generateNotifications`.
+4. UI и роутинг: `@plugins/Modal`, `@plugins/Toast`, `@modules/*`, `@router/routeNames`, `@i18n`, логотипы.
+
+После этапа:
+- ESLint `no-restricted-imports` запрещает алиасы проекта в `src`;
+- удалены `@ts-expect-error`, связанные с алиасами.
+
+### 3. Разрезание хабов
+- Библиотека: сервисы и контроллеры не импортируют сторы, которые нужны только в редкой ветке, —
+  `await import()` внутри функции. В первую очередь хабы из таблицы выше.
+- Приложения: `App.vue`, `router/index.ts`, `authController.ts` — сторы и сервисы, не нужные
+  для первого рендера, загружаются по требованию (guard'ы, обработчики событий, async-компоненты).
+- Критерий: сторы в статическом графе `entry-client.ts` — только нужные для первого рендера.
+  Целевое значение фиксируется по итогам замера после этапа 2.
+
+### 4. Сборка библиотеки
+- Vite library build, `preserveModules`, entry на каждый модуль `src`, `vue`/`pinia`/`vue-router`/`vue-i18n` — external.
+- `vite-plugin-dts` (или `tsc --emitDeclarationOnly`) — `.d.ts` рядом со сборкой.
+- `package.json`: `exports` с подпутями (`./store/*`, `./services/*`, `./helpers/*`, `./models/*`, `./core`), `sideEffects: false`.
+- Barrel'ы: корневой `src/index.ts` и по слоям (`store`, `services`, `helpers`, `models`, `core`) — только реэкспорты.
+  - `export default` (27 файлов) реэкспортируются под именем.
+  - Конфликты имён (`loadGamesCategories`, `loadGamesJackpots`, `loadLastGames`) переименовать.
+  - Проверить, что модули не выполняют побочных эффектов при импорте — иначе `sideEffects: false` сломает поведение.
+- Прототип на одном сторе до массовой миграции:
+  - размер чанка `index` при импорте из корня и по подпути совпадает;
+  - `vi.mock("unity-core-modules/store/...")` перехватывает импорт из корня при
+    `server.deps.inline: ["unity-core-modules"]` в Vitest приложений.
+- Сборка выполняется при установке зависимости из git (`prepare`) или публикуется артефактом в релизе semantic-release.
+- CI: `lint:tsc` библиотеки без `@ts-expect-error` на алиасы.
+
+### 5. Миграция приложений
+- Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):
+  `unity-core-modules/src/<path>` → `unity-core-modules` (именованный импорт из корня).
+- `vi.mock` в тестах (frontera 937, king-front 721): путь `unity-core-modules/src/<path>` → `unity-core-modules/<path>`,
+  мок остаётся точечным; в Vitest приложений `server.deps.inline: ["unity-core-modules"]`.
+- `createUnityCore` в `store/pinia.ts` обоих приложений, удаление `unityConfig.ts`-обёрток.
+- Удаление из `vite.config.mts` исключений для `node_modules/unity-core-modules`, если они больше не нужны.
+- Удаление deprecated `createUnityConfigPlugin` и `$defaultProjectConfig`.
+
+## Проверка
+
+- `yarn lint`, `yarn lint:tsc`, `yarn test:coverage` в библиотеке; `yarn lint:tsc` и unit-тесты в обоих приложениях.
+- Повторный замер графа `entry-client.ts` и размеров стартового чанка `index` до и после.
+- SSR: рендер главной, страницы игры, кешбокса; отсутствие hydration mismatch.
+- Ручная проверка: логин/регистрация, кешбокс, нотификации, попапы, тосты, смена локали, stag/реферальная ссылка.
+
+## Риски
+
+- Порядок инициализации: модуль читает конфиг раньше `createUnityCore` → ленивые геттеры и ошибка с названием среза.
+- Разные версии библиотеки в twins (king-front 1.129, frontera 1.130) — обновить оба до одной версии перед миграцией.
+- Объём одного тикета: кодмод механический, но ревью большое — держать коммиты по этапам.
+- Установка из git со сборкой в `prepare` замедляет `yarn install`; альтернатива — собранный артефакт в релизе.
+- Импорт из корня: каждый тестовый файл загружает всю библиотеку — медленнее старт тестов; в dev-режиме компенсируется `optimizeDeps`.

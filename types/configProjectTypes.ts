@@ -1,7 +1,2 @@
-import { type Currencies } from "../src/models/enums/currencies";
-
-export type UnityConfig = {
-    featureFlags: Record<string, boolean>;
-    disabledCurrencies: Currencies[];
-    referralStag: string | undefined;
-};
+/** @deprecated import `UnityConfig` from `src/core` */
+export type { UnityConfig } from "../src/core/types";
