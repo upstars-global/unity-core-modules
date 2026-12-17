@@ -116,6 +116,13 @@ const { show } = await getUnityAdapter("modal");
 - `vi.mock` в тестах (frontera 937, king-front 721): путь `unity-core-modules/src/<path>` → `unity-core-modules/<path>`,
   мок остаётся точечным; в Vitest приложений `server.deps.inline: ["unity-core-modules"]`.
 - `createUnityCore` в `store/pinia.ts` обоих приложений, удаление `unityConfig.ts`-обёрток.
+- Серверные пакеты: `BaseUrlHelper` и `metaHrefLangsLink` вызываются без pinia
+  (frontera: `server-ss` middlewares/helpers/routes, `server-ssr` ContextGenerator, ImageLinkHelper, PageCache;
+  king-front: то же плюс `server-core` LocaleMiddleware).
+  - Срез `locales` вынести в `front-ss/src/config/unityLocalesConfig.ts` (импортирует только `@theme/configs/constsLocales`).
+  - `server-ss/index.ts`: `setUnityConfig({ locales })` до создания express-приложения — весь сервер собран
+    одним бандлом, поэтому одного вызова достаточно.
+  - Vitest `server-ss`, `server-ssr`, `server-core`: тот же вызов в `setupFiles` (у frontera setup-файлов пока нет).
 - Удаление из `vite.config.mts` исключений для `node_modules/unity-core-modules`, если они больше не нужны.
 - Удаление deprecated `createUnityConfigPlugin` и `$defaultProjectConfig`.
 
