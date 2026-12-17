@@ -8,7 +8,7 @@ import { computed, ref } from "vue";
 
 import type { IPaymentsMethod } from "../models/PaymentsLib";
 import type { UserGroup } from "../models/user";
-import type { IPlayerPayment } from "../services/api/DTO/cashbox";
+import type { IDepositWagerNormalised, IPlayerPayment } from "../services/api/DTO/cashbox";
 import { type ICashboxPresets, IManageWithdrawConfig } from "../services/api/DTO/cashbox";
 import { TypeSystemPayment } from "../services/api/DTO/cashbox";
 import { useUserStatuses } from "./user/userStatuses";
@@ -38,6 +38,7 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
     const payoutSystems = ref<IPaymentsMethod[]>([]);
     const cashboxPresets = ref<ICashboxPresets>();
     const manageWithdraw = ref<IManageWithdrawConfig>();
+    const depositWagers = ref<IDepositWagerNormalised[]>([]);
 
     const hasMorePages = ref<Record<string, boolean>>({
         "": true,
@@ -62,6 +63,10 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
 
     function setManageWithdraw(value: IManageWithdrawConfig) {
         manageWithdraw.value = value;
+    }
+
+    function setDepositWagers(value: IDepositWagerNormalised[]) {
+        depositWagers.value = value;
     }
 
     const getWithdrawRequests = computed<IPlayerPayment[]>(() => {
@@ -105,6 +110,7 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
         historyDeposits,
         historyPayouts,
         manageWithdraw,
+        depositWagers,
 
 
         paymentSystems,
@@ -118,5 +124,6 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
         resetHistory,
         setCashboxPresets,
         setManageWithdraw,
+        setDepositWagers,
     };
 });

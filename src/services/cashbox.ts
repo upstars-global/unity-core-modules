@@ -5,15 +5,16 @@ import {
 import { storeToRefs } from "pinia";
 
 import { log } from "../controllers/Logger";
+import { currencyView } from "../helpers/currencyHelper";
 import { Currencies } from "../models/enums/currencies";
 import { EventBus } from "../plugins/EventBus";
 import { useUserBalanceService } from "../services/userBalance";
 import { useCashboxStore } from "../store/cashboxStore";
 import { useCommon } from "../store/common";
 import { useUserInfo } from "../store/user/userInfo";
-import { ActionsTransaction } from "./api/DTO/cashbox";
+import { ActionsTransaction, type IDepositWager, type IDepositWagerNormalised } from "./api/DTO/cashbox";
 import { loadCashboxPresetsReq, loadManageWithdrawConfigReq } from "./api/requests/configs";
-import { cancelWithdrawRequestByID, loadPlayerPayments } from "./api/requests/player";
+import { cancelWithdrawRequestByID, loadDepositWagersReq, loadPlayerPayments } from "./api/requests/player";
 import { usePaymentsAPI } from "./paymentsAPI";
 
 export function useCashBoxService() {
@@ -120,6 +121,29 @@ export function useCashBoxService() {
         }
     }
 
+    async function loadDepositWagers() {
+        try {
+            const { getSubunitsToUnitsByCode } = useUserInfo();
+            const data = await loadDepositWagersReq();
+            const normalise = (value: string, { currency }: IDepositWager) => currencyView(
+                value,
+                currency,
+                null,
+                getSubunitsToUnitsByCode(currency),
+            ) as string;
+            const normalisedData: IDepositWagerNormalised[] = data.map((item) => ({
+                ...item,
+                amountWagerRequirementsNormalise: normalise(item.amount_wager_requirements_cents_decimal, item),
+                amountWagerNormalise: normalise(item.amount_wager_cents_decimal, item),
+                amountLockedNormalise: normalise(item.amount_locked_cents_decimal, item),
+                depositNormalise: normalise(item.deposit, item),
+            }));
+
+            useCashboxStore().setDepositWagers(normalisedData);
+        } catch (err) {
+            log.error("LOAD_DEPOSIT_WAGERS_ERROR", err);
+        }
+    }
 
     return {
         loadPlayerPaymentsHistory,
@@ -128,5 +152,6 @@ export function useCashBoxService() {
         loadPaymentMethods,
         loadCashboxPresets,
         loadManageWithdrawConfig,
+        loadDepositWagers,
     };
 }
