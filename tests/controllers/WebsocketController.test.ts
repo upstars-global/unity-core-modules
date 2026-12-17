@@ -5,6 +5,7 @@ import type { IProjectInfo } from "../../src/services/api/DTO/info";
 import { loadProjectInfoReq } from "../../src/services/api/requests/info";
 import { loadNotificationCenterSubscriptionReq } from "../../src/services/api/requests/notificationCenter";
 import { useCommon } from "../../src/store/common";
+import { useUserInfo } from "../../src/store/user/userInfo";
 
 const mocks = vi.hoisted(() => {
     const notificationInstances: Array<{
@@ -101,6 +102,14 @@ const projectInfoWithNotificationFlow = (enabled: boolean) => ({
     },
 }) as IProjectInfo;
 
+const playerSettings = {
+    user: "client-a_42",
+    url: "wss://centrifugo.example.test",
+    client_name: "client-a",
+    token: "notification-token",
+};
+const guestSettings = { ...playerSettings, user: "", token: "guest-token" };
+
 async function importController() {
     return import("../../src/controllers/WebsocketController");
 }
@@ -109,6 +118,7 @@ describe("WebsocketController", () => {
     beforeEach(() => {
         setActivePinia(createPinia());
         vi.clearAllMocks();
+        vi.mocked(loadNotificationCenterSubscriptionReq).mockReset();
         mocks.notificationInstances.length = 0;
         vi.stubGlobal("location", { href: "https://example.test" });
     });
@@ -147,6 +157,73 @@ describe("WebsocketController", () => {
         balanceSubscription?.publicationHandler?.({ data: { amount: 100 } });
 
         expect(bus.$emit).toHaveBeenCalledWith("websocket.balance", { data: { amount: 100 } });
+    });
+
+    it("uses one prediction subscription across games and removes private channels on logout", async () => {
+        const { default: WebsocketController } = await importController();
+        const bus = { $emit: vi.fn() };
+        useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
+        vi.mocked(loadNotificationCenterSubscriptionReq)
+            .mockResolvedValueOnce(playerSettings)
+            .mockResolvedValueOnce(guestSettings);
+
+        WebsocketController.init(bus);
+        await WebsocketController.start();
+
+        const [ player ] = mocks.notificationInstances;
+        const predictions = player.subscriptions.filter(({ channel }) => channel.includes("game_insufficient_funds"));
+        expect(predictions.map(({ channel }) => channel)).toEqual([
+            "ws:client-a:game_insufficient_funds_prediction#client-a_42",
+        ]);
+        const [ prediction ] = predictions;
+        for (const gameId of [ "provider:GameA", "provider:GameB" ]) {
+            const message = { data: { type: "insufficient_funds_prediction", game_id: gameId } };
+            prediction.publicationHandler?.(message);
+            expect(bus.$emit).toHaveBeenLastCalledWith("websocket.game_insufficient_funds_prediction", message);
+        }
+        expect(prediction.subscribe).toHaveBeenCalledTimes(1);
+
+        await WebsocketController.start();
+
+        expect(player.disconnect).toHaveBeenCalledTimes(1);
+        const guest = mocks.notificationInstances[1];
+        expect(guest.subscriptions.map(({ channel }) => channel)).toEqual([
+            "ws:client-a:public:wins",
+            "ws:client-a:public:jackpots_changes",
+        ]);
+        prediction.publicationHandler?.({ data: { type: "insufficient_funds_prediction", game_id: "provider:GameB" } });
+        expect(bus.$emit).toHaveBeenCalledTimes(2);
+    });
+
+    it("ignores settings if the player logs out during the request", async () => {
+        const { default: WebsocketController } = await importController();
+        const user = useUserInfo();
+        user.updateUserInfo({ id: 42 });
+        useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
+        vi.mocked(loadNotificationCenterSubscriptionReq).mockImplementationOnce(async () => {
+            user.clearUserData();
+            return playerSettings;
+        });
+
+        await WebsocketController.start();
+
+        expect(mocks.notificationInstances).toHaveLength(0);
+    });
+
+    it("ignores player settings resolved after the guest connection starts", async () => {
+        const { default: WebsocketController } = await importController();
+        useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
+        vi.mocked(loadNotificationCenterSubscriptionReq)
+            .mockImplementationOnce(async () => {
+                await WebsocketController.start();
+                return playerSettings;
+            })
+            .mockResolvedValueOnce(guestSettings);
+
+        await WebsocketController.start();
+
+        expect(mocks.notificationInstances).toHaveLength(1);
+        expect(mocks.notificationInstances[0].disconnect).not.toHaveBeenCalled();
     });
 
     it("does not start a realtime client when notification center flag is disabled", async () => {

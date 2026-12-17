@@ -52,7 +52,7 @@ const CHANNELS_BY_TYPE = {
         "payments_changes",
         "payment_methods_updated",
         "balance",
-        "game_insufficient_funds"
+        "game_insufficient_funds_prediction",
     ],
 } as const;
 
@@ -93,7 +93,9 @@ function subscribeNotificationCenterChannels(
         const sub = client.newSubscription(channelName, {});
 
         sub.on("publication", (pub) => {
-            $bus.$emit?.(`websocket.${channel}`, pub);
+            if (client === notificationCenterClient) {
+                $bus.$emit?.(`websocket.${channel}`, pub);
+            }
         });
 
         sub.subscribe();
@@ -119,7 +121,13 @@ function handleNotificationCenterDisconnect(client: Centrifuge) {
 
 async function startNotificationCenterFlow() {
     try {
+        const user = useUserInfo();
+        const userId = user.getUserInfo.id;
         const settings = await loadNotificationCenterSubscriptionReq();
+
+        if (user.getUserInfo.id !== userId || notificationCenterClient) {
+            return false;
+        }
 
         if (!settings?.url || !settings?.token || !settings?.client_name) {
             return false;
