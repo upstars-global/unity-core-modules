@@ -1,3 +1,4 @@
+import { Centrifuge } from "centrifuge";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -210,6 +211,34 @@ describe("WebsocketController", () => {
         expect(mocks.notificationInstances).toHaveLength(0);
     });
 
+    it("uses only the latest token when the same player signs back in and the old request resolves first", async () => {
+        const { default: WebsocketController } = await importController();
+        const user = useUserInfo();
+        user.updateUserInfo({ id: 42 });
+        useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
+        const previous = Promise.withResolvers<typeof playerSettings>();
+        const current = Promise.withResolvers<typeof playerSettings>();
+        vi.mocked(loadNotificationCenterSubscriptionReq)
+            .mockReturnValueOnce(previous.promise)
+            .mockReturnValueOnce(current.promise);
+
+        const firstStart = WebsocketController.start();
+        await vi.waitFor(() => expect(loadNotificationCenterSubscriptionReq).toHaveBeenCalledTimes(1));
+        user.clearUserData();
+        user.updateUserInfo({ id: 42 });
+        const secondStart = WebsocketController.start();
+        await vi.waitFor(() => expect(loadNotificationCenterSubscriptionReq).toHaveBeenCalledTimes(2));
+
+        previous.resolve(playerSettings);
+        await firstStart;
+        expect(Centrifuge).not.toHaveBeenCalled();
+
+        current.resolve({ ...playerSettings, token: "new-token" });
+        await secondStart;
+        expect(Centrifuge).toHaveBeenCalledWith(expect.any(String), { token: "new-token" });
+        expect(mocks.notificationInstances[0].connect).toHaveBeenCalledOnce();
+    });
+
     it("ignores player settings resolved after the guest connection starts", async () => {
         const { default: WebsocketController } = await importController();
         useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
@@ -223,6 +252,21 @@ describe("WebsocketController", () => {
         await WebsocketController.start();
 
         expect(mocks.notificationInstances).toHaveLength(1);
+        expect(mocks.notificationInstances[0].disconnect).not.toHaveBeenCalled();
+    });
+
+    it("keeps the new connection when the previous settings request fails", async () => {
+        const { default: WebsocketController } = await importController();
+        useCommon().setProjectInfo(projectInfoWithNotificationFlow(true));
+        vi.mocked(loadNotificationCenterSubscriptionReq)
+            .mockImplementationOnce(async () => {
+                await WebsocketController.start();
+                throw new Error("Previous request failed");
+            })
+            .mockResolvedValueOnce(playerSettings);
+
+        await WebsocketController.start();
+
         expect(mocks.notificationInstances[0].disconnect).not.toHaveBeenCalled();
     });
 

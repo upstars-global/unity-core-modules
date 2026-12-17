@@ -13,6 +13,7 @@ import { useUserInfo } from "../store/user/userInfo";
 
 let sock: LegacyCentrifugeClient | null = null;
 let notificationCenterClient: Centrifuge | null = null;
+let latestStartId = 0;
 let bettingClient: Centrifuge | null = null;
 let $bus: Partial<IBus> = {};
 
@@ -119,13 +120,13 @@ function handleNotificationCenterDisconnect(client: Centrifuge) {
     stopNotificationCenterFlow();
 }
 
-async function startNotificationCenterFlow() {
+async function startNotificationCenterFlow(startId: number) {
     try {
         const user = useUserInfo();
         const userId = user.getUserInfo.id;
         const settings = await loadNotificationCenterSubscriptionReq();
 
-        if (user.getUserInfo.id !== userId || notificationCenterClient) {
+        if (startId !== latestStartId || user.getUserInfo.id !== userId) {
             return false;
         }
 
@@ -155,7 +156,9 @@ async function startNotificationCenterFlow() {
 
         return true;
     } catch (err) {
-        stopNotificationCenterFlow();
+        if (startId === latestStartId) {
+            stopNotificationCenterFlow();
+        }
         log.error("START_NOTIFICATION_CENTER_REALTIME_ERROR", err);
         return false;
     }
@@ -172,12 +175,13 @@ async function start() {
         return;
     }
 
+    const startId = ++latestStartId;
     disconnect();
 
     const shouldUseNotificationCenter = await shouldUseNotificationCenterFlow();
 
-    if (shouldUseNotificationCenter) {
-        await startNotificationCenterFlow();
+    if (shouldUseNotificationCenter && startId === latestStartId) {
+        await startNotificationCenterFlow(startId);
         return;
     }
 }
