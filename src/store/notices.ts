@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/generateNotifications' or its corresponding type declarations.
-import { eventsHandlers } from "@helpers/generateNotifications";
 import { defineStore, storeToRefs } from "pinia";
 import { v4 as uuid } from "uuid";
 import { computed, ref } from "vue";
@@ -66,7 +64,7 @@ export const useNoticesStore = defineStore("notices", () => {
         { data }: { data: INotification & { stage?: GiftState } },
         type: WSNotificationName | WSBettingNotificationName,
     ): void {
-        if (eventsHandlers[type]) {
+        if (getUnityConfig("notices").eventsHandlers[type]) {
             const { excludeNotificationTitles } = getUnityConfig("gifts");
             const hasExcludedTitle = excludeNotificationTitles.some((title) => data.title?.includes(title));
 
@@ -96,8 +94,10 @@ export const useNoticesStore = defineStore("notices", () => {
 
     const getAllNotifications = computed(() => {
         return notifications.value.map((notice: INotification) => {
-            if (eventsHandlers[notice.type]) {
-                return eventsHandlers[notice.type](notice);
+            const handler = getUnityConfig("notices").eventsHandlers[notice.type];
+
+            if (handler) {
+                return handler(notice);
             }
         }).filter((item) => item);
     });

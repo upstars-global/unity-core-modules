@@ -27,10 +27,6 @@ const mocks = vi.hoisted(() => {
     };
 });
 
-vi.mock("@helpers/generateNotifications", () => ({
-    eventsHandlers: {},
-}));
-
 vi.mock("../../src/controllers/Logger", () => ({
     default: {
         error: vi.fn(),

@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/gameImage' or its corresponding type declarations.
-import { getGameImagePath } from "@helpers/gameImage";
 import { storeToRefs } from "pinia";
 
 import { getUnityConfig } from "../core/registry";
@@ -10,6 +8,7 @@ import { GameDisableGeoStatus, IEnabledGames } from "../models/game";
 import { useCommon } from "../store/common";
 import { useContextStore } from "../store/context";
 import { useRootStore } from "../store/root";
+import { getGameImagePath } from "./gameImage";
 
 type IFindGameParams = {
     producer: string;

@@ -1,11 +1,8 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/user' or its corresponding type declarations.
-import { getUserIsDiamond, getUserVipGroup } from "@helpers/user";
-// @ts-expect-error -- TS2307: Cannot find module '@types/levels' or its corresponding type declarations.; TS6137: Cannot import type declaration files. Consider importing 'levels' instead of '@types/levels'.
-import type { ILevel } from "@types/levels";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
 import { getUnityConfig } from "../../core/registry";
+import type { ILevel } from "../../models/levels";
 import type { IUserStatus, UserGroup } from "../../models/user";
 import { IVipManager } from "../../models/vipManagers";
 import { useLevelsStore } from "../levels/levelsStore";
@@ -53,8 +50,8 @@ export const useUserStatuses = defineStore("userStatuses", () => {
         return !availableBonuses.value;
     });
 
-    const userVipGroup = computed<string | undefined>(() => {
-        return getUserVipGroup(getUserGroups.value);
+    const userVipGroup = computed<UserGroup | undefined>(() => {
+        return getUnityConfig("userStatuses").vipGroups.find((group) => getUserGroups.value.includes(group));
     });
 
     const isVip = computed<boolean>(() => Boolean(userVipGroup.value));
@@ -68,7 +65,7 @@ export const useUserStatuses = defineStore("userStatuses", () => {
     });
 
     const isDiamond = computed<boolean>(() => {
-        return getUserIsDiamond(userVipGroup.value);
+        return userVipGroup.value !== undefined && userVipGroup.value === getUnityConfig("userStatuses").diamondGroup;
     });
 
     const isRegisteredViaSocialNetwork = computed<boolean>(() => {

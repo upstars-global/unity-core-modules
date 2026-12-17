@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/lootBoxes' or its corresponding type declarations.
-import { mapLevelItem } from "@helpers/lootBoxes";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../../core/registry";
 import { ILevel } from "../../models/levels";
 import { IStatuses } from "../../services/api/DTO/statuses";
 
@@ -58,6 +57,8 @@ export const useLevelsStore = defineStore("levelsStore", () => {
     function setLevelsData(data: IStatuses[]) {
         const levelsList: ILevel[] = [];
         const groupsList: IStatuses[] = [];
+
+        const { mapLevelItem } = getUnityConfig("levels");
 
         for (const item of data) {
             if (item.status) {

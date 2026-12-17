@@ -78,6 +78,7 @@ export function createTestUnityConfig(overrides: UnityConfigOverrides = {}): Uni
                 FAVORITE_PAGE_CATEGORIES: [ ...MAIN_CATEGORIES, "all" ],
                 PRODUCER_PAGE_CATEGORIES: MAIN_CATEGORIES,
             },
+            cdnImageBasePath: "/some-bucket/i/s3/",
         },
         cms: {
             metaDataSSR: () => undefined,
@@ -131,6 +132,22 @@ export function createTestUnityConfig(overrides: UnityConfigOverrides = {}): Uni
             testGroupId: 11,
             vipClubStatuses: { 1: "Bronze", 2: "Silver", 3: "Gold", 4: "Platinum", 5: "Diamond" },
             backofficeProfileLink: "https://backoffice.example/players/",
+            vipGroups: [],
+            diamondGroup: 5,
+        },
+        levels: {
+            mapLevelItem: (level) => ({
+                id: String(level.id),
+                name: level.name,
+                status: level.status,
+                levelNumber: Number(String(level.id).split("_").pop()),
+                min: 0,
+                max: 0,
+                image: "",
+            }),
+        },
+        notices: {
+            eventsHandlers: {},
         },
         ...overrides,
         featureFlags: {

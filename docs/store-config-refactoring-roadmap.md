@@ -92,6 +92,14 @@ const { show } = await getUnityAdapter("modal");
 - новые срезы: `achievements`, `banners`, `cashbox`, `compPoints`, `customerIO`, `gifts`, `quest`,
   `userStatuses` (в нём же `profile.linkProfile` и `VIP_CLUB_STATUSES`).
 
+Сделано в группе 3:
+- в библиотеку перенесены одинаковые хелперы: `helpers/gameImage` (префикс — `games.cdnImageBasePath`)
+  и `filterIssuedLootBoxes` в `helpers/lootBoxes`;
+- `getUserVipGroup` / `getUserIsDiamond` — в сторе `userStatuses` по данным `userStatuses.vipGroups`
+  и `userStatuses.diamondGroup`;
+- новые срезы: `levels.mapLevelItem` (у king другой формат уровня — при подключении нужен каст к `ILevel`),
+  `notices.eventsHandlers` (из `helpers/generateNotifications`).
+
 После этапа:
 - ESLint `no-restricted-imports` запрещает алиасы проекта в `src`;
 - удалены `@ts-expect-error`, связанные с алиасами.

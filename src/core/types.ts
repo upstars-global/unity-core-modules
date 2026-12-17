@@ -1,5 +1,9 @@
 import type { IBannerConfig } from "../models/banners";
 import type { Currencies } from "../models/enums/currencies";
+import type { ILevel } from "../models/levels";
+import type { UserGroup } from "../models/user";
+import type { INotification } from "../models/WSnotices";
+import type { IStatuses } from "../services/api/DTO/statuses";
 
 export type StringDictionary = Record<string, string>;
 
@@ -56,6 +60,8 @@ export interface UnityGamesConfig {
     specialProviderName: string;
     /** CONFIG_DEFAULT_COLLECTIONS_MENU_SLUGS */
     defaultMenuCategories: Record<string, string[]>;
+    /** cdnImageBasePath: prefix of game and category images */
+    cdnImageBasePath: string;
 }
 
 export interface UnityMetaFallback {
@@ -156,6 +162,22 @@ export interface UnityUserStatusesConfig {
     vipClubStatuses: Record<string, string>;
     /** linkProfile: back office player URL, the user id is appended */
     backofficeProfileLink: string;
+    /** VIP groups (VIP_LEVELS / VIP_STATUSES), the first one the user has is the VIP group */
+    vipGroups: UserGroup[];
+    /** VIP group of the diamond club */
+    diamondGroup: UserGroup;
+}
+
+export interface UnityLevelsConfig {
+    /** mapLevelItem from helpers/lootBoxes: level group from the API → level of the project */
+    mapLevelItem: (level: IStatuses) => ILevel;
+}
+
+export type UnityNotificationHandler = (notice: INotification) => unknown;
+
+export interface UnityNoticesConfig {
+    /** eventsHandlers from helpers/generateNotifications: notification type → view model */
+    eventsHandlers: Partial<Record<string, UnityNotificationHandler>>;
 }
 
 /**
@@ -181,6 +203,8 @@ export interface UnityConfig {
     gifts: UnityGiftsConfig;
     quest: UnityQuestConfig;
     userStatuses: UnityUserStatusesConfig;
+    levels: UnityLevelsConfig;
+    notices: UnityNoticesConfig;
 }
 
 /**

@@ -1,9 +1,11 @@
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
 import { ILevel } from "../../src/models/levels";
 import { IStatuses } from "../../src/services/api/DTO/statuses";
 import { useLevelsStore } from "../../src/store/levels/levelsStore";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const mockLevel = (overrides = {}) => ({
     name: "VIP 1",
@@ -25,17 +27,18 @@ const mockGroup = (overrides = {}) => ({
     ...overrides,
 });
 
-vi.mock("@helpers/lootBoxes", () => ({
-    mapLevelItem: vi.fn((item) => ({
-        ...item,
-        name: item.name || "Mocked Level",
-        image: item.image || "mocked.png",
-        levelNumber: 99,
-    })),
-}));
-
 describe("useLevelsStore", () => {
     beforeEach(() => {
+        setUnityConfig(createTestUnityConfig({
+            levels: {
+                mapLevelItem: (item) => ({
+                    ...item,
+                    name: item.name || "Mocked Level",
+                    image: (item as unknown as { image?: string }).image || "mocked.png",
+                    levelNumber: 99,
+                } as unknown as ILevel),
+            },
+        }));
         setActivePinia(createPinia());
     });
 

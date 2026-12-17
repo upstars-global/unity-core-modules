@@ -1,6 +1,3 @@
-vi.mock("@helpers/generateNotifications", () => ({
-    eventsHandlers: {},
-}));
 vi.mock("uuid", () => ({
     v4: vi.fn(() => "mock-uuid"),
 }));
@@ -36,7 +33,6 @@ vi.mock("../../src/store/user/userStatuses", () => ({
         getUserGroups: userGroups,
     })),
 }));
-import { eventsHandlers } from "@helpers/generateNotifications";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
@@ -47,9 +43,15 @@ import { GiftState } from "../../src/services/api/DTO/gifts";
 import { useNoticesStore } from "../../src/store/notices";
 import { createTestUnityConfig } from "../mocks/unityConfig";
 
+const eventsHandlers: Record<string, ReturnType<typeof vi.fn>> = {};
+
 describe("useNoticesStore", () => {
     beforeEach(() => {
-        const config = createTestUnityConfig({ gifts: { excludeNotificationTitles: [ "EXCLUDED_TITLE" ] } });
+        Object.keys(eventsHandlers).forEach((key) => delete eventsHandlers[key]);
+        const config = createTestUnityConfig({
+            gifts: { excludeNotificationTitles: [ "EXCLUDED_TITLE" ] },
+            notices: { eventsHandlers },
+        });
         setUnityConfig({ ...config, userStatuses: { ...config.userStatuses, enabledNoticesGroupIds: [ 1, 2 ] } });
         setActivePinia(createPinia());
         eventsHandlers[WSNotificationName.PERSONAL_NOTIFICATIONS] = vi.fn(() => ({ mapped: true }));

@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/lootBoxes' or its corresponding type declarations.
-import { filterIssuedLootBoxes } from "@helpers/lootBoxes";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { filterIssuedLootBoxes } from "../helpers/lootBoxes";
 import type { IPageItemCMS } from "../services/api/DTO/CMS";
 import type { ILootbox, ILootboxesFileConfig, ILootboxItemConfig } from "../services/api/DTO/lootboxes";
 import { useCMS } from "./CMS";
