@@ -46,15 +46,17 @@ describe("unity-core registry", () => {
         });
 
         it("throws a named error for a slice that is not registered", () => {
-            setUnityConfig({ referralStag: "stag_1" });
+            setUnityConfig({ featureFlags: {} });
 
-            expect(() => getUnityConfig("featureFlags")).toThrow("config slice \"featureFlags\" is not registered");
+            expect(() => getUnityConfig("locales")).toThrow("config slice \"locales\" is not registered");
         });
 
         it("accepts a partial config with only the slices a process needs", () => {
-            setUnityConfig({ referralStag: "stag_1" });
+            const { locales } = createTestUnityConfig();
 
-            expect(getUnityConfig("referralStag")).toBe("stag_1");
+            setUnityConfig({ locales });
+
+            expect(getUnityConfig("locales")).toBe(locales);
         });
 
         it("replaces the config on repeated init", () => {

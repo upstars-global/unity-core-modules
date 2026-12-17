@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import type { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 
 import { FE_API_PREFIX } from "../../../consts/apiConfig";
 import { log } from "../../../controllers/Logger";
@@ -118,7 +116,7 @@ export async function loadGamesProvidersReq(filter?: IGamesProvidersFilter) {
 
 export async function loadCategoriesFileConfigRequest() {
     try {
-        const { data } = await http().get<Record<string, SlugCategoriesGames[]>>(`${ FE_API_PREFIX }/config/menu-categories-games`);
+        const { data } = await http().get<Record<string, string[]>>(`${ FE_API_PREFIX }/config/menu-categories-games`);
 
         return data;
     } catch (err) {

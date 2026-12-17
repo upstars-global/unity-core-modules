@@ -58,14 +58,13 @@ vi.mock("../../../src/store/games/gamesStore", () => ({
         enabledGamesConfig: mockEnabledGamesConfig,
     }),
 }));
-vi.mock("@theme/configs/games", () => ({
-    SPECIAL_GAME_PROVIDER_NAME: "special_provider",
-}));
 
 describe("store/games/gamesProviders", () => {
     beforeEach(() => {
         setActivePinia(createPinia());
-        setUnityConfig(createTestUnityConfig({ featureFlags: { enableAllProviders: false } }));
+        const config = createTestUnityConfig({ featureFlags: { enableAllProviders: false } });
+
+        setUnityConfig({ ...config, games: { ...config.games, specialProviderName: "special_provider" } });
         vi.clearAllMocks();
     });
 

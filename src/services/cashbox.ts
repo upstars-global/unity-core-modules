@@ -85,7 +85,7 @@ export function useCashBoxService() {
                 await resetCache();
             }
 
-            const [ depositMethods, cashoutMethods ] = await getPaymentsApiMethods(currencyCode);
+            const [ depositMethods, cashoutMethods ] = await getPaymentsApiMethods(currencyCode as Currencies);
 
             paymentSystems.value = depositMethods.map(srcPaymentImage);
             payoutSystems.value = cashoutMethods.map(srcPaymentImage);

@@ -1,22 +1,23 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { defaultLocaleByCountry } = vi.hoisted(() => ({
-    defaultLocaleByCountry: {
-        DE: "de",
-        default: "en",
-    } as Record<string, string>,
-}));
-
-vi.mock("@theme/configs/constsLocales", () => ({
-    COUNTRY_BY_HOST: {
-        "example.de": "DE",
-    },
-    DEFAULT_LOCALE_BY_COUNTRY: defaultLocaleByCountry,
-}));
-
+import { setUnityConfig } from "../../src/core/registry";
 import { getDefaultLocaleByHostname } from "../../src/helpers/getDefaultLocaleByHostname";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 describe("getDefaultLocaleByHostname", () => {
+    beforeEach(() => {
+        const config = createTestUnityConfig();
+
+        setUnityConfig({
+            ...config,
+            locales: {
+                ...config.locales,
+                countryByHost: { "example.de": "DE" },
+                defaultLocaleByCountry: { DE: "de", default: "en" },
+            },
+        });
+    });
+
     afterEach(() => {
         vi.unstubAllGlobals();
     });

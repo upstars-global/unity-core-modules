@@ -1,16 +1,11 @@
 // @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
 import { IRON_STATUS } from "@config/user-statuses";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constantsFreshChat' or its corresponding type declarations.
-import { PROJECT } from "@theme/configs/constantsFreshChat";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import { AVAILABLE_LOCALES } from "@theme/configs/constsLocales";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/stateFieldConfig' or its corresponding type declarations.
-import { getStateByCounty } from "@theme/configs/stateFieldConfig";
 import { storeToRefs } from "pinia";
 
 import CoveryController from "../controllers/CoveryController";
 import { cioIdentifyUser } from "../controllers/CustomerIO";
 import { log } from "../controllers/Logger";
+import { getUnityConfig } from "../core/registry";
 import { isApiError } from "../helpers/apiErrors";
 import { EnumContextFields, EnumFormFields, type IPlayerFieldsInfo } from "../models/common";
 import { type IDataForUpdatePass, type IDepositInsuranceClaimResponse, type ITwoFactorAuthData } from "../models/user";
@@ -531,7 +526,7 @@ export async function checkUserState() {
     const userPostCode = getUserInfo.value.postal_code;
 
     if (stateFieldConfig && !userState && userPostCode) {
-        const stateForEdit = getStateByCounty(getUserInfo.value.country as string, userPostCode);
+        const stateForEdit = getUnityConfig("user").getStateByCountry(getUserInfo.value.country as string, userPostCode);
 
         if (stateForEdit) {
             await sendUserData({
@@ -565,7 +560,7 @@ export async function loadUserProfile({ reload = false, route }: { reload?: bool
 
             const responseLang = response.data.language;
 
-            if (responseLang !== multilang.getUserLocale && AVAILABLE_LOCALES[responseLang] && response.data.id) {
+            if (responseLang !== multilang.getUserLocale && getUnityConfig("locales").availableLocales[responseLang] && response.data.id) {
                 // @ts-expect-error -- TS2353: Object literal may only specify known properties, and 'route' does not exist in type '{ lang: string; }'.
                 updateLocale({ lang: responseLang, route });
             }
@@ -583,7 +578,7 @@ export async function loadUserProfile({ reload = false, route }: { reload?: bool
             bus.$emit("user.login", response.data);
             cioIdentifyUser(response.data);
 
-            loadFreshChatRestoreId(PROJECT);
+            loadFreshChatRestoreId(getUnityConfig("app").project);
             loadPlayerFieldsInfo({ reload: true }).then(checkUserState);
         }
 

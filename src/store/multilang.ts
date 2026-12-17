@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import { AVAILABLE_LOCALES, DEFAULT_COUNTRY, DEFAULT_LOCALE_BY_COUNTRY } from "@theme/configs/constsLocales";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import { getLocale } from "../helpers/localeInCookies";
 import type { LocaleName, Locales } from "../services/api/DTO/multilang";
 
@@ -21,8 +20,9 @@ export const useMultilangStore = defineStore("multilang", () => {
     const locale = ref<LocaleName>("");
     const geo = ref("");
     const country = ref("");
-    const defaultCountry = ref(DEFAULT_COUNTRY);
-    const defaultLocaleByCountry = ref(DEFAULT_LOCALE_BY_COUNTRY as IDefaultLocaleByCountry);
+    const localesConfig = getUnityConfig("locales");
+    const defaultCountry = ref(localesConfig.defaultCountry);
+    const defaultLocaleByCountry = ref<IDefaultLocaleByCountry>(localesConfig.defaultLocaleByCountry);
 
     const getDefaultLang = computed(() => {
         const {
@@ -35,7 +35,7 @@ export const useMultilangStore = defineStore("multilang", () => {
 
     const getUserLocale = computed(() => {
         const cookieLocale = getLocale();
-        const activeCookieLocale = cookieLocale && AVAILABLE_LOCALES[cookieLocale] ? cookieLocale : "";
+        const activeCookieLocale = cookieLocale && localesConfig.availableLocales[cookieLocale] ? cookieLocale : "";
 
         return activeCookieLocale || locale.value || getDefaultLang.value;
     });

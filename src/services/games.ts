@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 import { storeToRefs } from "pinia";
 import { UnwrapRef } from "vue";
 
@@ -14,6 +12,7 @@ import {
     isLoaded,
 } from "../helpers/gameHelpers";
 import { isExistData } from "../helpers/isExistData";
+import { SlugCategoriesGames } from "../models/enums/gamesConsts";
 import { ICollectionItem, IGame, IGamesProvider, IRecentGames } from "../models/game";
 import { useConfigStore } from "../store/configStore";
 import { useGameCurrent } from "../store/games/gameCurrent";
@@ -42,7 +41,7 @@ import {
     loadRandomGame,
 } from "./api/requests/games";
 
-export function getMenuCategoriesBySlug(slug: string): SlugCategoriesGames[] {
+export function getMenuCategoriesBySlug(slug: string): string[] {
     const jackpotsStore = useJackpots();
     const gamesStore = useGamesCommon();
 

@@ -1,10 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/config' or its corresponding type declarations.
-import config from "@theme/configs/config";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constantsFreshChat' or its corresponding type declarations.
-import { PROJECT } from "@theme/configs/constantsFreshChat";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import { useUserInfo } from "./user/userInfo";
 
 interface ISanitizedUserData {
@@ -24,6 +21,7 @@ interface IFreshChatData {
 }
 
 export const useFreshChatStore = defineStore("freshchatStore", () => {
+    const { project, freshChat } = getUnityConfig("app");
     const newMessagesCount = ref(0);
 
     const getMessagesCount = computed(() => {
@@ -40,7 +38,7 @@ export const useFreshChatStore = defineStore("freshchatStore", () => {
         const { id, mobile_phone, email, first_name, last_name } = userInfo.value;
         if (id) {
             return {
-                externalId: `${ PROJECT }-${ id }`,
+                externalId: `${ project }-${ id }`,
                 email,
                 firstName: first_name,
                 lastName: last_name,
@@ -61,13 +59,13 @@ export const useFreshChatStore = defineStore("freshchatStore", () => {
         const externalId = userInfo.value.id;
 
         return {
-            token: config.freshChat.token,
-            widgetUuid: config.freshChat.widgetUuid,
+            token: freshChat.token,
+            widgetUuid: freshChat.widgetUuid,
             // restore have no impact without externalId
             restoreId: externalId ? restoreId.value : undefined,
             // externalId cause generating new restoreId, so we need wait initializing
             // our saved restoreId to prevent overriding
-            externalId: restoreIdLoaded.value && externalId ? `${ PROJECT }-${ externalId }` : null,
+            externalId: restoreIdLoaded.value && externalId ? `${ project }-${ externalId }` : null,
             ...(userData.value || {}),
             pending: isLoaded.value && !restoreIdLoaded.value,
         };

@@ -1,11 +1,10 @@
 // @ts-expect-error -- TS2307: Cannot find module '@helpers/gameImage' or its corresponding type declarations.
 import { getGameImagePath } from "@helpers/gameImage";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 import { storeToRefs } from "pinia";
 
 import { getUnityConfig } from "../core/registry";
 import type { IGamesAliasesConfig } from "../models/configs";
+import { SlugCategoriesGames } from "../models/enums/gamesConsts";
 import type { ICollectionItem, IDisabledGamesProvider, IGame, IGamesProvider } from "../models/game";
 import { GameDisableGeoStatus, IEnabledGames } from "../models/game";
 import { useCommon } from "../store/common";

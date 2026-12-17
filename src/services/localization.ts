@@ -1,9 +1,6 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import { AVAILABLE_LOCALES } from "@theme/configs/constsLocales";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/stagConsts' or its corresponding type declarations.
-import { AFFB_ID_KEY, STAG_PARTNER_KEY } from "@theme/configs/stagConsts";
 import type { Composer, VueI18n } from "vue-i18n";
 
+import { STAG_PARTNER_KEY } from "../consts/stag";
 import { StagController } from "../controllers/StagController";
 import { getUnityConfig } from "../core/registry";
 import { getDefaultLocaleByHostname } from "../helpers/getDefaultLocaleByHostname";
@@ -32,7 +29,7 @@ function getRequestQueryParams() {
     }
 
     if (affb_id) {
-        requestQueryParams.set(AFFB_ID_KEY, affb_id);
+        requestQueryParams.set(getUnityConfig("stag").affbIdKey, affb_id);
     }
 
     const actualStag = StagController.getStag();
@@ -54,7 +51,7 @@ export async function loadLocales() {
     const query = getRequestQueryParams();
 
     return loadLocalesReq(query.toString()).then((data: Locales) => {
-        const localesComputed = data.filter((item) => AVAILABLE_LOCALES[item.code] === true);
+        const localesComputed = data.filter((item) => getUnityConfig("locales").availableLocales[item.code] === true);
 
         setLocales(localesComputed);
         if (!getUserLocale) {

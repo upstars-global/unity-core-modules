@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/config' or its corresponding type declarations.
-import config from "@theme/configs/config";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import bodyDisableScroll from "../helpers/bodyDisableScroll";
 import type { IModalOptions } from "../models/modalOptions";
 import { EventBus as bus } from "../plugins/EventBus";
@@ -11,7 +10,7 @@ export const useUIStore = defineStore("UI", () => {
     const showModal = ref<boolean>(false);
     const modals = ref<IModalOptions[]>([]);
 
-    const colorTheme = ref<string>(config.theme);
+    const colorTheme = ref<string>(getUnityConfig("app").theme);
     const isThemeDark = ref<boolean>(colorTheme.value === "theme-dark");
     const isNotifySidebarOpen = ref(false);
     
