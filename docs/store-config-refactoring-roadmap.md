@@ -185,6 +185,12 @@ const { show } = await getUnityAdapter("modal");
   импорт `unity-core-modules/core` даёт `dist/core/registry.js` — второй экземпляр реестра рядом с `src/core/registry.ts`,
   которым пользуется остальной код через `src/...`. Кодмод переключает все импорты разом.
 - `ILevel`: `image` и `conditions` необязательные — у alpa уровень без них, `mapLevelItem` подходит без каста.
+- `featureFlags`: `Record<string, unknown>` — у king значения флагов бывают вложенными объектами.
+- Сделано: frontera `17a991fbb5`, king-front `cef833b2` — `createUnityCore` в `pinia.ts`, `unityConfig.ts` со всеми срезами,
+  `setUnityConfig({ locales })` в `server-ss/index.ts`, реестр в `tests/setup.ts`; в каждом бандле один реестр.
+  Серверным Vitest регистрация не понадобилась — тесты проходят без неё.
+
+Осталось:
 
 - Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):
   `unity-core-modules/src/<path>` → `unity-core-modules` (именованный импорт из корня).

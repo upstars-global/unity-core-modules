@@ -200,7 +200,8 @@ export interface UnityI18nConfig {
  * Optional slices have library defaults (see `UNITY_CONFIG_DEFAULTS`).
  */
 export interface UnityConfig {
-    featureFlags: Record<string, boolean>;
+    /** project feature flags; values may be nested objects (king) */
+    featureFlags: Record<string, unknown>;
     disabledCurrencies?: Currencies[];
     referralStag?: string;
     locales: UnityLocalesConfig;

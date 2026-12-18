@@ -83,7 +83,7 @@ export const useAchievements = defineStore("achievements", () => {
     const getAchievementsAll = computed<IAchievement[]>(() => {
         const arrayAchievId = showAchievByUserStatus(
             userStatuses.getUserStatuses,
-            getUnityConfig("featureFlags").enableConpoints,
+            Boolean(getUnityConfig("featureFlags").enableConpoints),
         );
         const achievByGroups = groups.value.map((itemGroup) => {
             return {
