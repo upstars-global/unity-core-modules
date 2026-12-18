@@ -190,24 +190,64 @@ const { show } = await getUnityAdapter("modal");
   `setUnityConfig({ locales })` в `server-ss/index.ts`, реестр в `tests/setup.ts`; в каждом бандле один реестр.
   Серверным Vitest регистрация не понадобилась — тесты проходят без неё.
 
-Осталось:
+- Кодмод сделан: frontera `a7ade994b7` (769 файлов), king-front `2ca17abb` (572 файла).
+  - `import … from "unity-core-modules/src/<path>"` → именованный импорт из корня; по подпути остаются
+    `import * as`, `services/api/requests/*` и модули, которые грузит `tests/setup.ts` (`unityConfig.ts`, `unityLocalesConfig.ts`).
+  - `vi.mock`, `importActual`, динамические `import()` → `unity-core-modules/<path>` (динамический импорт сохраняет ленивый чанк).
+  - Vitest приложений: `server.deps.inline: ["unity-core-modules"]` и плагин `unityCoreImports()` из `unity-core-modules/vite`.
+    Без плагина импорт из корня в тесте загружает всю библиотеку, и раз её тянет уже `tests/setup.ts`, моки в тестах не применяются
+    (395 из 398 файлов frontera падали). Плагин по `dist/exports-map.json` разбивает корневой импорт на импорты модулей-владельцев.
+  - Сборки frontera и king-front: один реестр в каждом бандле (client, server, service-module, server-ss).
+- Найдено по ходу:
+  - Rollup в `dist` превращал `import { log }` в импорт `default` — моки `Logger` только с `log` переставали работать.
+    `export default log` удалён (приложения импортируют `log` по имени).
+  - `store/notices` открывал IndexedDB при импорте модуля — перенесено в setup стора.
+  - `.d.ts` теряли типы плагинов dayjs (`quarter`) — `/// <reference types … preserve="true" />` в `helpers/dayjs`.
+  - `server-ss` собирается с `moduleResolution: node` и не видит подпути `exports`: типы для него берутся из корня,
+    плагин — через `typesVersions`.
 
-- Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):
-  `unity-core-modules/src/<path>` → `unity-core-modules` (именованный импорт из корня).
-- `vi.mock` в тестах (frontera 937, king-front 721): путь `unity-core-modules/src/<path>` → `unity-core-modules/<path>`,
-  мок остаётся точечным; в Vitest приложений `server.deps.inline: ["unity-core-modules"]`.
-- `createUnityCore` в `store/pinia.ts` обоих приложений, удаление `unityConfig.ts`-обёрток.
-  - адаптеры: `toast: () => import("@plugins/Toast").then(m => m.default)`, `modal` — так же,
-    `supportPopup: () => import("@modules/Popups/SupportPopup/SupportPopup.vue").then(m => m.default)`.
-- Серверные пакеты: `BaseUrlHelper` и `metaHrefLangsLink` вызываются без pinia
-  (frontera: `server-ss` middlewares/helpers/routes, `server-ssr` ContextGenerator, ImageLinkHelper, PageCache;
-  king-front: то же плюс `server-core` LocaleMiddleware).
-  - Срез `locales` вынести в `front-ss/src/config/unityLocalesConfig.ts` (импортирует только `@theme/configs/constsLocales`).
-  - `server-ss/index.ts`: `setUnityConfig({ locales })` до создания express-приложения — весь сервер собран
-    одним бандлом, поэтому одного вызова достаточно.
-  - Vitest `server-ss`, `server-ssr`, `server-core`: тот же вызов в `setupFiles` (у frontera setup-файлов пока нет).
-- Удаление из `vite.config.mts` исключений для `node_modules/unity-core-modules`, если они больше не нужны.
-- Удаление deprecated `createUnityConfigPlugin` и `$defaultProjectConfig`.
+Осталось:
+- Удалить deprecated `createUnityConfigPlugin`, `$defaultProjectConfig` и `types/configProjectTypes`.
+- После перехода на поставку из этапа 6 убрать из `exports` переходные `./src/*`.
+
+### 6. Поставка и локальная разработка
+Цель: в теге релиза только сборка, без исходников и без сборки при `yarn install`; в разработке библиотека
+подключается из локального клона, как раньше через `yarn link`.
+
+Состав пакета: `package.json` (без `scripts.prepare` и `devDependencies`), `dist`, `tooling`, `types`, `ai-kit`,
+`README.md`, `CHANGELOG.md`. `ai-kit` нужен: приложения читают правила из `node_modules/unity-core-modules/ai-kit`.
+
+Релиз — артефакт в git (рекомендуется):
+- semantic-release на `main` считает версию и changelog как сейчас; шаг `@semantic-release/exec` вызывает
+  `scripts/release-artifact.mjs <version>`: `yarn build`, сборка состава пакета во временной папке, коммит в ветку `release`
+  (родитель — предыдущий релиз, история артефактов линейная), тег `v<version>` на этом коммите, push.
+  Теги исходников переименовать (`tagFormat: "src-v${version}"`), чтобы `v*` всегда указывали на артефакт.
+- Приложения: `"unity-core-modules": "upstars-global/unity-core-modules#v1.133.0"` — тот же доступ по git, что сейчас,
+  установка без сборки (секунды вместо ~19 с), в lock — sha артефакта.
+- Альтернатива — GitHub Packages (`npm publish`, `"unity-core-modules": "npm:@upstars-global/unity-core-modules@^1.133.0"`):
+  нормальный semver и диапазоны, но токен нужен в CI, Docker-сборках и у каждого разработчика.
+
+Ветки для окружений:
+- CI на push в ветку задачи собирает тот же артефакт и force-push'ит его в ветку `build/<branch>` (без тега).
+- Стейдж приложения ставит `#build/UN-3593`; обновление — `yarn upgrade unity-core-modules`. Ветки `build/*` удаляются после merge.
+
+Локальная разработка — `yarn link` + сборка в watch:
+- В библиотеке: `yarn link` один раз, затем `yarn dev` — новый скрипт: `vite build --watch` + `tsc -p tsconfig.build.json --watch`
+  + пересборка `exports-map.json` при изменении barrel'ов.
+- В приложении: `yarn link unity-core-modules`, обычный `yarn dev`. Связанный пакет лежит вне `node_modules`:
+  Vite его не пребандлит и следит за `dist`, Vitest инлайнит. Возврат — `yarn unlink unity-core-modules && yarn install --force`.
+- В `vite.config.mts` обоих приложений нужен `resolve.dedupe: ["vue", "pinia", "vue-router", "vue-i18n"]`: у связанной
+  библиотеки свой `node_modules`, без dedupe появятся два pinia и сторы библиотеки не увидят активный pinia.
+- Удобнее, если понадобится: режим исходников — переменная `UNITY_CORE_SRC=../unity-core-modules` включает alias
+  `unity-core-modules` → `<путь>/src/index.ts` и `unity-core-modules/*` → `<путь>/src/*`. HMR прямо по `.ts`, без watch-сборки,
+  но `tsc` приложения продолжает видеть типы из `dist` — для проверки типов всё равно нужна сборка.
+
+Шаги:
+1. `files`/состав пакета и `scripts/release-artifact.mjs`; `release.config.js`: `tagFormat`, exec-шаг.
+2. CI: workflow `build/<branch>` для веток задач.
+3. `yarn dev` в библиотеке, `resolve.dedupe` в приложениях, раздел «Локальная разработка» в README библиотеки и приложений.
+4. Убрать `prepare` из `package.json` и переходные `./src/*` из `exports`.
+5. Приложения переходят с `#UN-3593` на `#build/UN-3593`, после релиза — на `#v<version>`.
 
 ## Проверка
 
@@ -221,5 +261,5 @@ const { show } = await getUnityAdapter("modal");
 - Порядок инициализации: модуль читает конфиг раньше `createUnityCore` → ленивые геттеры и ошибка с названием среза.
 - Разные версии библиотеки в twins (king-front 1.129, frontera 1.130) — обновить оба до одной версии перед миграцией.
 - Объём одного тикета: кодмод механический, но ревью большое — держать коммиты по этапам.
-- Установка из git со сборкой в `prepare` замедляет `yarn install`; альтернатива — собранный артефакт в релизе.
-- Импорт из корня: каждый тестовый файл загружает всю библиотеку — медленнее старт тестов; в dev-режиме компенсируется `optimizeDeps`.
+- Установка из git со сборкой в `prepare` замедляет `yarn install` — решается артефактом из этапа 6.
+- Импорт из корня в тестах загружал бы всю библиотеку — снято плагином `unityCoreImports()`; карта имён генерируется при сборке, новое имя без пересборки плагин не найдёт и оставит импорт из корня.
