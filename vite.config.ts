@@ -1,9 +1,9 @@
 /// <reference types="vitest/config" />
 
-import { globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 
 const packageJson = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
     dependencies: Record<string, string>;
@@ -17,6 +17,44 @@ const entries = Object.fromEntries(
         resolve(file),
     ]),
 );
+
+/**
+ * `yarn dev` (`vite build --watch`): Rollup writes every module on each rebuild, and an application on `yarn link`
+ * would reload once per file. In watch mode only outputs whose content changed are written.
+ */
+function writeChangedOnly(): Plugin {
+    let watch = false;
+    let outDir = "";
+
+    return {
+        name: "unity-core-modules:write-changed-only",
+        configResolved(config) {
+            watch = Boolean(config.build.watch);
+            outDir = resolve(config.root, config.build.outDir);
+        },
+        generateBundle(_options, bundle) {
+            if (!watch) {
+                return;
+            }
+
+            for (const [ fileName, output ] of Object.entries(bundle)) {
+                const target = resolve(outDir, fileName);
+
+                if (!existsSync(target)) {
+                    continue;
+                }
+
+                const current = readFileSync(target, "utf8");
+                const next = output.type === "chunk" ? output.code : String(output.source);
+
+                // on disk a chunk also ends with the sourceMappingURL comment that Rollup appends when writing
+                if (current === next || current.replace(/\n\/\/# sourceMappingURL=\S+\s*$/, "") === next.replace(/\s+$/, "")) {
+                    delete bundle[fileName];
+                }
+            }
+        },
+    };
+}
 
 export default defineConfig({
     build: {
@@ -39,7 +77,7 @@ export default defineConfig({
             },
         },
     },
-    plugins: [],
+    plugins: [ writeChangedOnly() ],
     // @ts-expect-error -- TS2769: No overload matches this call.
     test: {
         reporters: process.env.GITHUB_ACTIONS ? [ "dot", "github-actions" ] : [ "dot" ],

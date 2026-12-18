@@ -48,8 +48,9 @@ Applications install the built package, never the sources:
 2. In the application root: `yarn link unity-core-modules`, then its usual `yarn dev` or tests.
 3. Back to the installed version: `yarn unlink unity-core-modules && yarn install --force`.
 
-Applications dedupe `vue`, `pinia`, `vue-router` and `vue-i18n` in their Vite config: a linked package has its own
-`node_modules`, and a second `pinia` would leave the library stores without the active pinia.
+Applications dedupe `vue`, `pinia`, `vue-router`, `vue-i18n` and `dayjs` in their Vite config: a linked package has its own
+`node_modules`; a second `pinia` would leave the library stores without the active pinia, a second `dayjs` would miss
+the plugins the library registers.
 
 Unit tests of the applications use `unityCoreImports()` from `unity-core-modules/vite` and inline the package, so a root
 import does not load the whole library and `vi.mock("unity-core-modules/<path>")` replaces the module behind the barrel.
