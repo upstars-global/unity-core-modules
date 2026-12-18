@@ -1,0 +1,143 @@
+import { type IPlayerFieldsInfo } from "../models/common";
+import { type IDataForUpdatePass, type IDepositInsuranceClaimResponse, type ITwoFactorAuthData } from "../models/user";
+import { type IUserLimit } from "./api/DTO/userLimits";
+import { type IPlayerGroup } from "./api/requests/player";
+export declare function loadPlayerFieldsInfo({ reload }?: {
+    reload: boolean;
+}): Promise<IPlayerFieldsInfo | undefined>;
+export declare function loadBettingPlayerSettings(): Promise<void>;
+export declare function loadSumsubToken(levelName?: string): Promise<string>;
+export declare function loadSumsubVerificationStatus(): Promise<void>;
+export declare function loadUserDocs({ reload }?: {
+    reload?: boolean | undefined;
+}): Promise<import(".").IDocument[] | undefined>;
+export declare function uploadUserDoc({ file, description }: {
+    file: File;
+    description: string;
+}): Promise<void | Error>;
+export declare function deleteUserDoc(id: string): Promise<void>;
+export declare function loadUserGameHistory(): Promise<void>;
+export declare function setDepositBonusCode(code: string): Promise<{
+    promoIsValid: boolean;
+} | undefined>;
+export declare function deleteDepositBonusCode(): Promise<void>;
+export declare function useBonuses(data: {
+    can_issue: boolean;
+}): Promise<void>;
+export declare function activateUserCoupon(code: string): Promise<import(".").UserCouponStatuses | undefined>;
+export declare function activateBettingCoupon(code: string): Promise<import(".").IActiveCouponResp>;
+export declare function loadUserActiveSessions(): Promise<void>;
+export declare function closeUserSessionById(sessionId: number): Promise<void>;
+export declare function updateUserPassword({ current_password, password, password_confirmation }: IDataForUpdatePass): Promise<unknown>;
+export declare function loadTwoFactor(): Promise<ITwoFactorAuthData | null>;
+export declare function activateTwoFactor(code: string): Promise<ITwoFactorAuthData>;
+export declare function deleteTwoFactor(code: string): Promise<unknown>;
+export declare function loadUserSubscriptions({ reload }: {
+    reload?: boolean | undefined;
+}): Promise<import(".").ISubscriptions | undefined>;
+export declare function putUserSubscription(data: any): Promise<import(".").ISubscriptions | undefined>;
+export declare function loadUserSettings(): Promise<import(".").IUserSettings | undefined>;
+export declare function restorePasswordRequest(payload: any): Promise<unknown>;
+export declare function restorePasswordRestore(payload: any): Promise<unknown>;
+export declare function confirmPlayer(token: string): Promise<import(".").HttpResponse<import("..").IUserData>>;
+export declare function confirmEmailResend(captcha: string): Promise<import(".").HttpResponse<unknown>>;
+export declare function sendFreshChatRestoreId(restoreId: string, project: string): Promise<void>;
+export declare function loadUserStats(): Promise<import(".").IPlayerStats | undefined>;
+export declare function loadUserBonuses(): Promise<import(".").IBettingBonus[] | undefined>;
+export declare function loadAvailableBonusesStatus(): Promise<import("./api/requests/player").AvailableBonusesResponse | undefined>;
+export declare function updateAuthDetailsProviders(data: {
+    user: Record<string, unknown>;
+}): Promise<import(".").HttpResponse<import("..").IUserInfo> | undefined>;
+export declare function loadFreshChatRestoreId(project: string): Promise<void>;
+export declare function sendUserData(data: Record<string, unknown>): Promise<import(".").HttpResponse<unknown>>;
+export declare function checkUserState(): Promise<void>;
+export declare function loadUserProfile({ reload, route }?: {
+    reload?: boolean;
+    route?: string;
+}): Promise<import(".").HttpResponse<import("..").IUserInfo> | {
+    data: {
+        user_id: string;
+        level: number;
+        hash: string;
+        userDataIsSet: boolean;
+        dataIsLoaded: boolean;
+        dataUserLoadedOneTime: boolean;
+        id: number;
+        email: string;
+        auth_fields_missed: string[];
+        statuses: {
+            name: string | number;
+            id: string | number;
+        }[];
+        created_at: string;
+        current_sign_in_at: string;
+        confirmed_at: string;
+        currency: string;
+        language: string;
+        deposit_bonus_code: null | string;
+        can_issue_bonuses: boolean;
+        profession: null;
+        autoregistered: boolean;
+        autologin_link: null | string;
+        verified: boolean;
+        license_name: string;
+        sow_questionnaire_expires_at: null | string;
+        two_factor_enabled: boolean;
+        address: null | string;
+        nickname: null | string;
+        gender: null | string;
+        receive_promos: boolean;
+        city: null | string;
+        first_name: null | string;
+        receive_sms_promos: boolean;
+        postal_code: null | string;
+        country: null | string;
+        date_of_birth: null | string;
+        last_name: null | string;
+        place_of_birth?: string | undefined;
+        nationality?: string | undefined;
+        time_zone?: string | undefined;
+        receive_promos_via_phone_calls?: boolean | undefined;
+        agreed_to_partner_promotions?: boolean | undefined;
+        wechat?: string | undefined;
+        personal_id_number?: string | undefined;
+        mobile_phone?: string | undefined;
+        personal_id_number_type?: string | undefined;
+        title?: string | undefined;
+        skype?: string | undefined;
+        security_question?: string | undefined;
+        security_answer?: string | undefined;
+        state?: string | undefined;
+        full_name?: string | undefined;
+        cpf_brasil?: string | undefined;
+        iban?: string | undefined;
+        sumsub_verified: null | boolean;
+    };
+} | undefined>;
+export declare function changeUserToGroup(groupForAdding?: IPlayerGroup, groupForRemoving?: IPlayerGroup): Promise<void>;
+export declare function loadUserManager(): Promise<{
+    groupId: string | number;
+    managerName: string;
+    telegramLink: string;
+    whatsAppLink: string;
+    email: string;
+    phone: string;
+    time: string;
+    avatar: string;
+} | null>;
+export declare function loadUserLimits(): Promise<IUserLimit[] | undefined>;
+export declare function createNewUserLimit(dataLimit: IUserLimit): Promise<IUserLimit[] | undefined>;
+export declare function updateUserLimit(dataLimit: IUserLimit): Promise<IUserLimit[] | undefined>;
+export declare function deleteUserLimit(limitId: number): Promise<IUserLimit[] | undefined>;
+export declare function confirmUserLimitChange(token: string): Promise<void>;
+export declare function resetActiveDepositGift(): Promise<void>;
+export declare function userAccessCheck(): Promise<{
+    status: number;
+    statusText: string;
+    data: unknown;
+    headers: Headers;
+} | undefined>;
+export declare function leadPlayerStartSeasonInfo(): Promise<void>;
+export declare function loadActiveSeason(): Promise<void>;
+export declare function loadDepositInsuranceStatus(): Promise<void>;
+export declare function claimDepositInsurance(): Promise<IDepositInsuranceClaimResponse | undefined>;

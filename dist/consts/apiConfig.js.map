@@ -1,0 +1,1 @@
+{"version":3,"file":"apiConfig.js","sources":["../../src/consts/apiConfig.ts"],"sourcesContent":["export const FE_API_PREFIX = \"/api-fe\";\n"],"names":[],"mappings":"AAAO,MAAM,gBAAgB;"}

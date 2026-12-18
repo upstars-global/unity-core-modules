@@ -1,0 +1,1 @@
+{"version":3,"file":"cashbox.js","sources":["../../src/consts/cashbox.ts"],"sourcesContent":["export const PAYMENT_HIDE_SOFORT = \"sofort\";\n"],"names":[],"mappings":"AAAO,MAAM,sBAAsB;"}

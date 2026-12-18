@@ -1,0 +1,1 @@
+{"version":3,"file":"BrowserList.js","sources":["../../src/consts/BrowserList.ts"],"sourcesContent":["export const BrowserList = {\n    chrome: \"Chrome\",\n    safari: \"Safari\",\n    safariMobile: \"Mobile Safari\",\n};\n\n"],"names":[],"mappings":"AAAO,MAAM,cAAc;AAAA,EACvB,QAAQ;AAAA,EACR,QAAQ;AAAA,EACR,cAAc;AAClB;"}

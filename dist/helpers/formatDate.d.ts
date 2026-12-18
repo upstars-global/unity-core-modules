@@ -1,0 +1,12 @@
+import type { ConfigType } from "dayjs";
+import { STATUS_PROMO } from "../models/enums/tournaments";
+import { dayjs } from "./dayjs";
+export declare function formatDate(date: ConfigType, format?: string): string;
+export declare function formatDateL(date: ConfigType, format?: string): string;
+export declare function formatDateUS(date: ConfigType, format?: string): string;
+export declare function dayMonthYear(date: ConfigType, format?: string): string;
+export declare function timeUTC(date: ConfigType, t: (key: string) => string): string;
+export declare function timeFromNow(date: ConfigType): string;
+export declare function timeFromNowUTC(date: ConfigType, format?: string): string | undefined;
+export declare function parseCmsDate(date: ConfigType): dayjs.Dayjs;
+export declare function getEventStatus(startAt: ConfigType, endAt: ConfigType): STATUS_PROMO;
