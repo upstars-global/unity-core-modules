@@ -1,21 +1,7 @@
 import type { PiniaPlugin } from "pinia";
 
 import { setUnityAdapters, setUnityConfig } from "./registry";
-import type { UnityConfig, UnityCoreOptions } from "./types";
-
-declare module "pinia" {
-    // type parameters must match pinia's declaration for interface merging
-    // eslint-disable-next-line unused-imports/no-unused-vars
-    export interface DefineStoreOptionsBase<S, Store> {
-        /** @deprecated read the config with `getUnityConfig(slice)` */
-        projectConfiguration?: boolean
-    }
-
-    export interface PiniaCustomProperties {
-        /** @deprecated read the config with `getUnityConfig(slice)` */
-        $defaultProjectConfig: UnityConfig
-    }
-}
+import type { UnityCoreOptions } from "./types";
 
 /**
  * Registers the project configuration and adapters for unity-core-modules.
@@ -25,9 +11,6 @@ export function createUnityCore({ config, adapters = {} }: UnityCoreOptions): Pi
     setUnityConfig(config);
     setUnityAdapters(adapters);
 
-    return ({ store, options }) => {
-        if (options.projectConfiguration) {
-            store.$defaultProjectConfig = config;
-        }
-    };
+    // the registry holds everything; the plugin only marks the place in the app init
+    return () => {};
 }

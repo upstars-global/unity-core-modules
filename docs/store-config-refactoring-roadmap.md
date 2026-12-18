@@ -64,7 +64,7 @@ const { show } = await getUnityAdapter("modal");
 - `UnityConfig` — интерфейс со срезами по доменам, расширяется через module augmentation.
 - `getUnityConfig` бросает понятную ошибку, если срез не зарегистрирован.
 - Обращения к конфигу на верхнем уровне модуля становятся ленивыми геттерами.
-- `$defaultProjectConfig` и `createUnityConfigPlugin` остаются deprecated-обёртками до конца миграции.
+- `$defaultProjectConfig` и `createUnityConfigPlugin` были deprecated-обёртками на время миграции, удалены в этапе 5.
 
 ## Этапы
 
@@ -206,9 +206,8 @@ const { show } = await getUnityAdapter("modal");
   - `server-ss` собирается с `moduleResolution: node` и не видит подпути `exports`: типы для него берутся из корня,
     плагин — через `typesVersions`.
 
-Осталось:
-- Удалить deprecated `createUnityConfigPlugin`, `$defaultProjectConfig` и `types/configProjectTypes`.
-- После перехода на поставку из этапа 6 убрать из `exports` переходные `./src/*`.
+- Удалены deprecated `createUnityConfigPlugin`, `$defaultProjectConfig` (опция стора `projectConfiguration`)
+  и `types/configProjectTypes`; переходные `./src/*` убраны из `exports`.
 
 ### 6. Поставка и локальная разработка
 Цель: в теге релиза только сборка, без исходников и без сборки при `yarn install`; в разработке библиотека
