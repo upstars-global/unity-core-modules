@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 26.13.1
           cache: "yarn"
-      # the artifact script builds itself, `prepare` would only build twice
+      # the artifact script builds itself; no git hooks on CI
       - name: Install dependencies
         run: yarn install --frozen-lockfile --ignore-scripts
       - name: Publish build branch

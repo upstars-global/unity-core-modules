@@ -78,7 +78,7 @@
     "barrels": "node scripts/barrels.mjs",
     "lint": "eslint",
     "lint:tsc": "tsc --noEmit",
-    "prepare": "(husky || true) && yarn build",
+    "prepare": "husky || true",
     "ci": "find . -type d -name \"node_modules\" -prune -exec rm -rf {} + && yarn cache clean && yarn",
     "depcruise:test": "depcruise src --include-only '^src'",
     "depcruise:svg": "depcruise --include-only '^src' --output-type dot src | dot -T svg > dependencygraph.svg",
