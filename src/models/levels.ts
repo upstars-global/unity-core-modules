@@ -58,7 +58,10 @@ export interface ILevel {
     levelNumber: number;
     min: number;
     max: number;
-    image: string;
+    /** level image, when the project has one */
+    image?: string;
+    /** level conditions from the API, when the project keeps them */
+    conditions?: Condition[];
 }
 
 export interface IGroup {

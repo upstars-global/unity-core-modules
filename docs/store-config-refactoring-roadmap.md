@@ -178,6 +178,14 @@ const { show } = await getUnityAdapter("modal");
   и `vi.mock` по подпути не перехватывает импорт из корня.
 
 ### 5. Миграция приложений
+Найдено при подключении frontera:
+- TypeScript не подставляет `.ts` к целям `exports`, поэтому переходные пути явные: `./src/*` → `./src/*.ts`,
+  `./src/*.ts` → `./src/*.ts`, каталог `./src/helpers/PhoneHelpers` → его `index.ts` (то же для `./types/*`).
+- До кодмода приложение берёт ядро через `src/...` (`unity-core-modules/src/core/createUnityCore`, `.../registry`):
+  импорт `unity-core-modules/core` даёт `dist/core/registry.js` — второй экземпляр реестра рядом с `src/core/registry.ts`,
+  которым пользуется остальной код через `src/...`. Кодмод переключает все импорты разом.
+- `ILevel`: `image` и `conditions` необязательные — у alpa уровень без них, `mapLevelItem` подходит без каста.
+
 - Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):
   `unity-core-modules/src/<path>` → `unity-core-modules` (именованный импорт из корня).
 - `vi.mock` в тестах (frontera 937, king-front 721): путь `unity-core-modules/src/<path>` → `unity-core-modules/<path>`,

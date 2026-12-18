@@ -44,8 +44,11 @@
       "types": "./dist/store/index.d.ts",
       "default": "./dist/store/index.js"
     },
-    "./src/*": "./src/*",
-    "./types/*": "./types/*",
+    "./src/helpers/PhoneHelpers": "./src/helpers/PhoneHelpers/index.ts",
+    "./src/*.ts": "./src/*.ts",
+    "./src/*": "./src/*.ts",
+    "./types/*.ts": "./types/*.ts",
+    "./types/*": "./types/*.ts",
     "./package.json": "./package.json",
     "./*": {
       "types": "./dist/*.d.ts",

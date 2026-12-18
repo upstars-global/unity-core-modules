@@ -51,7 +51,7 @@ export const useLevelsStore = defineStore("levelsStore", () => {
             return el.id === level.id;
         });
 
-        return item ? item.image : "";
+        return item?.image ?? "";
     }
 
     function setLevelsData(data: IStatuses[]) {
