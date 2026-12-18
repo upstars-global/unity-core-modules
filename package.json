@@ -55,9 +55,6 @@
       "types": "./tooling/vite.d.ts",
       "default": "./tooling/vite.mjs"
     },
-    "./src/helpers/PhoneHelpers": "./src/helpers/PhoneHelpers/index.ts",
-    "./src/*.ts": "./src/*.ts",
-    "./src/*": "./src/*.ts",
     "./types/*.ts": "./types/*.ts",
     "./types/*": "./types/*.ts",
     "./package.json": "./package.json",
@@ -76,6 +73,7 @@
   "scripts": {
     "test": "vitest",
     "test:coverage": "vitest --coverage",
+    "dev": "node scripts/dev.mjs",
     "build": "node scripts/barrels.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/exports-map.mjs",
     "barrels": "node scripts/barrels.mjs",
     "lint": "eslint",

@@ -22,11 +22,37 @@ Shared TypeScript modules for Vue 3 / Pinia frontend projects.
 
 ## Commands
 
+- `yarn dev` - build, then rebuild `dist` on change (for `yarn link`).
 - `yarn test` - run Vitest.
 - `yarn test:coverage` - run Vitest with coverage.
 - `yarn lint` - run ESLint.
 - `yarn lint:tsc` - run TypeScript checks.
 - `yarn depcruise:check` - run dependency-cruiser thresholds.
+
+## Delivery
+
+Applications install the built package, never the sources:
+
+- Release: semantic-release on `main` tags sources as `src-v<version>` and runs `scripts/release-artifact.mjs`, which commits
+  `dist`, `tooling`, `types`, `ai-kit` and a trimmed `package.json` to the `release` branch and tags that commit `v<version>`.
+  Applications pin `"unity-core-modules": "upstars-global/unity-core-modules#v<version>"`.
+- Task branches: every push builds the same artifact into `build/<branch>` (`.github/workflows/build-branch.yml`).
+  A staging application can use `#build/<branch>`; `yarn upgrade unity-core-modules` takes the latest build.
+  The build branch is deleted together with the task branch.
+- `node scripts/release-artifact.mjs --branch <name>` without `--push` builds the artifact commit locally and prints its sha.
+
+## Local development
+
+1. In this repository: `yarn link` once, then `yarn dev` — a full build, then `dist` and declarations rebuilt on change.
+   Restart `yarn dev` after adding a new module: the list of build entries is read at start.
+2. In the application root: `yarn link unity-core-modules`, then its usual `yarn dev` or tests.
+3. Back to the installed version: `yarn unlink unity-core-modules && yarn install --force`.
+
+Applications dedupe `vue`, `pinia`, `vue-router` and `vue-i18n` in their Vite config: a linked package has its own
+`node_modules`, and a second `pinia` would leave the library stores without the active pinia.
+
+Unit tests of the applications use `unityCoreImports()` from `unity-core-modules/vite` and inline the package, so a root
+import does not load the whole library and `vi.mock("unity-core-modules/<path>")` replaces the module behind the barrel.
 
 ## AI Context
 

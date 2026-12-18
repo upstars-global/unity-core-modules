@@ -242,12 +242,23 @@ const { show } = await getUnityAdapter("modal");
   `unity-core-modules` → `<путь>/src/index.ts` и `unity-core-modules/*` → `<путь>/src/*`. HMR прямо по `.ts`, без watch-сборки,
   но `tsc` приложения продолжает видеть типы из `dist` — для проверки типов всё равно нужна сборка.
 
-Шаги:
-1. `files`/состав пакета и `scripts/release-artifact.mjs`; `release.config.js`: `tagFormat`, exec-шаг.
-2. CI: workflow `build/<branch>` для веток задач.
-3. `yarn dev` в библиотеке, `resolve.dedupe` в приложениях, раздел «Локальная разработка» в README библиотеки и приложений.
-4. Убрать `prepare` из `package.json` и переходные `./src/*` из `exports`.
-5. Приложения переходят с `#UN-3593` на `#build/UN-3593`, после релиза — на `#v<version>`.
+Сделано:
+- `scripts/release-artifact.mjs`: `--version <x.y.z>` → коммит в `release` (родитель — прошлый релиз) и тег `v<x.y.z>`;
+  `--branch <name>` → `build/<name>` без родителя, force-push; без `--push` только локальный коммит. Коммит собирается
+  через временный индекс, рабочее дерево не трогается. Проверено: артефакт ставится из git за ~2,5 с без сборки,
+  в пакете `dist`, `tooling`, `types`, `ai-kit`, `README.md`, `CHANGELOG.md` и урезанный `package.json`.
+- `release.config.js`: `tagFormat: "src-v${version}"`, `publishCmd` вызывает скрипт с `--push`; ссылка diff в Slack — по `src-v`.
+- `.github/workflows/build-branch.yml`: push в ветку задачи → `build/<ветка>`; удаление ветки удаляет `build/<ветка>`.
+- `yarn dev` (`scripts/dev.mjs`): сборка, затем `vite build --watch`, `tsc --watch`, barrel'ы и `exports-map.json` при изменениях `src`.
+- Приложения: `resolve.dedupe` (`vue`, `pinia`, `vue-router`, `vue-i18n`) в `vite.config.mts` и Vitest, раздел в readme.
+- Переходные `./src/*` убраны из `exports`.
+
+Осталось (после push):
+1. Перед первым релизом поставить тег исходников на последний релиз, иначе semantic-release не найдёт предыдущую версию:
+   `git tag src-v1.132.0 v1.132.0 && git push origin src-v1.132.0`.
+2. Разрешить GitHub Actions push в `release` и `build/*` (защита веток, если включена).
+3. Приложения: `#UN-3593` → `#build/UN-3593` после первого прогона CI, после релиза — `#v<version>`.
+4. Затем убрать `prepare` (и `.npmignore`) из библиотеки — пока приложения ставят ветку исходников, сборка при установке нужна.
 
 ## Проверка
 
