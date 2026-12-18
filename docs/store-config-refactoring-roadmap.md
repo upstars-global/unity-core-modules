@@ -228,7 +228,7 @@ const { show } = await getUnityAdapter("modal");
 
 Ветки для окружений:
 - CI на push в ветку задачи собирает тот же артефакт и force-push'ит его в ветку `build/<branch>` (без тега).
-- Стейдж приложения ставит `#build/UN-3593`; обновление — удалить запись `unity-core-modules@…` из `yarn.lock` и `yarn install` (`yarn upgrade` оставляет закреплённый коммит). Ветки `build/*` удаляются после merge.
+- Стейдж приложения ставит `#build/UN-3593`; обновление — `yarn core:update` (`tooling/update.mjs`: убирает запись пакета из `yarn.lock` и запускает `yarn install`; `yarn upgrade` оставляет закреплённый коммит). Ветки `build/*` удаляются после merge.
 
 Локальная разработка — `yarn link` + сборка в watch:
 - В библиотеке: `yarn link` один раз, затем `yarn dev` — новый скрипт: `vite build --watch` + `tsc -p tsconfig.build.json --watch`
