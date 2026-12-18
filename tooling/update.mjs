@@ -1,6 +1,8 @@
 /**
  * Takes the latest build of the unity-core-modules ref the application pins (`#build/<branch>` or `#v<version>`).
  * Run from the application root: `node node_modules/unity-core-modules/tooling/update.mjs` (the `core:update` script).
+ * `--lock-only` only drops the lock entry, for a script that installs afterwards anyway (the application's `yarn ci`,
+ * which deletes `node_modules` together with this file before it installs).
  *
  * yarn 1 keeps the commit locked in `yarn.lock` for a git dependency: `yarn install` reinstalls it and `yarn upgrade`
  * re-resolves the whole dependency tree. Dropping only this package's lock entry makes `yarn install` resolve
@@ -27,7 +29,7 @@ function installedVersion(root) {
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).version : "none";
 }
 
-function main(root) {
+function main(root, { lockOnly }) {
     const lockFile = join(root, "yarn.lock");
 
     if (!existsSync(lockFile)) {
@@ -38,6 +40,11 @@ function main(root) {
     const lock = readFileSync(lockFile, "utf8");
 
     writeFileSync(lockFile, dropLockEntry(lock));
+
+    if (lockOnly) {
+        console.log(`${ NAME }: lock entry dropped, the next install resolves the pinned ref again (now ${ before })`);
+        return;
+    }
 
     const { status } = spawnSync("yarn", [ "install" ], { cwd: root, stdio: "inherit" });
 
@@ -53,5 +60,5 @@ function main(root) {
 
 // realpath: under `yarn link` the script is started through a symlink
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    main(process.cwd());
+    main(process.cwd(), { lockOnly: process.argv.includes("--lock-only") });
 }
