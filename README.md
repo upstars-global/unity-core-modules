@@ -37,7 +37,9 @@ Applications install the built package, never the sources:
   `dist`, `tooling`, `types`, `ai-kit` and a trimmed `package.json` to the `release` branch and tags that commit `v<version>`.
   Applications pin `"unity-core-modules": "upstars-global/unity-core-modules#v<version>"`.
 - Task branches: every push builds the same artifact into `build/<branch>` (`.github/workflows/build-branch.yml`).
-  A staging application can use `#build/<branch>`; `yarn upgrade unity-core-modules` takes the latest build.
+  A staging application can use `#build/<branch>`. yarn 1 keeps the commit locked in `yarn.lock`, and `yarn upgrade`
+  either keeps it or re-resolves the whole dependency tree: to take the latest build, delete the `unity-core-modules@…`
+  entry from `yarn.lock` and run `yarn install`.
   The build branch is deleted together with the task branch.
 - `node scripts/release-artifact.mjs --branch <name>` without `--push` builds the artifact commit locally and prints its sha.
 
