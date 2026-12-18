@@ -18,9 +18,9 @@ import {
 import { GiftState } from "../services/api/DTO/gifts";
 import { useUserStatuses } from "./user/userStatuses";
 
-const { notificationDB } = useNotificationDB();
-
 export const useNoticesStore = defineStore("notices", () => {
+    // opened with the store, not on import: the package is `sideEffects: false`
+    const { notificationDB } = useNotificationDB();
     const { getUserGroups } = storeToRefs(useUserStatuses());
 
     const headerNotices = ref<IConfigNotice[]>([]);

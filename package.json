@@ -7,6 +7,13 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "vite": [
+        "tooling/vite.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -44,6 +51,10 @@
       "types": "./dist/store/index.d.ts",
       "default": "./dist/store/index.js"
     },
+    "./vite": {
+      "types": "./tooling/vite.d.ts",
+      "default": "./tooling/vite.mjs"
+    },
     "./src/helpers/PhoneHelpers": "./src/helpers/PhoneHelpers/index.ts",
     "./src/*.ts": "./src/*.ts",
     "./src/*": "./src/*.ts",
@@ -65,7 +76,7 @@
   "scripts": {
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "build": "node scripts/barrels.mjs --check && vite build && tsc -p tsconfig.build.json",
+    "build": "node scripts/barrels.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/exports-map.mjs",
     "barrels": "node scripts/barrels.mjs",
     "lint": "eslint",
     "lint:tsc": "tsc --noEmit",
