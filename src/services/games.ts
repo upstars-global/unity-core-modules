@@ -1,4 +1,4 @@
-import { storeToRefs } from "pinia";
+import { getActivePinia, storeToRefs } from "pinia";
 import { UnwrapRef } from "vue";
 
 import { log } from "../controllers/Logger";
@@ -15,7 +15,6 @@ import { isExistData } from "../helpers/isExistData";
 import { SlugCategoriesGames } from "../models/enums/gamesConsts";
 import { ICollectionItem, IGame, IGamesProvider, IRecentGames } from "../models/game";
 import { useConfigStore } from "../store/configStore";
-import { useGameCurrent } from "../store/games/gameCurrent";
 import { useGamesCategory } from "../store/games/gamesCategory";
 import { useGamesFavorite } from "../store/games/gamesFavorite";
 import { useGamesProviders } from "../store/games/gamesProviders";
@@ -303,10 +302,18 @@ export async function deleteGameFromFavorites(idGame: number) {
     trackSmarticoAction("GAME_REMOVED_FROM_FAVORITES", { game_id: idGame });
 }
 
+/** The current game store is needed only on the game page, so it is imported on demand. */
+async function loadGameCurrentStore() {
+    const pinia = getActivePinia();
+    const { useGameCurrent } = await import("../store/games/gameCurrent");
+
+    return useGameCurrent(pinia);
+}
+
 // @ts-expect-error -- TS2366: Function lacks ending return statement and return type does not include 'undefined'.
 export async function loadGameBySeoTitle(seoTitle: string, producer: string, restrict: boolean = false): Promise<IGame> {
     const { setGameToCache, getGameFromCache } = useGamesCommon();
-    const { setToCurrentGame } = useGameCurrent();
+    const { setToCurrentGame } = await loadGameCurrentStore();
     const gameFromCache = getGameFromCache({ seoTitle, producer });
 
     if (gameFromCache) {
@@ -330,7 +337,7 @@ export async function loadGameBySeoTitle(seoTitle: string, producer: string, res
 
 export async function loadGameBySlug(slug: string) {
     const { setGameToCache, getGameFromCache } = useGamesCommon();
-    const { setToCurrentGame } = useGameCurrent();
+    const { setToCurrentGame } = await loadGameCurrentStore();
     const gameInCache = getGameFromCache({ identifier: slug });
 
     if (gameInCache) {

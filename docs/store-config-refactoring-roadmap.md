@@ -120,6 +120,20 @@ const { show } = await getUnityAdapter("modal");
 - Критерий: сторы в статическом графе `entry-client.ts` — только нужные для первого рендера.
   Целевое значение фиксируется по итогам замера после этапа 2.
 
+Сделано в библиотеке (замер — сторы в статическом графе модуля, только импорты `src`):
+- после групп 1–4 хабы библиотеки почти распались: `services/cashbox` 16 → 3, `handlerGlobalAttrs` 13 → 1,
+  `userTermsAcceptingPopup` 13 → 2 (в исходном замере сторы тянулись через алиасы проекта);
+- `services/user` 11 → 6: сторы страниц профиля (`userDocuments`, `userGamesHistory`, `userSecurity`,
+  `userVerificationSumsub`, `userLimits`) импортируются внутри функций;
+- `services/games` 8 → 7: `gameCurrent` импортируется в `loadGameBySeoTitle` / `loadGameBySlug`;
+- активный pinia берётся до `await import()` и передаётся в стор явно — после `await` при SSR активным
+  может быть pinia другого запроса;
+- остальные сторы хабов (`userInfo`, `common`, `multilang`, `userStatuses`, `gifts`, `configStore`, каталог игр)
+  нужны при старте и остаются статическими.
+
+Часть приложений (`App.vue`, `router/index.ts`, `authController.ts`) — вместе с этапом 5:
+итоговый граф `entry-client.ts` меряется только в приложении.
+
 ### 4. Сборка библиотеки
 - Vite library build, `preserveModules`, entry на каждый модуль `src`, `vue`/`pinia`/`vue-router`/`vue-i18n` — external.
 - `vite-plugin-dts` (или `tsc --emitDeclarationOnly`) — `.d.ts` рядом со сборкой.

@@ -1,4 +1,4 @@
-import { storeToRefs } from "pinia";
+import { getActivePinia, storeToRefs } from "pinia";
 
 import CoveryController from "../controllers/CoveryController";
 import { cioIdentifyUser } from "../controllers/CustomerIO";
@@ -12,13 +12,8 @@ import { useCommon } from "../store/common";
 import { useConfigStore } from "../store/configStore";
 import { useGiftsStore } from "../store/gifts";
 import { useMultilangStore } from "../store/multilang";
-import { useUserDocuments } from "../store/user/userDocuments";
-import { userGamesHistory } from "../store/user/userGamesHistory";
 import { useUserInfo } from "../store/user/userInfo";
-import { useUserLimits } from "../store/user/userLimits";
-import { useUserSecurity } from "../store/user/userSecurity";
 import { useUserStatuses } from "../store/user/userStatuses";
-import { useUserVerificationSumsub } from "../store/user/userVerificationSumsub";
 import { type IUserLimit } from "./api/DTO/userLimits";
 import { isHttpError } from "./api/http";
 import { userAccessCheckReq } from "./api/requests/auth";
@@ -104,8 +99,26 @@ export async function loadBettingPlayerSettings() {
     }
 }
 
+/*
+ * Stores of profile pages are imported on demand, so the startup chunk does not carry them.
+ * The active pinia is taken before the import: after an `await` it may belong to another SSR request.
+ */
+async function loadSumsubStore() {
+    const pinia = getActivePinia();
+    const { useUserVerificationSumsub } = await import("../store/user/userVerificationSumsub");
+
+    return useUserVerificationSumsub(pinia);
+}
+
+async function loadSecurityStore() {
+    const pinia = getActivePinia();
+    const { useUserSecurity } = await import("../store/user/userSecurity");
+
+    return useUserSecurity(pinia);
+}
+
 export async function loadSumsubToken(levelName?: string): Promise<string> {
-    const { setAccessToken } = useUserVerificationSumsub();
+    const { setAccessToken } = await loadSumsubStore();
     const response = await getSumsubTokenReq(levelName);
 
     if (response?.access_token) {
@@ -116,8 +129,8 @@ export async function loadSumsubToken(levelName?: string): Promise<string> {
 }
 
 export async function loadSumsubVerificationStatus(): Promise<void> {
-    const sumsubStore = useUserVerificationSumsub();
     const userInfoStore = useUserInfo();
+    const sumsubStore = await loadSumsubStore();
     const { getUserInfo } = storeToRefs(userInfoStore);
 
     const userId = getUserInfo.value.id;
@@ -145,7 +158,9 @@ export async function loadSumsubVerificationStatus(): Promise<void> {
 
 
 export async function loadUserDocs({ reload = false } = {}) {
-    const userDocumentsStore = useUserDocuments();
+    const pinia = getActivePinia();
+    const { useUserDocuments } = await import("../store/user/userDocuments");
+    const userDocumentsStore = useUserDocuments(pinia);
     const { documents } = storeToRefs(userDocumentsStore);
 
     try {
@@ -187,8 +202,11 @@ export async function deleteUserDoc(id: string): Promise<void> {
 }
 
 export async function loadUserGameHistory() {
+    const pinia = getActivePinia();
+
     try {
-        const userGamesHistoryStore = userGamesHistory();
+        const { userGamesHistory } = await import("../store/user/userGamesHistory");
+        const userGamesHistoryStore = userGamesHistory(pinia);
 
         const data = await loadUserGameHistoryReq();
 
@@ -251,7 +269,7 @@ export async function activateBettingCoupon(code: string) {
 
 export async function loadUserActiveSessions(): Promise<void> {
     try {
-        const { setUserActiveSessions } = useUserSecurity();
+        const { setUserActiveSessions } = await loadSecurityStore();
         const data = await loadUserActiveSessionsReq();
 
         setUserActiveSessions(data);
@@ -261,9 +279,11 @@ export async function loadUserActiveSessions(): Promise<void> {
 }
 
 export async function closeUserSessionById(sessionId: number): Promise<void> {
+    const securityStorePending = loadSecurityStore();
+
     try {
         await closeUserSessionByIdReq(sessionId);
-        const userSecurityStore = useUserSecurity();
+        const userSecurityStore = await securityStorePending;
         const { userActiveSessions } = storeToRefs(userSecurityStore);
 
         const activeSessions = userActiveSessions.value
@@ -293,7 +313,7 @@ export async function updateUserPassword(
 
 export async function loadTwoFactor(): Promise<ITwoFactorAuthData | null> {
     try {
-        const { setTwoFactorData } = useUserSecurity();
+        const { setTwoFactorData } = await loadSecurityStore();
         const { data, status } = await loadTwoFactorReq();
         if (status === 204) {
             return null;
@@ -308,7 +328,7 @@ export async function loadTwoFactor(): Promise<ITwoFactorAuthData | null> {
 }
 
 export async function activateTwoFactor(code: string): Promise<ITwoFactorAuthData> {
-    const userSecurityStore = useUserSecurity();
+    const userSecurityStore = await loadSecurityStore();
     const { twoFactorData } = storeToRefs(userSecurityStore);
 
     try {
@@ -650,7 +670,9 @@ export async function loadUserManager() {
 }
 
 export async function loadUserLimits() {
-    const userLimitsStore = useUserLimits();
+    const pinia = getActivePinia();
+    const { useUserLimits } = await import("../store/user/userLimits");
+    const userLimitsStore = useUserLimits(pinia);
 
     try {
         const data = await loadUserLimitsReq();
