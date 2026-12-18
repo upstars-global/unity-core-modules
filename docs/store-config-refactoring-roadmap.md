@@ -166,9 +166,16 @@ const { show } = await getUnityAdapter("modal");
 `vi.mock("unity-core-modules/store/logoStore")` перехватывает импорт из корня при
 `server.deps.inline: ["unity-core-modules"]` (Vitest 5 из frontera).
 
-Осталось решить: как `dist` попадает в приложения. Сейчас приложения ставят пакет из git, где `dist` нет,
-поэтому до решения работают только импорты `src/...`. Варианты: сборка в `prepare` при установке из git
-или коммит `dist` в релизный тег через `@semantic-release/git`.
+Доставка `dist` — сборка в `prepare`: yarn 1 при установке из git ставит devDependencies библиотеки,
+запускает `prepare` (`husky` + `yarn build`) и упаковывает результат. Упаковка учитывает `.npmignore`
+(копия `.gitignore` без `dist/`), поэтому состав пакета прежний плюс `dist`.
+Проверено установкой `git+file://…#UN-3593` в чистый проект: ~19 с, `dist` с `.d.ts` на месте,
+прототип выше даёт те же цифры, весь `dist` загружается нативным Node 26 (479 экспортов из корня).
+
+- Плагины dayjs импортируются с `.js` (`dayjs/plugin/utc.js`): у dayjs нет `exports`, и нативный ESM Node
+  без расширения их не находит — это важно для SSR и Vitest, если пакет не бандлится.
+- В Vitest приложений нужен `server.deps.inline: ["unity-core-modules"]`: без него `dist` исполняет Node,
+  и `vi.mock` по подпути не перехватывает импорт из корня.
 
 ### 5. Миграция приложений
 - Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):
