@@ -1,7 +1,7 @@
-import dayjs from "dayjs";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { dayjs } from "../../helpers/dayjs";
 import { type Currencies } from "../../models/enums/currencies";
 import type { IUserStatus } from "../../models/user";
 import type { IVipAdventuresDayConfig } from "../../models/vipAdventures";

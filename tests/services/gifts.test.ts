@@ -13,14 +13,6 @@ vi.mock("../../src/services/api/requests/gifts", () => ({
     getPlayerFreespinsReq: vi.fn(),
 }));
 
-vi.mock("@src/config/gift", () => ({
-    TYPE_GIFT_BONUS: "bonus",
-    TYPE_GIFT_DEPOSIT: "deposit",
-    TYPE_GIFT_REGISTRATION: "registration",
-    TYPE_GIFT_FS: "fs",
-    STATUSES_GIFT_ISSUED: "issued",
-}));
-
 import * as configReqs from "../../src/services/api/requests/configs";
 import * as giftReqs from "../../src/services/api/requests/gifts";
 import {

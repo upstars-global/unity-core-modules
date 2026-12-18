@@ -1,6 +1,4 @@
-// @ts-expect-error -- TS2307: Cannot find module '@router/routeNames' or its corresponding type declarations.
-import { routeNames } from "@router/routeNames";
-
+import { ROUTE_NAMES } from "../consts/routeNames";
 import { BOTTOM_MENU, CUSTOM_PAGE_TYPE, PAGE, TOP_MENU_TYPE } from "../consts/staticPages";
 import type { IPageCMSPrepare } from "../models/CMS";
 import type { IPageItemConfig } from "../services/api/DTO/CMS";
@@ -53,7 +51,7 @@ export function resolveUrlFromRoute(route: { path: string; name?: string; meta?:
         return route.meta.metaUrl;
     }
 
-    if (route?.name === routeNames.main) {
+    if (route?.name === ROUTE_NAMES.main) {
         return "/home";
     }
     return route?.path ?? "";

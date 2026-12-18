@@ -3,6 +3,68 @@
   "version": "1.132.0",
   "description": "",
   "type": "module",
+  "sideEffects": [
+    "./dist/helpers/dayjs.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "vite": [
+        "tooling/vite.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./consts": {
+      "types": "./dist/consts/index.d.ts",
+      "default": "./dist/consts/index.js"
+    },
+    "./controllers": {
+      "types": "./dist/controllers/index.d.ts",
+      "default": "./dist/controllers/index.js"
+    },
+    "./helpers": {
+      "types": "./dist/helpers/index.d.ts",
+      "default": "./dist/helpers/index.js"
+    },
+    "./models": {
+      "types": "./dist/models/index.d.ts",
+      "default": "./dist/models/index.js"
+    },
+    "./plugins": {
+      "types": "./dist/plugins/index.d.ts",
+      "default": "./dist/plugins/index.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "default": "./dist/services/index.js"
+    },
+    "./store": {
+      "types": "./dist/store/index.d.ts",
+      "default": "./dist/store/index.js"
+    },
+    "./vite": {
+      "types": "./tooling/vite.d.ts",
+      "default": "./tooling/vite.mjs"
+    },
+    "./types/*.ts": "./types/*.ts",
+    "./types/*": "./types/*.ts",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/upstars-global/unity-core-modules.git"
@@ -13,9 +75,12 @@
   "scripts": {
     "test": "vitest",
     "test:coverage": "vitest --coverage",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/barrels.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/exports-map.mjs",
+    "barrels": "node scripts/barrels.mjs",
     "lint": "eslint",
     "lint:tsc": "tsc --noEmit",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "ci": "find . -type d -name \"node_modules\" -prune -exec rm -rf {} + && yarn cache clean && yarn",
     "depcruise:test": "depcruise src --include-only '^src'",
     "depcruise:svg": "depcruise --include-only '^src' --output-type dot src | dot -T svg > dependencygraph.svg",

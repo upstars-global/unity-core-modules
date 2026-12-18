@@ -1,12 +1,10 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
 import { loadWinners } from "../../src/services/stats";
 import { useWinners } from "../../src/store/winners";
-
-vi.mock("@helpers/gameImage", () => ({
-    getGameImagePath: vi.fn().mockImplementation((id) => `/images/${id}.png`),
-}));
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const mockGet = vi.fn();
 
@@ -18,6 +16,8 @@ vi.mock("../../src/services/api/http", () => ({
 
 describe("useWinners store", () => {
     beforeEach(() => {
+        const config = createTestUnityConfig();
+        setUnityConfig({ ...config, games: { ...config.games, cdnImageBasePath: "/images/" } });
         setActivePinia(createPinia());
         mockGet.mockReset();
     });

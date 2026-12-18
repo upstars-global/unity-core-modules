@@ -28,7 +28,7 @@ This repository contains shared TypeScript modules for Vue 3 / Pinia frontend pr
 - `src/services/api` - HTTP client, request functions, and API DTOs.
 - `src/services` - higher-level service functions that call API request modules and update stores.
 - `src/store` - Pinia stores using setup-store syntax.
-- `src/plugins` - shared plugins such as `ConfigPlugin` and `EventBus`.
+- `src/plugins` - shared plugins such as `EventBus`.
 - `types` - project-level ambient/shared type declarations.
 - `tests` - unit tests mirroring `src` folders plus shared mocks and setup.
 
@@ -42,7 +42,7 @@ This repository contains shared TypeScript modules for Vue 3 / Pinia frontend pr
 
 - Pinia stores generally use `defineStore("storeName", () => { ... })` with `ref`, `shallowRef`, and `computed`.
 - Stores expose state, computed values, and setter/action functions directly from the setup callback.
-- `createUnityConfigPlugin` injects `$defaultProjectConfig` only into stores that opt in with `projectConfiguration: true`.
+- Project config and adapters are injected once at app init with `createUnityCore({ config, adapters })` (`src/core`); code reads them through `getUnityConfig(slice)` / `getUnityAdapter(name)`.
 - API request modules live under `src/services/api/requests`; higher-level orchestration usually belongs in `src/services`.
 - The HTTP client in `src/services/api/http.ts` is fetch-based and keeps axios-like request/response shapes for compatibility.
 - Client requests retry selected network/timeout errors; server requests use a shorter timeout and do not retry.

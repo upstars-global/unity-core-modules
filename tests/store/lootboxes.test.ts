@@ -5,12 +5,6 @@ import { ref } from "vue";
 import { EnumLootboxState } from "../../src/models/enums/lootboxes";
 import { useLootboxesStore } from "../../src/store/lootboxes";
 
-vi.mock("@helpers/lootBoxes", () => ({
-    filterIssuedLootBoxes: vi.fn((list) =>
-        list
-            .filter(({ stage, group_key }) => stage === EnumLootboxState.issued && group_key.startsWith("wheel"))),
-}));
-
 vi.mock("../../src/store/user/userStatuses", () => ({
     useUserStatuses: () => ({
         getUserGroups: ref([ 1, 2 ]),

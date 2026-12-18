@@ -1,12 +1,8 @@
-import {
-    BANNER_CATEGORY_TERMS_CONDITIONS,
-// @ts-expect-error -- TS2307: Cannot find module '@config/banners' or its corresponding type declarations.
-} from "@config/banners";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/meta' or its corresponding type declarations.
-import { metaDataSSR } from "@theme/configs/meta";
 import { storeToRefs } from "pinia";
 
+import { BANNER_CATEGORY_TERMS_CONDITIONS } from "../consts/banners";
 import { log } from "../controllers/Logger";
+import { getUnityConfig } from "../core/registry";
 import { isExistData } from "../helpers/isExistData";
 import { normalizeCmsHtml } from "../helpers/normalizeCmsHtml";
 import { replaceCurrentYearPlaceholder } from "../helpers/replaceStringHelper";
@@ -120,7 +116,7 @@ function buildMetaSEO(data: IPageItemCMS, locale: string): ICurrentPageMeta {
         };
     }
 
-    const fallback = metaDataSSR(locale);
+    const fallback = getUnityConfig("cms").metaDataSSR(locale);
 
     return {
         metaTitle: fallback?.title,

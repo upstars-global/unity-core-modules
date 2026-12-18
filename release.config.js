@@ -13,6 +13,8 @@ function finalizeContext (context) {
 
 export default {
     branches: [ "main" ],
+    // `v<version>` tags point at the built artifact (scripts/release-artifact.mjs), source releases are `src-v<version>`
+    tagFormat: "src-v${version}",
     preset: "conventionalcommits",
     plugins: [
         [ "@semantic-release/commit-analyzer", {
@@ -62,6 +64,7 @@ export default {
         "@semantic-release/changelog",
         [ "@semantic-release/exec", {
             prepareCmd: "node -e \"let pkg=require('./package.json'); pkg.version='${nextRelease.version}'; require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2));\"",
+            publishCmd: "node scripts/release-artifact.mjs --version ${nextRelease.version} --push",
             successCmd: "node send-slack-notification.js \"${nextRelease.version}\" \"${process.env.REPO_URL}\"",
         } ],
         [ "@semantic-release/git", {

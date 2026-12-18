@@ -125,8 +125,4 @@ export const useConfigStore = defineStore("configStore", () => {
         isSearchMetaTagsConfigEnabled,
         getCurrentMetaTags,
     };
-},
-{
-    projectConfiguration: true, // кастомная опция только для нужных сторах
-},
-);
+});

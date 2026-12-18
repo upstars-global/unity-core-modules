@@ -1,14 +1,10 @@
-import {
-    LOCALES,
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-} from "@theme/configs/constsLocales";
-
+import { getUnityConfig } from "../core/registry";
 import { getDefaultLocaleByHostname } from "./getDefaultLocaleByHostname";
 
 function getPathLocale(pathname: string): string | null {
     const [ , lang ] = pathname.split("/");
 
-    return Object.values(LOCALES).includes(lang) ? lang : null;
+    return Object.values(getUnityConfig("locales").locales).includes(lang) ? lang : null;
 }
 
 interface IResConfig {

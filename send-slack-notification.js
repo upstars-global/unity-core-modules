@@ -16,7 +16,7 @@ if (!SLACK_WEBHOOK_URL) {
 // Get the first 10 lines from CHANGELOG.md (latest updates)
 let changelog = "";
 try {
-    /* eslint-disable */
+     
     changelog = execSync('head -n 10 CHANGELOG.md').toString().trim()
 } catch (err) {
     console.error('❌ Error reading CHANGELOG.md:', err.message)
@@ -25,7 +25,7 @@ try {
 // Generate URLs
 const branchUrl = `${ repoUrl }/tree/${ branch }`
 const authorUrl = `https://github.com/${ author }`
-const diffUrl = `${ repoUrl }/compare/v${ version.replace(/\.\d+$/, '.0') }...v${ version }`
+const diffUrl = `${ repoUrl }/compare/src-v${ version.replace(/\.\d+$/, '.0') }...src-v${ version }`
 const changelogUrl = `${ repoUrl }/blob/main/CHANGELOG.md`
 
 const message = {

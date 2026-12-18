@@ -28,6 +28,10 @@ const loadHttpModule = async (isServer: boolean) => {
         },
     }));
 
+    const { setUnityConfig } = await import("../../src/core/registry");
+    const { createTestUnityConfig } = await import("../mocks/unityConfig");
+    setUnityConfig(createTestUnityConfig());
+
     const mod = await import("../../src/services/api/http");
     return { ...mod, eventEmit, logError };
 };
