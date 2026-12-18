@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@plugins/Toast' or its corresponding type declarations.
-import toast from "@plugins/Toast";
 import { onBeforeUnmount, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 
+import { getUnityAdapter } from "../core/registry";
 import { putUserSubscription } from "../services/user";
 import { useUserInfo } from "../store/user/userInfo";
 import { log } from "./Logger";
@@ -14,6 +13,7 @@ export function useGlobalHandler(): void {
     async function reqReceivePromo(): Promise<void> {
         // @ts-expect-error Property 'receive_promos' does not exist
         const { receive_promos } = userStore.getUserSubscriptions;
+        const toast = await getUnityAdapter("toast");
 
         if (receive_promos) {
             toast.show({

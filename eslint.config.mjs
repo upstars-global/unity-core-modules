@@ -30,6 +30,23 @@ export default [
         },
     },
     {
+        name: "unity-core-modules/no-project-aliases",
+        files: [ "src/**/*.{js,ts,vue}" ],
+        rules: {
+            "no-restricted-imports": [
+                "error",
+                {
+                    patterns: [
+                        {
+                            regex: "^@(config|theme|helpers|modules|plugins|router|i18n|controllers|store|consts|components)(/|$)",
+                            message: "The library must not import project modules: read a config slice or an adapter from core/registry.",
+                        },
+                    ],
+                },
+            ],
+        },
+    },
+    {
         files: [ "**/*.cjs" ],
         languageOptions: {
             globals: {

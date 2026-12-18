@@ -1,3 +1,5 @@
+import type { Component } from "vue";
+
 import type { IBannerConfig } from "../models/banners";
 import type { Currencies } from "../models/enums/currencies";
 import type { ILevel } from "../models/levels";
@@ -180,6 +182,18 @@ export interface UnityNoticesConfig {
     eventsHandlers: Partial<Record<string, UnityNotificationHandler>>;
 }
 
+export interface UnityLogoConfig {
+    /** theme images/BrandImages/logo.svg: logo when CMS has none */
+    full: string;
+    /** theme images/BrandImages/logo-mob.svg: mobile logo when CMS has none */
+    mobile: string;
+}
+
+export interface UnityI18nConfig {
+    /** translation outside components, e.g. `(i18n.instance || i18n.init()).t` */
+    t: (key: string) => string;
+}
+
 /**
  * Project configuration, split into slices by domain.
  * Each slice is read on its own with `getUnityConfig(slice)`.
@@ -205,15 +219,38 @@ export interface UnityConfig {
     userStatuses: UnityUserStatusesConfig;
     levels: UnityLevelsConfig;
     notices: UnityNoticesConfig;
+    logo: UnityLogoConfig;
+    i18n: UnityI18nConfig;
+}
+
+export interface UnityToastOptions {
+    text: string;
+    type: string;
+    image?: string;
+    id?: number | string;
+}
+
+export interface UnityModalOptions {
+    name: string;
+    component: Component;
+    mobileFriendly?: boolean;
+    blockCloseOverlay?: boolean;
+    fullScreenMobile?: boolean;
+    props?: Record<string, unknown>;
 }
 
 /**
- * Project implementations the library needs but must not import directly
- * (popups, toasts, notifications, etc.). Filled in by the next stages of the
- * refactoring; a project may also extend it with module augmentation.
+ * Project implementations the library needs but must not import directly.
+ * Loaded lazily on first use with `getUnityAdapter(name)`; a project may extend it with module augmentation.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- extended by later stages and augmentation
-export interface UnityAdapters {}
+export interface UnityAdapters {
+    /** plugins/Toast */
+    toast: { show: (options: UnityToastOptions) => void };
+    /** plugins/Modal */
+    modal: { show: (options: UnityModalOptions) => void };
+    /** modules/Popups/SupportPopup/SupportPopup.vue: popup to accept the terms */
+    supportPopup: Component;
+}
 
 export type UnityAdapterLoader<T> = () => T | Promise<T>;
 

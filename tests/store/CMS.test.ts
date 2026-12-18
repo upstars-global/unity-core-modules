@@ -53,14 +53,6 @@ vi.mock("@theme/configs/meta", () => ({
     })),
 }));
 
-vi.mock("@i18n", () => ({
-    default: () => ({}),
-}));
-
-vi.mock("@router/routeNames", () => ({
-    routeNames: { main: "main" },
-}));
-
 
 describe("useCMS store", () => {
     beforeEach(() => {

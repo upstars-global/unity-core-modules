@@ -1,15 +1,12 @@
-const supportPopup = defineAsyncComponent(() => {
-    // @ts-expect-error -- TS2307: Cannot find module '@modules/Popups/SupportPopup/SupportPopup.vue' or its corresponding type declarations.
-    return import("@modules/Popups/SupportPopup/SupportPopup.vue");
-});
-
-// @ts-expect-error -- TS2307: Cannot find module '@plugins/Modal' or its corresponding type declarations.
-import Modal from "@plugins/Modal";
 import { computed, defineAsyncComponent } from "vue";
 
+import { getUnityAdapter } from "../core/registry";
 import { updateAuthDetailsProviders } from "../services/user";
 import { useMultilangStore } from "../store/multilang";
 import { useUserInfo } from "../store/user/userInfo";
+import { log } from "./Logger";
+
+const supportPopup = defineAsyncComponent(() => getUnityAdapter("supportPopup"));
 
 export function useUserTermsAcceptingPopup() {
     const userInfoStore = useUserInfo();
@@ -50,17 +47,23 @@ export function useUserTermsAcceptingPopup() {
         });
     }
 
-    function showAcceptTermsPopup() {
-        Modal.show({
-            name: "modal-support",
-            component: supportPopup,
-            mobileFriendly: true,
-            blockCloseOverlay: true,
-            fullScreenMobile: true,
-            props: {
-                acceptHandler: acceptTerms,
-            },
-        });
+    function showAcceptTermsPopup(): void {
+        getUnityAdapter("modal")
+            .then((modal) => {
+                modal.show({
+                    name: "modal-support",
+                    component: supportPopup,
+                    mobileFriendly: true,
+                    blockCloseOverlay: true,
+                    fullScreenMobile: true,
+                    props: {
+                        acceptHandler: acceptTerms,
+                    },
+                });
+            })
+            .catch((error: unknown) => {
+                log.error("SHOW_ACCEPT_TERMS_POPUP_ERROR", error);
+            });
     }
 
     return {

@@ -1,4 +1,4 @@
-import { beforeEach, vi } from "vitest";
+import { beforeEach } from "vitest";
 
 beforeEach(async () => {
     const { createPinia, setActivePinia } = await import("pinia");
@@ -9,8 +9,3 @@ beforeEach(async () => {
     setUnityAdapters({});
     setActivePinia(createPinia());
 });
-
-vi.mock("@modules/Limits/limitConstants", () => ({
-    LIMIT_TYPE_COOLING_OFF: "cooling_off",
-    LIMIT_TYPE_DEPOSIT: "deposit",
-}));

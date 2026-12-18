@@ -149,6 +149,13 @@ export function createTestUnityConfig(overrides: UnityConfigOverrides = {}): Uni
         notices: {
             eventsHandlers: {},
         },
+        logo: {
+            full: "default-logo.svg",
+            mobile: "default-logo-mob.svg",
+        },
+        i18n: {
+            t: (key: string) => key,
+        },
         ...overrides,
         featureFlags: {
             enableConpoints: true,

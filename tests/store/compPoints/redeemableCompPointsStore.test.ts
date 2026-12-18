@@ -19,7 +19,6 @@ const mockCard = (overrides = {}): IRedeemableCards => ({
     ...overrides,
 });
 
-vi.mock("@router/routeNames", () => ({}));
 vi.mock("@theme/configs/meta", () => ({}));
 
 const isLogged = ref(true);

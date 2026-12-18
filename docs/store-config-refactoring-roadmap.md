@@ -100,9 +100,17 @@ const { show } = await getUnityAdapter("modal");
 - новые срезы: `levels.mapLevelItem` (у king другой формат уровня — при подключении нужен каст к `ILevel`),
   `notices.eventsHandlers` (из `helpers/generateNotifications`).
 
+Сделано в группе 4:
+- в `src/consts`: `limits` (типы лимитов), `routeNames` (`ROUTE_NAMES` — имена роутов, одинаковые в обоих роутерах;
+  несуществующие `categorySlotsAll` и `quests` из проверок убраны, поведение не меняется);
+- новые срезы: `logo` (`full` / `mobile` — логотипы темы, когда в CMS их нет),
+  `i18n.t` (перевод вне компонентов, например `key => (i18n.instance || i18n.init()).t(key)`);
+- адаптеры: `toast`, `modal`, `supportPopup` (компонент попапа принятия условий) — грузятся при первом вызове.
+  `showAcceptTermsPopup` открывает попап после загрузки адаптера (микротаск), ошибка загрузки пишется в лог.
+
 После этапа:
-- ESLint `no-restricted-imports` запрещает алиасы проекта в `src`;
-- удалены `@ts-expect-error`, связанные с алиасами.
+- ESLint `no-restricted-imports` запрещает алиасы проекта в `src` — сделано;
+- `@ts-expect-error` на алиасы в `src` удалены вместе с импортами — сделано.
 
 ### 3. Разрезание хабов
 - Библиотека: сервисы и контроллеры не импортируют сторы, которые нужны только в редкой ветке, —
@@ -133,6 +141,8 @@ const { show } = await getUnityAdapter("modal");
 - `vi.mock` в тестах (frontera 937, king-front 721): путь `unity-core-modules/src/<path>` → `unity-core-modules/<path>`,
   мок остаётся точечным; в Vitest приложений `server.deps.inline: ["unity-core-modules"]`.
 - `createUnityCore` в `store/pinia.ts` обоих приложений, удаление `unityConfig.ts`-обёрток.
+  - адаптеры: `toast: () => import("@plugins/Toast").then(m => m.default)`, `modal` — так же,
+    `supportPopup: () => import("@modules/Popups/SupportPopup/SupportPopup.vue").then(m => m.default)`.
 - Серверные пакеты: `BaseUrlHelper` и `metaHrefLangsLink` вызываются без pinia
   (frontera: `server-ss` middlewares/helpers/routes, `server-ssr` ContextGenerator, ImageLinkHelper, PageCache;
   king-front: то же плюс `server-core` LocaleMiddleware).
