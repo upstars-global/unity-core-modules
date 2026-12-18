@@ -139,7 +139,7 @@ const { show } = await getUnityAdapter("modal");
 - `yarn build`: проверка barrel'ов, `vite build` (только ES, `preserveModules`, каждый файл `src` — entry,
   все `dependencies` и их подпути — external) и `tsc -p tsconfig.build.json` (`.d.ts` рядом с модулями в `dist`).
   Шаг `Build` добавлен в CI (`lint.yml`).
-- `package.json`: `sideEffects: false`, `main`/`module`/`types` → `dist/index`, `exports`:
+- `package.json`: `sideEffects` — только `dist/helpers/dayjs.js` (регистрирует плагины, иначе выпадает из сборки приложения), `main`/`module`/`types` → `dist/index`, `exports`:
   `.`, слои (`./core`, `./store`, `./services`, `./helpers`, `./models`, `./controllers`, `./consts`, `./plugins`),
   `./*` → модуль `dist` по подпути; переходные `./src/*`, `./types/*` и `./package.json` — текущие импорты приложений не меняются.
 - Barrel'ы генерирует `scripts/barrels.mjs` (`yarn barrels`, в сборке — `--check`): `src/index.ts` и `src/<слой>/index.ts`,

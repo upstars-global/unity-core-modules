@@ -3,7 +3,9 @@
   "version": "1.132.0",
   "description": "",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/helpers/dayjs.js"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -18,9 +18,9 @@ import utcPlugin from "dayjs/plugin/utc.js";
 import weekday from "dayjs/plugin/weekday.js";
 
 /*
- * dayjs with the plugins the library relies on. Import dayjs from here, not from "dayjs":
- * the package is `sideEffects: false`, so plugins registered in a module whose exports are unused
- * would be dropped by tree-shaking.
+ * dayjs with the plugins the library relies on. Import dayjs from here, not from "dayjs".
+ * This is the one module of the package listed in `sideEffects`: it only re-exports `dayjs`,
+ * so a bundler would otherwise skip it and the plugins would never be registered.
  */
 dayjs.extend(utcPlugin);
 dayjs.extend(weekday);
