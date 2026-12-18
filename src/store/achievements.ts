@@ -1,10 +1,10 @@
-import dayjs from "dayjs";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 
 import { TOUR_ID_ACHIEV_SPIN_COUNT, TOURNAMENT_IDS_FOR_ACHIEV } from "../consts/achievements";
 import { getUnityConfig } from "../core/registry";
 import { betSunCompletedInTour, containAchievIdInUserStatuses } from "../helpers/achievementHelpers";
+import { dayjs } from "../helpers/dayjs";
 import { STATUS_PROMO } from "../models/enums/tournaments";
 import { type IUserStatus } from "../models/user";
 import { type IStatuses } from "../services/api/DTO/statuses";

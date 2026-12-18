@@ -43,21 +43,12 @@ vi.mock("../../src/store/user/userStatuses", () => ({
 vi.mock("@theme/configs/featureFlags", () => ({
     default: { enableConpoints: true },
 }));
-vi.mock("dayjs", () => {
-    const dayjs = (input?: string) => ({
-        _ms: input ? Date.parse(input) : Date.now(),
-        isAfter(other: { _ms: number }) {
-            return this._ms > other._ms;
-        },
-    });
-    return { default: dayjs };
-});
 vi.mock("../../src/helpers/achievementHelpers", () => ({
     betSunCompletedInTour: (...args: unknown[]) => mockBetSunCompletedInTour(...args),
     containAchievIdInUserStatuses: (...args: unknown[]) => mockContainAchievIdInUserStatuses(...args),
 }));
-vi.mock("dayjs", () => ({
-    default: () => ({ isAfter: () => true }),
+vi.mock("../../src/helpers/dayjs", () => ({
+    dayjs: () => ({ isAfter: () => true }),
 }));
 vi.mock("../helpers/achievementHelpers", () => ({
     betSunCompletedInTour: vi.fn(() => true),

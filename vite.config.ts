@@ -1,24 +1,41 @@
 /// <reference types="vitest/config" />
 
+import { globSync, readFileSync } from "node:fs";
+import { relative, resolve } from "node:path";
+
 import { defineConfig } from "vite";
+
+const packageJson = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
+    dependencies: Record<string, string>;
+};
+const dependencies = Object.keys(packageJson.dependencies);
+
+/** Every module of `src` is an entry, so each one is reachable by subpath as well as from the barrels. */
+const entries = Object.fromEntries(
+    globSync("src/**/*.ts", { exclude: [ "**/*.d.ts" ] }).map((file) => [
+        relative("src", file).replace(/\.ts$/, ""),
+        resolve(file),
+    ]),
+);
 
 export default defineConfig({
     build: {
         lib: {
-            entry: "./src/index.ts",
-            name: "Permask",
-            formats: [ "cjs", "es", "umd" ],
+            entry: entries,
+            formats: [ "es" ],
         },
+        outDir: "dist",
+        emptyOutDir: true,
         sourcemap: true,
-        minify: true,
+        minify: false,
+        target: "es2022",
         rollupOptions: {
-            external: [
-                "vue",
-                "pinia",
-                /^@front\/core/,
-                /^@(config|controllers|helpers|plugins|theme|modules)/,
-            ],
+            // dependencies and their subpaths (`dayjs/plugin/utc`) stay imports of the app
+            external: (id) => dependencies.some((name) => id === name || id.startsWith(`${ name }/`)),
             output: {
+                preserveModules: true,
+                preserveModulesRoot: "src",
+                entryFileNames: "[name].js",
             },
         },
     },
@@ -35,6 +52,9 @@ export default defineConfig({
                 "src/services/**",
                 "src/models/**",
                 "src/consts/**",
+                // generated barrels: re-exports only
+                "src/index.ts",
+                "src/*/index.ts",
             ],
             reportOnFailure: true,
         },

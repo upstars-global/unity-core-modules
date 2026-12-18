@@ -15,7 +15,7 @@ type IFindGameParams = {
     seoTitle: string;
 };
 
-interface IGameBadge {
+export interface IGameBadge {
     [key: string]: string;
 }
 

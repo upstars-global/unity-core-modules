@@ -1,3 +1,4 @@
+import type { Condition } from "../services/api/DTO/statuses";
 import { type Currencies } from "./enums/currencies";
 
 type LifetimeLevel = `lifetime_level_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
@@ -62,8 +63,7 @@ export interface ILevel {
 
 export interface IGroup {
     name: string;
-    // @ts-expect-error -- TS2304: Cannot find name 'ILevelConditions'.
-    conditions: ILevelConditions[];
+    conditions: Condition[];
     status: boolean;
     id: number | string;
     writable: boolean;

@@ -135,19 +135,40 @@ const { show } = await getUnityAdapter("modal");
 итоговый граф `entry-client.ts` меряется только в приложении.
 
 ### 4. Сборка библиотеки
-- Vite library build, `preserveModules`, entry на каждый модуль `src`, `vue`/`pinia`/`vue-router`/`vue-i18n` — external.
-- `vite-plugin-dts` (или `tsc --emitDeclarationOnly`) — `.d.ts` рядом со сборкой.
-- `package.json`: `exports` с подпутями (`./store/*`, `./services/*`, `./helpers/*`, `./models/*`, `./core`), `sideEffects: false`.
-- Barrel'ы: корневой `src/index.ts` и по слоям (`store`, `services`, `helpers`, `models`, `core`) — только реэкспорты.
-  - `export default` (27 файлов) реэкспортируются под именем.
-  - Конфликты имён (`loadGamesCategories`, `loadGamesJackpots`, `loadLastGames`) переименовать.
-  - Проверить, что модули не выполняют побочных эффектов при импорте — иначе `sideEffects: false` сломает поведение.
-- Прототип на одном сторе до массовой миграции:
-  - размер чанка `index` при импорте из корня и по подпути совпадает;
-  - `vi.mock("unity-core-modules/store/...")` перехватывает импорт из корня при
-    `server.deps.inline: ["unity-core-modules"]` в Vitest приложений.
-- Сборка выполняется при установке зависимости из git (`prepare`) или публикуется артефактом в релизе semantic-release.
-- CI: `lint:tsc` библиотеки без `@ts-expect-error` на алиасы.
+Сделано:
+- `yarn build`: проверка barrel'ов, `vite build` (только ES, `preserveModules`, каждый файл `src` — entry,
+  все `dependencies` и их подпути — external) и `tsc -p tsconfig.build.json` (`.d.ts` рядом с модулями в `dist`).
+  Шаг `Build` добавлен в CI (`lint.yml`).
+- `package.json`: `sideEffects: false`, `main`/`module`/`types` → `dist/index`, `exports`:
+  `.`, слои (`./core`, `./store`, `./services`, `./helpers`, `./models`, `./controllers`, `./consts`, `./plugins`),
+  `./*` → модуль `dist` по подпути; переходные `./src/*`, `./types/*` и `./package.json` — текущие импорты приложений не меняются.
+- Barrel'ы генерирует `scripts/barrels.mjs` (`yarn barrels`, в сборке — `--check`): `src/index.ts` и `src/<слой>/index.ts`,
+  только реэкспорты. `services/api/requests/*` — только по подпути (там имена, совпадающие с сервисами).
+  `export default` реэкспортируются под именем (`CoveryController`, `WebsocketController`, `IndexedDBController`, …),
+  заглушки `export default {}` пропускаются.
+- Побочные эффекты при импорте: единственный значимый — `dayjs.extend`. Плагины вынесены в `helpers/dayjs`,
+  весь `src` берёт dayjs оттуда (ESLint запрещает `import dayjs from "dayjs"`), иначе tree-shaking выбросил бы
+  регистрацию плагинов у сторов, которые зовут `.utc()` без импорта `formatDate`.
+- `.d.ts` проходят строгий `tsc` потребителя без `skipLibCheck`: экспортированы типы из публичных сигнатур
+  (`CURRENCY`, `IGameBadge`, `IGameCurrencies`, `ChatMessage`), глобальные `IBus` / `BeforeInstallPromptEvent`
+  заменены импортом из `models/browser`, исправлены импорт `Currencies` в `DTO/info` и тип `ILevel.conditions`.
+
+Прототип (потребитель на Vite 8 из frontera, импорт `useLogoStore`, внешние пакеты external):
+
+| Импорт | Модулей в чанке | Байт |
+|---|---|---|
+| `from "unity-core-modules"` | 12 | 11 036 |
+| `from "unity-core-modules/store"` | 12 | 10 932 |
+| `from "unity-core-modules/store/logoStore"` | 12 | 10 930 |
+| `unity-core-modules/src/store/logoStore` (с `.ts` и без) | 12 | ~10 930 |
+| из корня без `sideEffects: false` | — | 86 200 |
+
+`vi.mock("unity-core-modules/store/logoStore")` перехватывает импорт из корня при
+`server.deps.inline: ["unity-core-modules"]` (Vitest 5 из frontera).
+
+Осталось решить: как `dist` попадает в приложения. Сейчас приложения ставят пакет из git, где `dist` нет,
+поэтому до решения работают только импорты `src/...`. Варианты: сборка в `prepare` при установке из git
+или коммит `dist` в релизный тег через `@semantic-release/git`.
 
 ### 5. Миграция приложений
 - Кодмод импортов в коде приложений (frontera 766 файлов, king-front 570):

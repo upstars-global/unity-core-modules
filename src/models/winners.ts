@@ -1,4 +1,4 @@
-enum CURRENCY {
+export enum CURRENCY {
     AUD = "AUD",
     USD = "USD",
 }

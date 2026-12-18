@@ -3,6 +3,55 @@
   "version": "1.132.0",
   "description": "",
   "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./consts": {
+      "types": "./dist/consts/index.d.ts",
+      "default": "./dist/consts/index.js"
+    },
+    "./controllers": {
+      "types": "./dist/controllers/index.d.ts",
+      "default": "./dist/controllers/index.js"
+    },
+    "./helpers": {
+      "types": "./dist/helpers/index.d.ts",
+      "default": "./dist/helpers/index.js"
+    },
+    "./models": {
+      "types": "./dist/models/index.d.ts",
+      "default": "./dist/models/index.js"
+    },
+    "./plugins": {
+      "types": "./dist/plugins/index.d.ts",
+      "default": "./dist/plugins/index.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "default": "./dist/services/index.js"
+    },
+    "./store": {
+      "types": "./dist/store/index.d.ts",
+      "default": "./dist/store/index.js"
+    },
+    "./src/*": "./src/*",
+    "./types/*": "./types/*",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/upstars-global/unity-core-modules.git"
@@ -13,6 +62,8 @@
   "scripts": {
     "test": "vitest",
     "test:coverage": "vitest --coverage",
+    "build": "node scripts/barrels.mjs --check && vite build && tsc -p tsconfig.build.json",
+    "barrels": "node scripts/barrels.mjs",
     "lint": "eslint",
     "lint:tsc": "tsc --noEmit",
     "prepare": "husky",

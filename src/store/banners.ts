@@ -1,5 +1,3 @@
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
@@ -10,6 +8,7 @@ import {
 } from "../consts/banners";
 import { useWelcomePack } from "../controllers/useWelcomePack";
 import { getUnityConfig } from "../core/registry";
+import { dayjs } from "../helpers/dayjs";
 import { prepareJackpotsBanners } from "../helpers/jackpotsHelpers";
 import type { BannerWeekday, IBannerConfig, IViewedGTMBanners } from "../models/banners";
 import type { IFileCMS } from "../services/api/DTO/CMS";
@@ -29,8 +28,6 @@ export const useBannerStore = defineStore("bannerStore", () => {
     const viewedGTMBanners = ref<IViewedGTMBanners[]>([]);
 
     const getBannersData = computed(() => {
-        dayjs.extend(customParseFormat);
-
         // @ts-expect-error -- TS2339: Property 'groups' does not exist on type 'IBannerConfig'.
         let bannersFilteredByConfigsFile = welcomePackBannersFilter(banners.value).filter(({ groups, liveTime }) => {
             if (liveTime) {
