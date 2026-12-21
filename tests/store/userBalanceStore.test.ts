@@ -169,6 +169,36 @@ describe("useUserBalance store", () => {
         expect(store.getUserBonusBalance).toBe(300);
     });
 
+    it("uses wager-based cashout balance when wager_status is present", () => {
+        const store = useUserBalance();
+
+        store.balance = [
+            {
+                ...STORE_BALANCE_USD,
+                wager_status: "4970.0/12000.0",
+                locked_by_wager_cents: 300,
+                locked_by_bonus_cents: 500,
+            },
+        ];
+
+        expect(store.getUserCashoutBalance).toBe(1000);
+    });
+
+    it("uses wager-based bonus balance when wager_status is present", () => {
+        const store = useUserBalance();
+
+        store.balance = [
+            {
+                ...STORE_BALANCE_USD,
+                wager_status: "4970.0/12000.0",
+                locked_by_wager_cents: 300,
+                locked_by_bonus_cents: 500,
+            },
+        ];
+
+        expect(store.getUserBonusBalance).toBe(200);
+    });
+
     it("normalizes balances using currencyView helper", () => {
         const store = useUserBalance();
 

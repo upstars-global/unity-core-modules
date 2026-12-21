@@ -33,16 +33,28 @@ export const useUserBalance = defineStore("userBalance", () => {
         return walletItem.active;
     }));
 
-    const getUserCashoutBalance = computed<number>(() => {
-        const balanceSelectedCurrency = balance.value.find((item) => {
+    const balanceSelectedCurrency = computed<IUserAccount | undefined>(() => {
+        return balance.value.find((item) => {
             return item.currency === userCurrency.value;
         });
+    });
 
-        if (balanceSelectedCurrency) {
-            return balanceSelectedCurrency.available_to_cashout_cents;
+    const hasWagerStatus = computed<boolean>(() => {
+        return Boolean(balanceSelectedCurrency.value?.wager_status);
+    });
+
+    const getUserCashoutBalance = computed<number>(() => {
+        const wallet = balanceSelectedCurrency.value;
+
+        if (!wallet) {
+            return 0;
         }
 
-        return 0;
+        if (hasWagerStatus.value) {
+            return wallet.available_to_cashout_cents + wallet.locked_by_wager_cents;
+        }
+
+        return wallet.available_to_cashout_cents;
     });
 
     const getUserRealBalanceNormalise = computed<string>(() => {
@@ -56,6 +68,12 @@ export const useUserBalance = defineStore("userBalance", () => {
     });
 
     const getUserBonusBalance = computed<number>(() => {
+        const wallet = balanceSelectedCurrency.value;
+
+        if (wallet && hasWagerStatus.value) {
+            return wallet.locked_by_bonus_cents - wallet.locked_by_wager_cents;
+        }
+
         return getUserCommonBalance.value - getUserCashoutBalance.value;
     });
     const getUserBonusBalanceNormalize = computed(() => {
@@ -67,10 +85,7 @@ export const useUserBalance = defineStore("userBalance", () => {
     });
 
     const getUserCommonBalance = computed<number>(() => {
-        const commonBalance = balance.value.find((item) => {
-            return item.currency === userCurrency.value;
-        }) as IUserAccount;
-        return commonBalance?.amount_cents || 0;
+        return balanceSelectedCurrency.value?.amount_cents || 0;
     });
 
     const getUserCommonBalanceNormalize = computed<string>(() => {
