@@ -3,15 +3,20 @@ import { computed, defineAsyncComponent } from "vue";
 import { getUnityAdapter } from "../core/registry";
 import { updateAuthDetailsProviders } from "../services/user";
 import { useMultilangStore } from "../store/multilang";
+import { useUIStore } from "../store/ui";
 import { useUserInfo } from "../store/user/userInfo";
-import { log } from "./Logger";
 
 const supportPopup = defineAsyncComponent(() => getUnityAdapter("supportPopup"));
 
-export function useUserTermsAcceptingPopup() {
+interface IUserTermsAcceptingPopupOptions {
+    getAcceptTermsExtraFields?: () => Record<string, unknown>;
+    onTermsAccepted?: () => Promise<unknown> | unknown;
+}
+
+export function useUserTermsAcceptingPopup(options: IUserTermsAcceptingPopupOptions = {}) {
     const userInfoStore = useUserInfo();
     const multilangStore = useMultilangStore();
-
+    const uiStore = useUIStore();
 
     const isUserTermsAccepted = computed(() => {
         return userInfoStore.getUserInfo.auth_fields_missed?.includes("terms_acceptance");
@@ -29,41 +34,42 @@ export function useUserTermsAcceptingPopup() {
         }
 
         if (autoAccept) {
-            acceptTerms();
-            return;
+            return acceptTerms();
         }
 
         showAcceptTermsPopup();
     }
 
-    function acceptTerms() {
+    async function acceptTerms() {
         const country = multilangStore.getUserGeo;
+        const extraFields = options.getAcceptTermsExtraFields?.() || {};
 
-        return updateAuthDetailsProviders({
+        const response = await updateAuthDetailsProviders({
             user: {
                 terms_acceptance: true,
                 ...(isUserCountryFieldMissing.value ? { country } : {}),
+                ...extraFields,
             },
         });
+
+        if (response?.status === 201) {
+            await options.onTermsAccepted?.();
+        }
+
+        return response;
     }
 
-    function showAcceptTermsPopup(): void {
-        getUnityAdapter("modal")
-            .then((modal) => {
-                modal.show({
-                    name: "modal-support",
-                    component: supportPopup,
-                    mobileFriendly: true,
-                    blockCloseOverlay: true,
-                    fullScreenMobile: true,
-                    props: {
-                        acceptHandler: acceptTerms,
-                    },
-                });
-            })
-            .catch((error: unknown) => {
-                log.error("SHOW_ACCEPT_TERMS_POPUP_ERROR", error);
-            });
+    function showAcceptTermsPopup() {
+        uiStore.setShowModal({
+            name: "modal-support",
+            component: supportPopup,
+            mobileFriendly: true,
+            blockCloseOverlay: true,
+            fullScreenMobile: true,
+            props: {
+                acceptHandler: acceptTerms,
+            },
+        });
     }
 
     return {
