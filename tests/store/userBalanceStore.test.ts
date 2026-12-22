@@ -184,19 +184,70 @@ describe("useUserBalance store", () => {
         expect(store.getUserCashoutBalance).toBe(1000);
     });
 
-    it("uses wager-based bonus balance when wager_status is present", () => {
-        const store = useUserBalance();
+    describe("getUserBonusBalance", () => {
+        it("subtracts cashout and wager-locked amounts from the total when wager_status is present", () => {
+            const store = useUserBalance();
 
-        store.balance = [
-            {
-                ...STORE_BALANCE_USD,
-                wager_status: "4970.0/12000.0",
-                locked_by_wager_cents: 300,
-                locked_by_bonus_cents: 500,
-            },
-        ];
+            store.balance = [
+                {
+                    ...STORE_BALANCE_USD,
+                    amount_cents: 1500,
+                    available_to_cashout_cents: 700,
+                    wager_status: "4970.0/12000.0",
+                    locked_by_wager_cents: 300,
+                    locked_by_bonus_cents: 500,
+                },
+            ];
 
-        expect(store.getUserBonusBalance).toBe(200);
+            expect(store.getUserBonusBalance).toBe(500);
+            expect(store.getUserBonusBalanceNormalize).toBe("5 USD");
+        });
+
+        it("returns 0 when all funds are cashout or locked by wager", () => {
+            const store = useUserBalance();
+
+            store.balance = [
+                {
+                    ...STORE_BALANCE_USD,
+                    wager_status: "4970.0/12000.0",
+                    locked_by_wager_cents: 300,
+                    locked_by_bonus_cents: 500,
+                },
+            ];
+
+            expect(store.getUserBonusBalance).toBe(0);
+        });
+
+        it("falls back to common minus cashout balance when wager_status is empty", () => {
+            const store = useUserBalance();
+
+            store.balance = [
+                {
+                    ...STORE_BALANCE_USD,
+                    wager_status: "",
+                    locked_by_wager_cents: 300,
+                },
+            ];
+
+            expect(store.getUserBonusBalance).toBe(300);
+        });
+
+        it("returns 0 when the selected currency wallet is missing", () => {
+            const store = useUserBalance();
+
+            store.balance = [
+                {
+                    currency: "EUR",
+                    active: true,
+                    amount_cents: 500,
+                    available_to_cashout_cents: 200,
+                    wager_status: "1.0/10.0",
+                    locked_by_wager_cents: 100,
+                },
+            ];
+
+            expect(store.getUserBonusBalance).toBe(0);
+        });
     });
 
     it("normalizes balances using currencyView helper", () => {

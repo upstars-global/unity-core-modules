@@ -71,7 +71,7 @@ export const useUserBalance = defineStore("userBalance", () => {
         const wallet = balanceSelectedCurrency.value;
 
         if (wallet && hasWagerStatus.value) {
-            return wallet.locked_by_bonus_cents - wallet.locked_by_wager_cents;
+            return wallet.amount_cents - wallet.available_to_cashout_cents - wallet.locked_by_wager_cents;
         }
 
         return getUserCommonBalance.value - getUserCashoutBalance.value;
