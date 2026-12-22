@@ -143,7 +143,9 @@ const { show } = await getUnityAdapter("modal");
   `.`, слои (`./core`, `./store`, `./services`, `./helpers`, `./models`, `./controllers`, `./consts`, `./plugins`),
   `./*` → модуль `dist` по подпути; переходные `./src/*`, `./types/*` и `./package.json` — текущие импорты приложений не меняются.
 - Barrel'ы генерирует `scripts/barrels.mjs` (`yarn barrels`, в сборке — `--check`): `src/index.ts` и `src/<слой>/index.ts`,
-  только реэкспорты. `services/api/requests/*` — только по подпути (там имена, совпадающие с сервисами).
+  только реэкспорты, вложенные `index.ts` модулей (`helpers/PhoneHelpers`) тоже. `services/api/requests/*` входят в корень;
+  запросы, чьи имена совпадали с сервисами, переименованы с суффиксом `Req` (`loadGamesCategoriesReq`, `loadGamesJackpotsReq`,
+  `loadLastGamesReq`). Вне корня — только моки `services/api/requests/mockLootbox`.
   `export default` реэкспортируются под именем (`CoveryController`, `WebsocketController`, `IndexedDBController`, …),
   заглушки `export default {}` пропускаются.
 - Побочные эффекты при импорте: единственный значимый — `dayjs.extend`. Плагины вынесены в `helpers/dayjs`,

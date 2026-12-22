@@ -32,7 +32,8 @@ function exportsOf(file) {
 
 const modules = program.getSourceFiles()
     .filter((source) => source.fileName.startsWith(`${ SRC }/`) && !source.fileName.endsWith(".d.ts"))
-    .filter((source) => !/\/index\.ts$/.test(source.fileName))
+    // barrels only: `src/index.ts` and `src/<layer>/index.ts`; a nested `index.ts` is a module of its own
+    .filter((source) => !/^([^/]+\/)?index\.ts$/.test(path.relative(SRC, source.fileName).split(path.sep).join("/")))
     .map((source) => ({
         file: source.fileName,
         id: path.relative(SRC, source.fileName).replace(/\.ts$/, "").split(path.sep).join("/"),

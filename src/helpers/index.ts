@@ -3,6 +3,7 @@ export * from "./BaseUrlHelper";
 export * from "./DebounceHelper";
 export * from "./PhoneHelpers/countryCodes";
 export { default as countryCodes } from "./PhoneHelpers/countryCodes";
+export * from "./PhoneHelpers/index";
 export * from "./PromoSorting";
 export * from "./ThrottleHelper";
 export * from "./achievementHelpers";

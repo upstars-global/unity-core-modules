@@ -4,15 +4,15 @@ import { ref } from "vue";
 
 import {
     loadFilteredGames as loadFilteredGamesReq,
-    loadGamesCategories as loadGamesCategoriesReq,
-    loadGamesJackpots as loadGamesJackpotsReq,
-    loadLastGames as loadLastGamesReq } from "../../../src/services/api/requests/games";
+    loadGamesCategoriesReq,
+    loadGamesJackpotsReq,
+    loadLastGamesReq } from "../../../src/services/api/requests/games";
 import { loadGamesCategories, loadGamesJackpots, loadLastGames } from "../../../src/services/games";
 import { useGamesCommon } from "../../../src/store/games/gamesStore";
 vi.mock("../../../src/services/api/requests/games", () => ({
-    loadGamesCategories: vi.fn(),
-    loadGamesJackpots: vi.fn(),
-    loadLastGames: vi.fn(),
+    loadGamesCategoriesReq: vi.fn(),
+    loadGamesJackpotsReq: vi.fn(),
+    loadLastGamesReq: vi.fn(),
     loadFilteredGames: vi.fn(),
 }));
 

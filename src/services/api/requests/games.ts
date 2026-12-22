@@ -15,7 +15,7 @@ import {
 } from "../DTO/gamesDTO";
 import { http } from "../http";
 
-export async function loadGamesJackpots(): Promise<IJackpots> {
+export async function loadGamesJackpotsReq(): Promise<IJackpots> {
     try {
         const { data } = await http().get<IJackpots>("/api/games/jackpots");
         return data;
@@ -25,7 +25,7 @@ export async function loadGamesJackpots(): Promise<IJackpots> {
     }
 }
 
-export async function loadLastGames(): Promise<IPlayedGame[]> {
+export async function loadLastGamesReq(): Promise<IPlayedGame[]> {
     try {
         const { data } = await http().get<IPlayedGame[]>("/api/player/played_games");
         return data;
@@ -50,7 +50,7 @@ export async function loadRandomGame(config: IRandomGameFilter): Promise<IGame> 
     }
 }
 
-export async function loadGamesCategories(): Promise<IGameCollection[]> {
+export async function loadGamesCategoriesReq(): Promise<IGameCollection[]> {
     try {
         const { data } = await http().get<IGameCollection[]>("/api/games/collections");
         return data;

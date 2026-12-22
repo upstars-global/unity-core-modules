@@ -31,12 +31,12 @@ import {
     loadFilteredGames as loadFilteredGamesReq,
     loadGameBySeoTitleReq,
     loadGameBySlugReq,
-    loadGamesCategories as loadGamesCategoriesReq,
+    loadGamesCategoriesReq,
     loadGamesCategoryReq,
     loadGamesDataByFilter,
-    loadGamesJackpots as loadGamesJackpotsReq,
+    loadGamesJackpotsReq,
     loadGamesProvidersReq,
-    loadLastGames as loadLastGamesReq,
+    loadLastGamesReq,
     loadRandomGame,
 } from "./api/requests/games";
 
