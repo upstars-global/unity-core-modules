@@ -42,6 +42,7 @@ Applications install the built package, never the sources:
   yarn 1 keeps the commit locked in `yarn.lock` (`yarn install` and `yarn ci` reinstall it, `yarn upgrade` re-resolves
   the whole tree), so `tooling/update.mjs` drops only this package's lock entry and runs `yarn install`.
   The build branch is deleted together with the task branch.
+- Release notes: `CHANGELOG.md` from 2.0.0 on, written by semantic-release; 1.x history is in `CHANGELOG-v1.md`, which the package does not ship.
 - `node scripts/release-artifact.mjs --branch <name>` without `--push` builds the artifact commit locally and prints its sha.
 
 ## Local development

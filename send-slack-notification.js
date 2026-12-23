@@ -1,4 +1,4 @@
-import { execSync } from "child_process";
+import { readFileSync } from "fs";
 import https from "https";
 
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
@@ -13,11 +13,14 @@ if (!SLACK_WEBHOOK_URL) {
     process.exit(1);
 }
 
-// Get the first 10 lines from CHANGELOG.md (latest updates)
+// The first 10 lines of the latest release in CHANGELOG.md, below the file title
 let changelog = "";
 try {
-     
-    changelog = execSync('head -n 10 CHANGELOG.md').toString().trim()
+    const text = readFileSync("CHANGELOG.md", "utf8");
+    // release headings: `## [x.y.0]` for minor and major, `### [x.y.z]` for patch
+    const start = text.search(/^#{2,3} \[/m);
+
+    changelog = text.slice(Math.max(start, 0)).split("\n").slice(0, 10).join("\n").trim();
 } catch (err) {
     console.error('❌ Error reading CHANGELOG.md:', err.message)
 }

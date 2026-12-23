@@ -61,7 +61,9 @@ export default {
                 ],
             },
         } ],
-        "@semantic-release/changelog",
+        [ "@semantic-release/changelog", {
+            changelogTitle: "# Changelog\n\nReleases before 2.0.0: [CHANGELOG-v1.md](CHANGELOG-v1.md).",
+        } ],
         [ "@semantic-release/exec", {
             prepareCmd: "node -e \"let pkg=require('./package.json'); pkg.version='${nextRelease.version}'; require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2));\"",
             publishCmd: "node scripts/release-artifact.mjs --version ${nextRelease.version} --push",
