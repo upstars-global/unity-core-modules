@@ -47,6 +47,13 @@ export const useUserBalance = defineStore("userBalance", () => {
         return balanceSelectedCurrency.value?.available_to_cashout_cents || 0;
     });
 
+    const availableToCashoutUnits = computed<number>(() => {
+        // @ts-expect-error -- TS2345: Argument of type 'string' is not assignable to parameter of type 'Currencies | undefined'.
+        const subunitsToUnits = getSubunitsToUnitsByCode(userCurrency.value) || 1;
+
+        return availableToCashout.value / subunitsToUnits;
+    });
+
     const availableToCashoutNormalise = computed<string>(() => {
         return currencyView(
             availableToCashout.value,
@@ -200,6 +207,7 @@ export const useUserBalance = defineStore("userBalance", () => {
         updateUserBalance,
 
         availableToCashout,
+        availableToCashoutUnits,
         availableToCashoutNormalise,
         getUserCashoutBalance,
         getUserRealBalanceNormalise,

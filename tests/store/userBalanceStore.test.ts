@@ -147,6 +147,7 @@ describe("useUserBalance store", () => {
             ];
 
             expect(store.availableToCashout).toBe(700);
+            expect(store.availableToCashoutUnits).toBe(7);
             expect(store.availableToCashoutNormalise).toBe("7 USD");
         });
 
@@ -163,6 +164,7 @@ describe("useUserBalance store", () => {
             ];
 
             expect(store.availableToCashout).toBe(0);
+            expect(store.availableToCashoutUnits).toBe(0);
             expect(store.availableToCashoutNormalise).toBe("0 USD");
         });
     });
