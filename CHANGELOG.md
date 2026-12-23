@@ -1,3 +1,22 @@
+## [1.133.0](https://github.com/upstars-global/unity-core-modules/compare/v1.132.0...v1.133.0) (2026-12-21)
+
+### 🚀 Features
+
+* UN-2698 social registration improvements ([#354](https://github.com/upstars-global/unity-core-modules/issues/354))
+ ([ae66c79](https://github.com/upstars-global/unity-core-modules/commit/ae66c797d8a03eb62fef5bbbd51c1abf38a21b16))
+
+
+
+    * feat(UN-2698): extend update user details fields while accepting terms
+
+    * fix
+
+    * test
+
+    * fix
+
+    * fix: include popup options in modal type
+
 ## [1.132.0](https://github.com/upstars-global/unity-core-modules/compare/v1.131.1...v1.132.0) (2026-12-16)
 
 ### 🚀 Features
