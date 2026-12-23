@@ -1,3 +1,20 @@
+## [1.134.0](https://github.com/upstars-global/unity-core-modules/compare/v1.133.0...v1.134.0) (2026-12-23)
+
+### 🚀 Features
+
+* **UN-3477:** add wagering percentage and normalised amounts ([#435](https://github.com/upstars-global/unity-core-modules/issues/435))
+ ([851e3fd](https://github.com/upstars-global/unity-core-modules/commit/851e3fd8f5dc47887b2d27f6134cee460fdf2f01))
+
+
+
+    - Add percentageWagering computed, rounded down from wager and total wagering
+
+    - Add wageredNormalise and totalWageringNormalise formatted via currencyView
+
+    - Narrow getUserTotalWagering type from number | string to number
+
+    - Add store tests for percentage calculation, zero-total case, and normalised output
+
 ## [1.133.0](https://github.com/upstars-global/unity-core-modules/compare/v1.132.0...v1.133.0) (2026-12-21)
 
 ### 🚀 Features
