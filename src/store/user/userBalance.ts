@@ -10,6 +10,7 @@ import { useSettings } from "../settings";
 import { useUserInfo } from "./userInfo";
 
 const handleBets = "handle_bets";
+const PERCENTS = 100;
 
 export const useUserBalance = defineStore("userBalance", () => {
     const userStore = useUserInfo();
@@ -32,16 +33,49 @@ export const useUserBalance = defineStore("userBalance", () => {
         return walletItem.active;
     }));
 
-    const getUserCashoutBalance = computed<number>(() => {
-        const balanceSelectedCurrency = balance.value.find((item) => {
+    const balanceSelectedCurrency = computed<IUserAccount | undefined>(() => {
+        return balance.value.find((item) => {
             return item.currency === userCurrency.value;
         });
+    });
 
-        if (balanceSelectedCurrency) {
-            return balanceSelectedCurrency.available_to_cashout_cents;
+    const hasWagerStatus = computed<boolean>(() => {
+        return Boolean(balanceSelectedCurrency.value?.wager_status);
+    });
+
+    const availableToCashout = computed<number>(() => {
+        return balanceSelectedCurrency.value?.available_to_cashout_cents || 0;
+    });
+
+    const availableToCashoutUnits = computed<number>(() => {
+        // @ts-expect-error -- TS2345: Argument of type 'string' is not assignable to parameter of type 'Currencies | undefined'.
+        const subunitsToUnits = getSubunitsToUnitsByCode(userCurrency.value) || 1;
+
+        return availableToCashout.value / subunitsToUnits;
+    });
+
+    const availableToCashoutNormalise = computed<string>(() => {
+        return currencyView(
+            availableToCashout.value,
+            userCurrency.value,
+            null,
+            // @ts-expect-error -- TS2345: Argument of type 'string' is not assignable to parameter of type 'Currencies | undefined'.
+            getSubunitsToUnitsByCode(userCurrency.value),
+        ) as string;
+    });
+
+    const getUserCashoutBalance = computed<number>(() => {
+        const wallet = balanceSelectedCurrency.value;
+
+        if (!wallet) {
+            return 0;
         }
 
-        return 0;
+        if (hasWagerStatus.value) {
+            return wallet.available_to_cashout_cents + wallet.locked_by_wager_cents;
+        }
+
+        return wallet.available_to_cashout_cents;
     });
 
     const getUserRealBalanceNormalise = computed<string>(() => {
@@ -55,6 +89,12 @@ export const useUserBalance = defineStore("userBalance", () => {
     });
 
     const getUserBonusBalance = computed<number>(() => {
+        const wallet = balanceSelectedCurrency.value;
+
+        if (wallet && hasWagerStatus.value) {
+            return wallet.amount_cents - wallet.available_to_cashout_cents - wallet.locked_by_wager_cents;
+        }
+
         return getUserCommonBalance.value - getUserCashoutBalance.value;
     });
     const getUserBonusBalanceNormalize = computed(() => {
@@ -66,10 +106,7 @@ export const useUserBalance = defineStore("userBalance", () => {
     });
 
     const getUserCommonBalance = computed<number>(() => {
-        const commonBalance = balance.value.find((item) => {
-            return item.currency === userCurrency.value;
-        }) as IUserAccount;
-        return commonBalance?.amount_cents || 0;
+        return balanceSelectedCurrency.value?.amount_cents || 0;
     });
 
     const getUserCommonBalanceNormalize = computed<string>(() => {
@@ -88,7 +125,7 @@ export const useUserBalance = defineStore("userBalance", () => {
         });
     });
 
-    const getUserTotalWagering = computed<number | string>(() => {
+    const getUserTotalWagering = computed<number>(() => {
         const giftStore = useGiftsStore();
 
         return giftStore.giftsAll.reduce((accum: number, gift): number => {
@@ -117,6 +154,25 @@ export const useUserBalance = defineStore("userBalance", () => {
             return accum;
         }, 0);
     });
+
+    const percentageWagering = computed<number>(() => {
+        if (!getUserTotalWagering.value) {
+            return 0;
+        }
+
+        return Math.floor((getUserWager.value / getUserTotalWagering.value) * PERCENTS);
+    });
+
+    const formatWagering = (value: number): string => currencyView(
+        value,
+        userCurrency.value,
+        null,
+        // @ts-expect-error -- TS2345: Argument of type 'string' is not assignable to parameter of type 'Currencies | undefined'.
+        getSubunitsToUnitsByCode(userCurrency.value),
+    ) as string;
+
+    const wageredNormalise = computed<string>(() => formatWagering(getUserWager.value));
+    const totalWageringNormalise = computed<string>(() => formatWagering(getUserTotalWagering.value));
 
     const getCurrencies = computed(() => {
         return [
@@ -150,6 +206,9 @@ export const useUserBalance = defineStore("userBalance", () => {
 
         updateUserBalance,
 
+        availableToCashout,
+        availableToCashoutUnits,
+        availableToCashoutNormalise,
         getUserCashoutBalance,
         getUserRealBalanceNormalise,
         getUserBonusBalance,
@@ -161,6 +220,9 @@ export const useUserBalance = defineStore("userBalance", () => {
 
         getUserTotalWagering,
         getUserWager,
+        percentageWagering,
+        wageredNormalise,
+        totalWageringNormalise,
         getCurrencies,
         setUserBalance,
     };

@@ -18,7 +18,7 @@ import {
     type IUserSession,
 } from "../../../models/user";
 import { type IBettingBonus } from "../DTO/bets";
-import { type IPlayerPayment } from "../DTO/cashbox";
+import { type IDepositWager, type IPlayerPayment } from "../DTO/cashbox";
 import { type UserCouponStatuses } from "../DTO/couponePromoCodes";
 import {
     type BettingPlayerSettingsDTO,
@@ -521,5 +521,15 @@ export async function depositInsuranceClaimReq(
     } catch (error) {
         log.error("PORTOFRANCO_DEPOSIT_INSURANCE_CLAIM_ERROR", error);
         throw error;
+    }
+}
+
+export async function loadDepositWagersReq(): Promise<IDepositWager[]> {
+    try {
+        const { data } = await http().get<IDepositWager[]>("/api/accounting/player/deposit_wagers");
+        return data || [];
+    } catch (err) {
+        log.error("LOAD_DEPOSIT_WAGERS_ERROR", err);
+        throw err;
     }
 }

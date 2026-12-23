@@ -8,12 +8,17 @@ export interface IUserAccountCompatibility {
     wager_status: string;
 }
 
-export interface IUserAccount extends Omit<IUserAccountCompatibility, "wager_status"> {
-    available_to_bet_with_locked_cent: number;
+export interface IUserAccount extends IUserAccountCompatibility {
+    available_to_bet_with_locked_cents: number;
     hidden_at: string | null;
     deposit_available: boolean;
     selected_lottery_id: number;
     active: boolean;
+    current_value: number
+    needed_value: number
+    greek_tax_amount_cents: number
+    locked_by_wager_cents: number
+    locked_by_bonus_cents: number
 }
 
 export enum UserAccountLicense {
