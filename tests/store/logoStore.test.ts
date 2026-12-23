@@ -8,16 +8,8 @@ import { useLogoStore } from "../../src/store/logoStore";
 import { useRootStore } from "../../src/store/root";
 import { useUserInfo } from "../../src/store/user/userInfo";
 
-const mockLogoUrl = "mocked-logo.svg";
-const mockLogoMobUrl = "mocked-logo-mob.svg";
-
-vi.mock("@theme/images/BrandImages/logo.svg", () => ({
-    default: "mocked-logo.svg",
-}));
-vi.mock("@theme/images/BrandImages/logo-mob.svg", () => ({
-    default: "mocked-logo-mob.svg",
-}));
-
+const mockLogoUrl = "default-logo.svg";
+const mockLogoMobUrl = "default-logo-mob.svg";
 
 vi.mock("../../src/store/user/userInfo", () => ({
     useUserInfo: vi.fn(() => ({
@@ -46,7 +38,7 @@ describe("store/logoStore", () => {
         setActivePinia(createPinia());
     });
 
-    it("should return default logo when no config is loaded", () => {
+    it("should return the configured logo when no config is loaded", () => {
         const store = useLogoStore();
         expect(store.getFullLogoSrc).toBe(mockLogoUrl);
         expect(store.getMobileLogoSrc).toBe(mockLogoMobUrl);

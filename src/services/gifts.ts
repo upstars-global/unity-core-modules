@@ -3,9 +3,8 @@ import {
     TYPE_GIFT_BONUS,
     TYPE_GIFT_DEPOSIT,
     TYPE_GIFT_FS,
-    // @ts-expect-error -- TS2307: Cannot find module '@src/config/gift' or its corresponding type declarations.
-    TYPE_GIFT_REGISTRATION } from "@src/config/gift";
-
+    TYPE_GIFT_REGISTRATION,
+} from "../consts/gifts";
 import { log } from "../controllers/Logger";
 import { useGiftsStore } from "../store/gifts";
 import type { IGift, IGiftDeposit, IGiftFreeSpins } from "./api/DTO/gifts";

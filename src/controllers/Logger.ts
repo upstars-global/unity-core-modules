@@ -150,5 +150,3 @@ export const log = {
         new Logger(config.isServer, config.context, callback, this);
     },
 } as ILogger;
-
-export default log; // TODO: remove this export after migration to named exports

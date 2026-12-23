@@ -2,27 +2,24 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { setUnityConfig } from "../../src/core/registry";
 import { useFreshChatStore } from "../../src/store/freshChat";
 import { useUserInfo } from "../../src/store/user/userInfo";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
-vi.mock("@theme/configs/config", () => ({
-    default: {
-        freshChat: {
-            token: "token",
-            widgetUuid: "widgetUuid",
-        },
-    },
-}));
 vi.mock("../../src/store/user/userInfo", () => ({
     useUserInfo: vi.fn(),
 }));
 
-vi.mock("@theme/configs/constantsFreshChat", () => ({
-    PROJECT: "project",
-}));
 
 describe("store/freshChat", () => {
     beforeEach(() => {
+        const config = createTestUnityConfig();
+
+        setUnityConfig({
+            ...config,
+            app: { ...config.app, project: "project", freshChat: { token: "token", widgetUuid: "widgetUuid" } },
+        });
         setActivePinia(createPinia());
     });
 

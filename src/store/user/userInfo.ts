@@ -82,7 +82,7 @@ export const useUserInfo = defineStore("userInfo", () => {
     const getFreshChatRestoreIdLoaded = computed(() => freshchatRestoreIdLoaded.value);
     const getFreshChatRestoreId = computed(() => freshchatRestoreId.value);
 
-    const isCryptoUserCurrency = computed(() => getCurrencyCrypto.value.includes(getUserCurrency.value));
+    const isCryptoUserCurrency = computed(() => getCurrencyCrypto.value.includes(getUserCurrency.value as Currencies));
 
     const getIsUserLoadedOneTime = computed(() => info.value.dataUserLoadedOneTime);
     const getDataIsLoaded = computed(() => info.value.dataIsLoaded);

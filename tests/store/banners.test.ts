@@ -4,8 +4,15 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import {
+    BANNER_CATEGORY_131811__HIDE,
+    BANNER_CATEGORY_131811_SHOW,
+    BANNER_CATEGORY_JACKPOTS,
+} from "../../src/consts/banners";
+import { setUnityConfig } from "../../src/core/registry";
 import type { IBannerConfig } from "../../src/models/banners";
 import { useBannerStore } from "../../src/store/banners";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 dayjs.extend(utc);
 
@@ -14,13 +21,6 @@ const userGroups = ref<number[]>([]);
 const isCryptoDomain = ref(false);
 const isCryptoUserCurrency = ref(false);
 const isLogged = ref(false);
-
-vi.mock("@config/banners", () => ({
-    BANNER_CATEGORY_131811__HIDE: "welcome_hide",
-    BANNER_CATEGORY_131811_SHOW: "welcome_show",
-    BANNER_CATEGORY_JACKPOTS: "jackpots",
-    shouldDisplayRegistrationBanner: vi.fn(() => (banner) => banner.id !== "reg-excluded"),
-}));
 
 vi.mock("../../src/controllers/useWelcomePack", () => ({
     useWelcomePack: () => ({
@@ -58,6 +58,11 @@ describe("useBannerStore", () => {
     beforeEach(() => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date("2024-01-02T00:00:00Z"));
+        setUnityConfig(createTestUnityConfig({
+            banners: {
+                shouldDisplayRegistrationBanner: () => (banner) => banner.id !== "reg-excluded",
+            },
+        }));
         setActivePinia(createPinia());
         showWelcomePack.value = true;
         userGroups.value = [];
@@ -77,7 +82,7 @@ describe("useBannerStore", () => {
         store.setBanners([
             {
                 id: "welcome-show",
-                categories: [ "welcome_show", "jackpots" ],
+                categories: [ BANNER_CATEGORY_131811_SHOW, BANNER_CATEGORY_JACKPOTS ],
                 groups: [ 2 ],
                 liveTime: {
                     start: "01/01/2024 00:00",
@@ -86,7 +91,7 @@ describe("useBannerStore", () => {
             },
             {
                 id: "welcome-hide",
-                categories: [ "welcome_hide" ],
+                categories: [ BANNER_CATEGORY_131811__HIDE ],
                 groups: [ 2 ],
             },
             {
@@ -121,7 +126,7 @@ describe("useBannerStore", () => {
         showWelcomePack.value = false;
 
         store.setBanners([
-            { id: "welcome-show", categories: [ "welcome_show" ] },
+            { id: "welcome-show", categories: [ BANNER_CATEGORY_131811_SHOW ] },
             { id: "regular", categories: [ "other" ] },
         ] as never);
 

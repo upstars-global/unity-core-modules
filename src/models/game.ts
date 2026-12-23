@@ -3,7 +3,7 @@ export enum GameDevices {
     MOBILE = "mobile",
 }
 
-interface IGameCurrencies {
+export interface IGameCurrencies {
     [key: string]: {
         id: number;
         jackpot: null;

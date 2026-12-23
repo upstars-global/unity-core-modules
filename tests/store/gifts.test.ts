@@ -53,23 +53,6 @@ vi.mock("../../src/helpers/currencyHelper", () => ({
     currencyView: (amount: number) => amount / 100,
 }));
 
-vi.mock("@src/config/gift", () => ({
-    STATUSES_GIFT_CANCELED: "canceled",
-    STATUSES_GIFT_FINISHED: "finished",
-    STATUSES_GIFT_EXPIRED: "expired",
-    STATUSES_GIFT_WAGERDONE: "wager_done",
-    STATUSES_GIFT_LOST: "lost",
-    STATUSES_GIFT_HANDLEBETS: "handle_bets",
-    STATUSES_GIFT_ISSUED: "issued",
-    STATUSES_LOST_GIFT: [
-        "finished",
-        "canceled",
-        "expired",
-        "wager_done",
-        "lost",
-    ],
-}));
-
 
 describe("useGiftsStore", () => {
     beforeEach(() => {

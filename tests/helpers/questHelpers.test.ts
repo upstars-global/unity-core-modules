@@ -1,7 +1,8 @@
-import getQuestConfig from "@config/quest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
 import * as questHelpers from "../../src/helpers/questHelpers";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const mockLevels = {
     1: { bets: { USD: 10, EUR: 8 } },
@@ -9,14 +10,12 @@ const mockLevels = {
     3: { bets: { USD: 30, EUR: 24 } },
 };
 
-vi.mock("@config/quest", () => ({
-    default: vi.fn(() => ({ mockLevels })),
-    DEFAULT_QUEST_SIZE: "default",
-}));
+const getQuestConfig = vi.fn(() => ({ mockLevels }));
 
 describe("questHelpers", () => {
     beforeEach(() => {
         getQuestConfig.mockReset();
+        setUnityConfig(createTestUnityConfig({ quest: { getQuestConfig } }));
     });
 
     describe("isQuest", () => {

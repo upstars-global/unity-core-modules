@@ -1,15 +1,10 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/gift' or its corresponding type declarations.
-import { excludeNotificationTitles } from "@config/gift";
-// @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
-import { ENABLED_NOTICES_USER_GROUP_IDS } from "@config/user-statuses";
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/generateNotifications' or its corresponding type declarations.
-import { eventsHandlers } from "@helpers/generateNotifications";
 import { defineStore, storeToRefs } from "pinia";
 import { v4 as uuid } from "uuid";
 import { computed, ref } from "vue";
 
 import { IndexedDBEvents } from "../controllers/indexedDB/consts";
 import { useNotificationDB } from "../controllers/indexedDB/notificationsDB";
+import { getUnityConfig } from "../core/registry";
 import { isServer } from "../helpers/ssrHelpers";
 import type { UserGroup } from "../models/user";
 import type {
@@ -23,9 +18,9 @@ import {
 import { GiftState } from "../services/api/DTO/gifts";
 import { useUserStatuses } from "./user/userStatuses";
 
-const { notificationDB } = useNotificationDB();
-
 export const useNoticesStore = defineStore("notices", () => {
+    // opened with the store, not on import: the package is `sideEffects: false`
+    const { notificationDB } = useNotificationDB();
     const { getUserGroups } = storeToRefs(useUserStatuses());
 
     const headerNotices = ref<IConfigNotice[]>([]);
@@ -33,7 +28,7 @@ export const useNoticesStore = defineStore("notices", () => {
 
     const enabledNotices = computed(() => {
         return getUserGroups.value.some((group: UserGroup) => {
-            return ENABLED_NOTICES_USER_GROUP_IDS.includes(Number(group));
+            return getUnityConfig("userStatuses").enabledNoticesGroupIds.includes(Number(group));
         });
     });
 
@@ -69,8 +64,9 @@ export const useNoticesStore = defineStore("notices", () => {
         { data }: { data: INotification & { stage?: GiftState } },
         type: WSNotificationName | WSBettingNotificationName,
     ): void {
-        if (eventsHandlers[type]) {
-            const hasExcludedTitle = excludeNotificationTitles.some((title: string) => data.title?.includes(title));
+        if (getUnityConfig("notices").eventsHandlers[type]) {
+            const { excludeNotificationTitles } = getUnityConfig("gifts");
+            const hasExcludedTitle = excludeNotificationTitles.some((title) => data.title?.includes(title));
 
             if (hasExcludedTitle) {
                 return;
@@ -98,8 +94,10 @@ export const useNoticesStore = defineStore("notices", () => {
 
     const getAllNotifications = computed(() => {
         return notifications.value.map((notice: INotification) => {
-            if (eventsHandlers[notice.type]) {
-                return eventsHandlers[notice.type](notice);
+            const handler = getUnityConfig("notices").eventsHandlers[notice.type];
+
+            if (handler) {
+                return handler(notice);
             }
         }).filter((item) => item);
     });

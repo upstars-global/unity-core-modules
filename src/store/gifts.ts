@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@src/config/gift' or its corresponding type declarations.
-import { STATUSES_LOST_GIFT } from "@src/config/gift";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { STATUSES_LOST_GIFT } from "../consts/gifts";
 import { currencyView } from "../helpers/currencyHelper";
 import { Currencies } from "../models/enums/currencies";
 import type { IDepositInsuranceStatus } from "../models/user";

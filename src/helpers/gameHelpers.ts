@@ -1,23 +1,21 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/gameImage' or its corresponding type declarations.
-import { getGameImagePath } from "@helpers/gameImage";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 import { storeToRefs } from "pinia";
 
+import { getUnityConfig } from "../core/registry";
 import type { IGamesAliasesConfig } from "../models/configs";
+import { SlugCategoriesGames } from "../models/enums/gamesConsts";
 import type { ICollectionItem, IDisabledGamesProvider, IGame, IGamesProvider } from "../models/game";
 import { GameDisableGeoStatus, IEnabledGames } from "../models/game";
 import { useCommon } from "../store/common";
-import { useConfigStore } from "../store/configStore";
 import { useContextStore } from "../store/context";
 import { useRootStore } from "../store/root";
+import { getGameImagePath } from "./gameImage";
 
 type IFindGameParams = {
     producer: string;
     seoTitle: string;
 };
 
-interface IGameBadge {
+export interface IGameBadge {
     [key: string]: string;
 }
 
@@ -149,8 +147,7 @@ export function filterProviders(
     disabledGamesProviders: IDisabledGamesProvider,
 ): IGamesProvider[] {
     const { isBotUA } = storeToRefs(useContextStore());
-    const { $defaultProjectConfig } = useConfigStore();
-    const { featureFlags } = $defaultProjectConfig;
+    const featureFlags = getUnityConfig("featureFlags");
 
     if (!Array.isArray(data) || featureFlags.enableAllProviders || isBotUA.value) {
         return data;
@@ -171,8 +168,7 @@ export function filterGames<T extends IGame | IGameItem>(
     enabledGamesConfig: IEnabledGames,
 ): T[] {
     const { isBotUA } = storeToRefs(useContextStore());
-    const { $defaultProjectConfig } = useConfigStore();
-    const { featureFlags } = $defaultProjectConfig;
+    const featureFlags = getUnityConfig("featureFlags");
 
     if (!Array.isArray(data) || featureFlags.enableAllProviders || isBotUA.value) {
         return data;
@@ -220,8 +216,7 @@ export function isLoaded(collection: ICollectionItem, page: number) {
 
 // @ts-expect-error -- TS7006: Parameter 'game' implicitly has an 'any' type.; TS7006: Parameter 'gameKey' implicitly has an 'any' type.
 export function processGame(game, gameKey): IGameItem {
-    const { $defaultProjectConfig } = useConfigStore();
-    const { featureFlags } = $defaultProjectConfig;
+    const featureFlags = getUnityConfig("featureFlags");
     const gameCategoriesWithoutGeo: Record<string, number> = {};
     Object.entries(game.collections || {}).forEach(([ key, value ]) => {
         const categoryName = key.split(":")[0];

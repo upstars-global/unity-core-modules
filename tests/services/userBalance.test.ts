@@ -1,14 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
 import { Currencies } from "../../src/models/enums/currencies";
 import type { IUserAccount } from "../../src/services/api/DTO/playerDTO";
 import * as playerRequests from "../../src/services/api/requests/player";
 import { useUserBalanceService } from "../../src/services/userBalance";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const setUserBalanceMock = vi.fn();
-const defaultProjectConfigMock = {
-    disabledCurrencies: [] as Currencies[],
-};
 
 const createWallet = (currency: Currencies): IUserAccount => ({
     currency,
@@ -24,12 +23,6 @@ const createWallet = (currency: Currencies): IUserAccount => ({
 vi.mock("../../src/store/user/userBalance", () => ({
     useUserBalance: vi.fn(() => ({
         setUserBalance: setUserBalanceMock,
-    })),
-}));
-
-vi.mock("../../src/store/configStore", () => ({
-    useConfigStore: vi.fn(() => ({
-        $defaultProjectConfig: defaultProjectConfigMock,
     })),
 }));
 
@@ -52,11 +45,10 @@ vi.mock("../../src/controllers/Logger", () => ({
 describe("useUserBalanceService", () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        defaultProjectConfigMock.disabledCurrencies = [];
     });
 
     it("filters disabled currencies before saving balance", async () => {
-        defaultProjectConfigMock.disabledCurrencies = [ Currencies.BTC ];
+        setUnityConfig(createTestUnityConfig({ disabledCurrencies: [ Currencies.BTC ] }));
         vi.mocked(playerRequests.loadUserBalanceReq).mockResolvedValue([
             createWallet(Currencies.USD),
             createWallet(Currencies.BTC),

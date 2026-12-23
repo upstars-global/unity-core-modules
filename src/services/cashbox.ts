@@ -1,10 +1,7 @@
-import {
-    srcPaymentImage,
-// @ts-expect-error -- TS2307: Cannot find module '@config/cashbox' or its corresponding type declarations.
-} from "@config/cashbox";
 import { storeToRefs } from "pinia";
 
 import { log } from "../controllers/Logger";
+import { getUnityConfig } from "../core/registry";
 import { Currencies } from "../models/enums/currencies";
 import { EventBus } from "../plugins/EventBus";
 import { useUserBalanceService } from "../services/userBalance";
@@ -85,7 +82,9 @@ export function useCashBoxService() {
                 await resetCache();
             }
 
-            const [ depositMethods, cashoutMethods ] = await getPaymentsApiMethods(currencyCode);
+            const [ depositMethods, cashoutMethods ] = await getPaymentsApiMethods(currencyCode as Currencies);
+
+            const { srcPaymentImage } = getUnityConfig("cashbox");
 
             paymentSystems.value = depositMethods.map(srcPaymentImage);
             payoutSystems.value = cashoutMethods.map(srcPaymentImage);

@@ -1,8 +1,8 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/quest' or its corresponding type declarations.
-import getQuestConfig, { DEFAULT_QUEST_SIZE } from "@config/quest";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { DEFAULT_QUEST_SIZE } from "../../consts/quest";
+import { getUnityConfig } from "../../core/registry";
 import { promoFilterAndSettings } from "../../helpers/promoHelpers";
 import { findNextLevelData, getCurrentLevelData, questSizeById, questSlugById } from "../../helpers/questHelpers";
 import { PromoType } from "../../models/enums/tournaments";
@@ -108,7 +108,7 @@ export const useQuestStore = defineStore("questStore", () => {
 
     const getCountLevelsCurrentQuest = computed(() => {
         const questSize = getQuestData.value?.questSize;
-        return questSize && Object.entries(getQuestConfig(questSize).mockLevels).length;
+        return questSize && Object.entries(getUnityConfig("quest").getQuestConfig(questSize).mockLevels).length;
     });
 
     const getQuestsList = computed(() => {
@@ -124,7 +124,7 @@ export const useQuestStore = defineStore("questStore", () => {
     function getPointsInQuestById(id: number) {
         const quest = getQuestById(id);
         if (quest) {
-            return Object.entries(getQuestConfig(quest?.questSize).mockLevels);
+            return Object.entries(getUnityConfig("quest").getQuestConfig(quest?.questSize).mockLevels);
         }
 
         return [];

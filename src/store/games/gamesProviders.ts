@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/games' or its corresponding type declarations.
-import { SPECIAL_GAME_PROVIDER_NAME } from "@theme/configs/games";
 import { defineStore, storeToRefs } from "pinia";
 import { ref } from "vue";
 
+import { getUnityConfig } from "../../core/registry";
 import { filterGames, processGameForNewAPI } from "../../helpers/gameHelpers";
 import type {
     ICollectionItem,
@@ -27,7 +26,7 @@ export const useGamesProviders = defineStore("gamesProviders", () => {
 
     function getProviderBySlug(slug: string): IGamesProvider | undefined {
         // workaround to not display ss provider
-        const sanitizedSlug = slug === SPECIAL_GAME_PROVIDER_NAME ? "bgaming" : slug;
+        const sanitizedSlug = slug === getUnityConfig("games").specialProviderName ? "bgaming" : slug;
         return gamesProviders.value.find((providerObj: IGamesProvider) => providerObj.slug === sanitizedSlug);
     }
 

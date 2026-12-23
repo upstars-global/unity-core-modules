@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { log } from "../../src/controllers/Logger";
+import { setUnityConfig } from "../../src/core/registry";
 import type { IGameItemFilter } from "../../src/helpers/gameHelpers";
 import { GameDisableGeoStatus } from "../../src/models/game";
 import { loadPlayaFallbackPage, loadPlayaPage } from "../../src/services/playa";
 import { useCommon } from "../../src/store/common";
-import { useConfigStore } from "../../src/store/configStore";
 import { useGamesCategory } from "../../src/store/games/gamesCategory";
 import { useGamesProviders } from "../../src/store/games/gamesProviders";
 import { useGamesCommon } from "../../src/store/games/gamesStore";
 import { useMultilangStore } from "../../src/store/multilang";
 import { useRootStore } from "../../src/store/root";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const { get, post } = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
 
@@ -38,7 +39,7 @@ function catalogueGame(identifier: string): IGameItemFilter {
 
 beforeEach(() => {
     vi.resetAllMocks();
-    useConfigStore().$defaultProjectConfig.featureFlags.enableAllProviders = false;
+    setUnityConfig(createTestUnityConfig({ featureFlags: { enableAllProviders: false } }));
     useCommon().$patch({ currentIpInfo: { country_code: "AU" } });
     useMultilangStore().geo = "AU";
     useGamesCommon().$patch({ gamesCategories: [ { id: "top:au" } ] });

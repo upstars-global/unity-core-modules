@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/gameImage' or its corresponding type declarations.
-import { getGameImagePath } from "@helpers/gameImage";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
+import { getGameImagePath } from "../../helpers/gameImage";
 import type { IGame } from "../../models/game";
 
 export const useGameCurrent = defineStore("gameCurrent", () => {

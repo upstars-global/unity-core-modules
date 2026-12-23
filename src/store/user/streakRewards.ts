@@ -1,7 +1,8 @@
-import dayjs, { type Dayjs } from "dayjs";
+import type { Dayjs } from "dayjs";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 
+import { dayjs } from "../../helpers/dayjs";
 import { useCMS } from "../CMS";
 import { useUserInfo } from "./userInfo";
 import { useUserStatuses } from "./userStatuses";

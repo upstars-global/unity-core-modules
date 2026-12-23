@@ -2,6 +2,8 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { PAYMENT_HIDE_SOFORT } from "../../src/consts/cashbox";
+import { setUnityConfig } from "../../src/core/registry";
 import { Currencies } from "../../src/models/enums/currencies";
 import type { IPaymentsMethod } from "../../src/models/PaymentsLib";
 import { ISavedProfile, PaymentLibMethodsTypes } from "../../src/models/PaymentsLib";
@@ -13,8 +15,9 @@ import {
 } from "../../src/services/api/DTO/cashbox";
 import { useCashboxStore } from "../../src/store/cashboxStore";
 import * as userStatusesModule from "../../src/store/user/userStatuses";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
-const PAYMENT_HIDE = "test_hide_payment";
+const PAYMENT_HIDE = PAYMENT_HIDE_SOFORT;
 const GROUP_HIDE = 100;
 
 const savedProfileMock: ISavedProfile = {
@@ -118,10 +121,6 @@ const historyPayoutsMock: IPlayerPayment[] = [
         success: false,
     },
 ];
-vi.mock("@config/cashbox", () => ({
-    GROUP_HIDE_SOFORT: 100, // GROUP_HIDE
-    PAYMENT_HIDE_SOFORT: "test_hide_payment", // PAYMENT_HIDE
-}));
 
 vi.mock("../../src/store/user/userStatuses", () => ({
     useUserStatuses: vi.fn(() => ({
@@ -131,6 +130,8 @@ vi.mock("../../src/store/user/userStatuses", () => ({
 
 describe("cashboxStore", () => {
     beforeEach(() => {
+        const config = createTestUnityConfig();
+        setUnityConfig({ ...config, cashbox: { ...config.cashbox, hideSofortGroupId: GROUP_HIDE } });
         setActivePinia(createPinia());
     });
 
