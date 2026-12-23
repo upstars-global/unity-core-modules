@@ -21,6 +21,7 @@ import {
     loadFilteredGames,
     loadGameBySeoTitleReq,
     loadGameBySlugReq,
+    loadGameLaunchOptionsReq,
     loadGamesByIdsReq,
     loadGamesCategoriesReq,
     loadGamesCategoryReq,
@@ -275,5 +276,29 @@ describe("favorite game requests", () => {
 
         await expect(fetchDeleteGameFromFavorites(42)).resolves.toBeUndefined();
         expect(logError).toHaveBeenCalledWith("FETCH_DELETE_GAME_FROM_FAVORITES_ERROR", error);
+    });
+});
+
+describe("game launch options request", () => {
+    it("requests API v2 and returns the launch options", async () => {
+        const data = { launch_url: "https://provider.test/launch/game" };
+        getMock.mockResolvedValueOnce({ data });
+
+        await expect(loadGameLaunchOptionsReq("bgmng/BurningChilli243/419776")).resolves.toEqual(data);
+        expect(httpMock).toHaveBeenCalledWith({
+            headers: {
+                Accept: "application/vnd.s.v2+json",
+                "accept-client": "application/vnd.s.v2+json",
+            },
+        });
+        expect(getMock).toHaveBeenCalledExactlyOnceWith("/api/games/launch_options/bgmng/BurningChilli243/419776");
+    });
+
+    it("logs and propagates launch failures to the service", async () => {
+        const error = new Error("network");
+        getMock.mockRejectedValueOnce(error);
+
+        await expect(loadGameLaunchOptionsReq("bgmng/BurningChilli243/419776")).rejects.toBe(error);
+        expect(logError).toHaveBeenCalledWith("LOAD_GAME_LAUNCH_OPTIONS_ERROR", error);
     });
 });

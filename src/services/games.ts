@@ -31,6 +31,7 @@ import {
     loadFilteredGames as loadFilteredGamesReq,
     loadGameBySeoTitleReq,
     loadGameBySlugReq,
+    loadGameLaunchOptionsReq,
     loadGamesCategoriesReq,
     loadGamesCategoryReq,
     loadGamesDataByFilter,
@@ -431,4 +432,10 @@ export async function getRandomGame(category?: string): Promise<IGame | undefine
     }
 
     randomGameCounter = 0;
+}
+
+export async function loadGameLaunchUrl(gamePath: string): Promise<string> {
+    const data = await loadGameLaunchOptionsReq(gamePath);
+
+    return data.launch_url;
 }
