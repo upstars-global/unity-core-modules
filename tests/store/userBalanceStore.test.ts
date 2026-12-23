@@ -134,6 +134,39 @@ describe("useUserBalance store", () => {
         expect(store.getUserCashoutBalance).toBe(0);
     });
 
+    describe("availableToCashout", () => {
+        it("returns available_to_cashout_cents without adding wager-locked amount", () => {
+            const store = useUserBalance();
+
+            store.balance = [
+                {
+                    ...STORE_BALANCE_USD,
+                    wager_status: "4970.0/12000.0",
+                    locked_by_wager_cents: 300,
+                },
+            ];
+
+            expect(store.availableToCashout).toBe(700);
+            expect(store.availableToCashoutNormalise).toBe("7 USD");
+        });
+
+        it("returns 0 when the selected currency wallet is missing", () => {
+            const store = useUserBalance();
+
+            store.balance = [
+                {
+                    currency: "EUR",
+                    active: true,
+                    amount_cents: 500,
+                    available_to_cashout_cents: 200,
+                },
+            ];
+
+            expect(store.availableToCashout).toBe(0);
+            expect(store.availableToCashoutNormalise).toBe("0 USD");
+        });
+    });
+
     it("returns user common balance", () => {
         const store = useUserBalance();
 
