@@ -1,0 +1,2 @@
+
+//# sourceMappingURL=compPoints.js.map

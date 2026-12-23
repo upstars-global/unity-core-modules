@@ -1,0 +1,1 @@
+{"version":3,"file":"textFilters.js","sources":["../../src/helpers/textFilters.ts"],"sourcesContent":["export function nicknameReplace(str: string) {\n    return `${ str.slice(0, 6) }***`;\n}\n"],"names":[],"mappings":"AAAO,SAAS,gBAAgB,KAAa;AACzC,SAAO,GAAI,IAAI,MAAM,GAAG,CAAC,CAAE;AAC/B;"}

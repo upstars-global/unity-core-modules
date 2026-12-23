@@ -1,0 +1,28 @@
+import { CookieController } from "./CookieController.js";
+function setAffiliateToCookie(query = {}, expires) {
+  if (typeof document === "undefined") {
+    return;
+  }
+  const affiliatePattern = /p(\d+)p(\d+)p([\w]{4})(?:t(\d+))?(?:f(\d+))?(?:l(\d+))?([a-z\d]+)?/;
+  let cookieValue = "";
+  const now = /* @__PURE__ */ new Date();
+  now.setTime(now.getTime() + expires);
+  Object.keys(query).find((key) => {
+    if (key.match(affiliatePattern)) {
+      cookieValue = key;
+    }
+  });
+  CookieController.set("affiliate", cookieValue, {
+    // @ts-expect-error -- TS2551: Property 'toGMTString' does not exist on type 'Date'. Did you mean 'toString'?
+    "expires": now.toGMTString(),
+    "path=/": true
+  });
+}
+function getAffiliateToCookie() {
+  return CookieController.get("affiliate");
+}
+export {
+  getAffiliateToCookie,
+  setAffiliateToCookie
+};
+//# sourceMappingURL=affiliateParam.js.map

@@ -1,0 +1,12 @@
+import { ICancelInfoGifts } from "../DTO/gifts";
+export declare function getPlayerBonusesReq(): Promise<unknown>;
+export declare function getPlayerFreespinsReq(): Promise<unknown>;
+export declare function getDepositBonusesReq(): Promise<unknown>;
+export declare function getRegistrationBonusesReq(): Promise<unknown>;
+export declare function cancelFreespinsReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function cancelBonusesReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function activateFreespinsReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function activateBonusesReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function cancelDepositBonusesReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function cancelRegistrationBonusesReq(id: number): Promise<import("../http").HttpResponse<unknown>>;
+export declare function cancelInfoBonusesReq(id: number): Promise<import("../http").HttpResponse<ICancelInfoGifts>>;
