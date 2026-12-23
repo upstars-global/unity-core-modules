@@ -1,3 +1,16 @@
+## [1.134.1](https://github.com/upstars-global/unity-core-modules/compare/v1.134.0...v1.134.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **UN-314:** add game launch options request and handle personal limits ([#436](https://github.com/upstars-global/unity-core-modules/issues/436))
+ ([0d37b38](https://github.com/upstars-global/unity-core-modules/commit/0d37b383e513ec78ce10152090e76f67278bc858))
+
+
+
+    * fix(UN-314): add game launch options request and handle personal limits
+
+    * fix(UN-314): propagate game launch errors to callers
+
 ## [1.134.0](https://github.com/upstars-global/unity-core-modules/compare/v1.133.0...v1.134.0) (2026-12-23)
 
 ### 🚀 Features
