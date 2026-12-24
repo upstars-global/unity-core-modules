@@ -13,6 +13,7 @@ import {
     checkUserState,
     loadPlayerFieldsInfo,
     loadUserProfile,
+    restorePasswordRequest,
     sendFreshChatRestoreId,
 } from "../../src/services/user";
 
@@ -82,6 +83,7 @@ vi.mock("../../src/store/common", () => ({
 vi.mock("../../src/services/api/requests/player", () => ({
     changePlayerGroup: vi.fn(),
     loadPlayerFieldsInfoRequest: vi.fn(),
+    restorePasswordRequestReq: vi.fn(),
     sendFreshChatRestoreIdReq: vi.fn(),
     sendUserDataReq: vi.fn(),
     loadUserProfileReq: vi.fn(),
@@ -117,6 +119,13 @@ describe("user service helpers", () => {
         getFieldsTypeMock.mockReset();
         vi.mocked(playerRequests.loadPlayerFieldsInfoRequest).mockResolvedValue(undefined as unknown as IPlayerFieldsInfo);
         vi.mocked(playerRequests.sendUserDataReq).mockResolvedValue({ status: 200 } as never);
+    });
+
+    it.each([ 422, 429 ])("preserves the password reset response for HTTP %i", async (status) => {
+        const response = { status, data: status === 429 ? "Too Many Requests" : { errors: { email: ["invalid"] } } };
+        vi.mocked(playerRequests.restorePasswordRequestReq).mockRejectedValueOnce(response);
+
+        await expect(restorePasswordRequest({ user: { email: "user@example.com" } })).rejects.toBe(response);
     });
 
     describe("changeUserToGroup", () => {
