@@ -240,6 +240,26 @@ describe("useUserBalance store", () => {
         expect(store.getUserWager).toBe(0);
     });
 
+    it("calculates wagering percentage rounded down", () => {
+        const store = useUserBalance();
+
+        expect(store.percentageWagering).toBe(37);
+    });
+
+    it("returns 0 wagering percentage when there is no total wagering", () => {
+        giftsAll.value = [];
+        const store = useUserBalance();
+
+        expect(store.percentageWagering).toBe(0);
+    });
+
+    it("normalizes wagered and total wagering amounts", () => {
+        const store = useUserBalance();
+
+        expect(store.wageredNormalise).toBe("3 USD");
+        expect(store.totalWageringNormalise).toBe("8 USD");
+    });
+
     it("returns available currencies based on domain and wallets", () => {
         const store = useUserBalance();
 
