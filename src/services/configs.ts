@@ -7,7 +7,8 @@ import {
     loadCurrencyConfigReq,
     loadExcludedPromoStagsReq, loadGamesSearchMetaTagsConfigReq,
     loadLimitsDepositConfigReq,
-    loadMainWidgetConfigReq, loadVipProgramConfigReq,
+    loadMainWidgetConfigReq,     loadReferralProgramConfigReq,
+loadVipProgramConfigReq,
     loadWelcomeOfferConfigReq,
 } from "./api/requests/configs";
 
@@ -120,5 +121,19 @@ export async function loadSearchMetaTagsConfig() {
 
     if (config) {
         configStore.setSearchMetaTagsConfig(config);
+    }
+}
+
+export async function loadReferralProgramConfig() {
+    const configStore = useConfigStore();
+
+    if (isExistData(configStore.referralProgramConfig)) {
+        return configStore.referralProgramConfig;
+    }
+
+    const config = await loadReferralProgramConfigReq();
+
+    if (config) {
+        configStore.setReferralProgramConfig(config);
     }
 }

@@ -36,3 +36,8 @@ export interface IGameSearchMetaTagsConfig extends Record<string, string[] | boo
     noReg: string[];
     reg: string[];
 }
+
+export interface IReferralProgramConfig {
+    bonusAmount?: Record<string, number>;
+    minDeposit?: Record<string, number>;
+}
