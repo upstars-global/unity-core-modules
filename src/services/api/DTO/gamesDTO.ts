@@ -75,3 +75,7 @@ export interface IGamesProvidersFilter {
     category_identifiers?: string[];
     device?: "desktop" | "mobile";
 }
+
+export interface IGameLaunchOptions {
+    launch_url: string;
+}

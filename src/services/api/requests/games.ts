@@ -9,6 +9,7 @@ import {
     AcceptGamesVersion,
     IGameCollection,
     IGameFilterResponse,
+    IGameLaunchOptions,
     IGamesProvidersFilter,
     IJackpots,
     IPlayedGame,
@@ -195,5 +196,21 @@ export async function loadGameBySlugReq(slug: string) {
     } catch (err) {
         log.error("LOAD_GAME_BY_SLUG_ERROR", err);
         throw err;
+    }
+}
+
+export async function loadGameLaunchOptionsReq(gamePath: string): Promise<IGameLaunchOptions> {
+    try {
+        const { data } = await http({
+            headers: {
+                Accept: "application/vnd.s.v2+json",
+                "accept-client": "application/vnd.s.v2+json",
+            },
+        }).get<IGameLaunchOptions>(`/api/games/launch_options/${ gamePath }`);
+
+        return data;
+    } catch (error) {
+        log.error("LOAD_GAME_LAUNCH_OPTIONS_ERROR", error);
+        throw error;
     }
 }

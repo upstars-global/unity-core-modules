@@ -10,6 +10,7 @@ import { useSettings } from "../settings";
 import { useUserInfo } from "./userInfo";
 
 const handleBets = "handle_bets";
+const PERCENTS = 100;
 
 export const useUserBalance = defineStore("userBalance", () => {
     const userStore = useUserInfo();
@@ -88,7 +89,7 @@ export const useUserBalance = defineStore("userBalance", () => {
         });
     });
 
-    const getUserTotalWagering = computed<number | string>(() => {
+    const getUserTotalWagering = computed<number>(() => {
         const giftStore = useGiftsStore();
 
         return giftStore.giftsAll.reduce((accum: number, gift): number => {
@@ -117,6 +118,25 @@ export const useUserBalance = defineStore("userBalance", () => {
             return accum;
         }, 0);
     });
+
+    const percentageWagering = computed<number>(() => {
+        if (!getUserTotalWagering.value) {
+            return 0;
+        }
+
+        return Math.floor((getUserWager.value / getUserTotalWagering.value) * PERCENTS);
+    });
+
+    const formatWagering = (value: number): string => currencyView(
+        value,
+        userCurrency.value,
+        null,
+        // @ts-expect-error -- TS2345: Argument of type 'string' is not assignable to parameter of type 'Currencies | undefined'.
+        getSubunitsToUnitsByCode(userCurrency.value),
+    ) as string;
+
+    const wageredNormalise = computed<string>(() => formatWagering(getUserWager.value));
+    const totalWageringNormalise = computed<string>(() => formatWagering(getUserTotalWagering.value));
 
     const getCurrencies = computed(() => {
         return [
@@ -161,6 +181,9 @@ export const useUserBalance = defineStore("userBalance", () => {
 
         getUserTotalWagering,
         getUserWager,
+        percentageWagering,
+        wageredNormalise,
+        totalWageringNormalise,
         getCurrencies,
         setUserBalance,
     };

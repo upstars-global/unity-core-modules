@@ -1,3 +1,52 @@
+## [1.134.1](https://github.com/upstars-global/unity-core-modules/compare/v1.134.0...v1.134.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **UN-314:** add game launch options request and handle personal limits ([#436](https://github.com/upstars-global/unity-core-modules/issues/436))
+ ([0d37b38](https://github.com/upstars-global/unity-core-modules/commit/0d37b383e513ec78ce10152090e76f67278bc858))
+
+
+
+    * fix(UN-314): add game launch options request and handle personal limits
+
+    * fix(UN-314): propagate game launch errors to callers
+
+## [1.134.0](https://github.com/upstars-global/unity-core-modules/compare/v1.133.0...v1.134.0) (2026-12-23)
+
+### 🚀 Features
+
+* **UN-3477:** add wagering percentage and normalised amounts ([#435](https://github.com/upstars-global/unity-core-modules/issues/435))
+ ([851e3fd](https://github.com/upstars-global/unity-core-modules/commit/851e3fd8f5dc47887b2d27f6134cee460fdf2f01))
+
+
+
+    - Add percentageWagering computed, rounded down from wager and total wagering
+
+    - Add wageredNormalise and totalWageringNormalise formatted via currencyView
+
+    - Narrow getUserTotalWagering type from number | string to number
+
+    - Add store tests for percentage calculation, zero-total case, and normalised output
+
+## [1.133.0](https://github.com/upstars-global/unity-core-modules/compare/v1.132.0...v1.133.0) (2026-12-21)
+
+### 🚀 Features
+
+* UN-2698 social registration improvements ([#354](https://github.com/upstars-global/unity-core-modules/issues/354))
+ ([ae66c79](https://github.com/upstars-global/unity-core-modules/commit/ae66c797d8a03eb62fef5bbbd51c1abf38a21b16))
+
+
+
+    * feat(UN-2698): extend update user details fields while accepting terms
+
+    * fix
+
+    * test
+
+    * fix
+
+    * fix: include popup options in modal type
+
 ## [1.132.0](https://github.com/upstars-global/unity-core-modules/compare/v1.131.1...v1.132.0) (2026-12-16)
 
 ### 🚀 Features
