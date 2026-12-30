@@ -1,0 +1,10 @@
+import { type ICurrentUserQuestsStatus } from "../../../models/quest";
+import { IPlayer, IPlayerConfirmation, IPlayersList, ITournament, ITournamentsList } from "../DTO/tournamentsDTO";
+export declare function loadTournamentsListReq(): Promise<ITournamentsList>;
+export declare function loadTournamentByIdReq(id: number): Promise<ITournament | void>;
+export declare function chooseTournamentReq(id: number): Promise<IPlayerConfirmation>;
+export declare function loadUserTournamentsReq(): Promise<ITournamentsList>;
+export declare function loadQuestDataReq(questList: ITournament[]): Promise<ICurrentUserQuestsStatus[] | void>;
+export declare function updateUserStatusesReq(id: number): Promise<IPlayersList>;
+export declare function loadRecentTournamentsReq(): Promise<ITournamentsList>;
+export declare function loadBatchTournamentStatusesReq(ids: number[]): Promise<Record<number, IPlayer>>;

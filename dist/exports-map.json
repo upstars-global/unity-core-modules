@@ -1,0 +1,3790 @@
+{
+ "createUnityCore": [
+  "core/createUnityCore",
+  "createUnityCore"
+ ],
+ "getUnityAdapter": [
+  "core/registry",
+  "getUnityAdapter"
+ ],
+ "getUnityConfig": [
+  "core/registry",
+  "getUnityConfig"
+ ],
+ "isUnityCoreInitialized": [
+  "core/registry",
+  "isUnityCoreInitialized"
+ ],
+ "setUnityAdapters": [
+  "core/registry",
+  "setUnityAdapters"
+ ],
+ "setUnityConfig": [
+  "core/registry",
+  "setUnityConfig"
+ ],
+ "StringDictionary": [
+  "core/types",
+  "StringDictionary"
+ ],
+ "UnityLocalesConfig": [
+  "core/types",
+  "UnityLocalesConfig"
+ ],
+ "UnityStagConfig": [
+  "core/types",
+  "UnityStagConfig"
+ ],
+ "UnityAppConfig": [
+  "core/types",
+  "UnityAppConfig"
+ ],
+ "UnityGamesConfig": [
+  "core/types",
+  "UnityGamesConfig"
+ ],
+ "UnityMetaFallback": [
+  "core/types",
+  "UnityMetaFallback"
+ ],
+ "UnityCmsConfig": [
+  "core/types",
+  "UnityCmsConfig"
+ ],
+ "UnityUserConfig": [
+  "core/types",
+  "UnityUserConfig"
+ ],
+ "UnityAchievementsConfig": [
+  "core/types",
+  "UnityAchievementsConfig"
+ ],
+ "UnityRegistrationBannerOptions": [
+  "core/types",
+  "UnityRegistrationBannerOptions"
+ ],
+ "UnityBannersConfig": [
+  "core/types",
+  "UnityBannersConfig"
+ ],
+ "UnityCashboxConfig": [
+  "core/types",
+  "UnityCashboxConfig"
+ ],
+ "UnityCompPointsConfig": [
+  "core/types",
+  "UnityCompPointsConfig"
+ ],
+ "UnityCustomerIOConfig": [
+  "core/types",
+  "UnityCustomerIOConfig"
+ ],
+ "UnityGiftsConfig": [
+  "core/types",
+  "UnityGiftsConfig"
+ ],
+ "UnityQuestConfig": [
+  "core/types",
+  "UnityQuestConfig"
+ ],
+ "UnityUserStatusesConfig": [
+  "core/types",
+  "UnityUserStatusesConfig"
+ ],
+ "UnityLevelsConfig": [
+  "core/types",
+  "UnityLevelsConfig"
+ ],
+ "UnityNotificationHandler": [
+  "core/types",
+  "UnityNotificationHandler"
+ ],
+ "UnityNoticesConfig": [
+  "core/types",
+  "UnityNoticesConfig"
+ ],
+ "UnityLogoConfig": [
+  "core/types",
+  "UnityLogoConfig"
+ ],
+ "UnityI18nConfig": [
+  "core/types",
+  "UnityI18nConfig"
+ ],
+ "UnityConfig": [
+  "core/types",
+  "UnityConfig"
+ ],
+ "UnityToastOptions": [
+  "core/types",
+  "UnityToastOptions"
+ ],
+ "UnityModalOptions": [
+  "core/types",
+  "UnityModalOptions"
+ ],
+ "UnityAdapters": [
+  "core/types",
+  "UnityAdapters"
+ ],
+ "UnityAdapterLoader": [
+  "core/types",
+  "UnityAdapterLoader"
+ ],
+ "UnityAdapterLoaders": [
+  "core/types",
+  "UnityAdapterLoaders"
+ ],
+ "UnityCoreOptions": [
+  "core/types",
+  "UnityCoreOptions"
+ ],
+ "BrowserList": [
+  "consts/BrowserList",
+  "BrowserList"
+ ],
+ "TOUR_ID_ACHIEV_SPIN_COUNT": [
+  "consts/achievements",
+  "TOUR_ID_ACHIEV_SPIN_COUNT"
+ ],
+ "TOURNAMENT_IDS_FOR_ACHIEV": [
+  "consts/achievements",
+  "TOURNAMENT_IDS_FOR_ACHIEV"
+ ],
+ "FE_API_PREFIX": [
+  "consts/apiConfig",
+  "FE_API_PREFIX"
+ ],
+ "BANNER_CATEGORY_TERMS_CONDITIONS": [
+  "consts/banners",
+  "BANNER_CATEGORY_TERMS_CONDITIONS"
+ ],
+ "BANNER_CATEGORY_131811__HIDE": [
+  "consts/banners",
+  "BANNER_CATEGORY_131811__HIDE"
+ ],
+ "BANNER_CATEGORY_131811_SHOW": [
+  "consts/banners",
+  "BANNER_CATEGORY_131811_SHOW"
+ ],
+ "BANNER_CATEGORY_JACKPOTS": [
+  "consts/banners",
+  "BANNER_CATEGORY_JACKPOTS"
+ ],
+ "PAYMENT_HIDE_SOFORT": [
+  "consts/cashbox",
+  "PAYMENT_HIDE_SOFORT"
+ ],
+ "enableCategoriesPage": [
+  "consts/cms",
+  "enableCategoriesPage"
+ ],
+ "STATUSES_GIFT_ISSUED": [
+  "consts/gifts",
+  "STATUSES_GIFT_ISSUED"
+ ],
+ "TYPE_GIFT_BONUS": [
+  "consts/gifts",
+  "TYPE_GIFT_BONUS"
+ ],
+ "TYPE_GIFT_DEPOSIT": [
+  "consts/gifts",
+  "TYPE_GIFT_DEPOSIT"
+ ],
+ "TYPE_GIFT_FS": [
+  "consts/gifts",
+  "TYPE_GIFT_FS"
+ ],
+ "TYPE_GIFT_REGISTRATION": [
+  "consts/gifts",
+  "TYPE_GIFT_REGISTRATION"
+ ],
+ "STATUSES_LOST_GIFT": [
+  "consts/gifts",
+  "STATUSES_LOST_GIFT"
+ ],
+ "LIMIT_TYPE_DEPOSIT": [
+  "consts/limits",
+  "LIMIT_TYPE_DEPOSIT"
+ ],
+ "LIMIT_TYPE_COOLING_OFF": [
+  "consts/limits",
+  "LIMIT_TYPE_COOLING_OFF"
+ ],
+ "DEFAULT_QUEST_SIZE": [
+  "consts/quest",
+  "DEFAULT_QUEST_SIZE"
+ ],
+ "ROUTE_NAMES": [
+  "consts/routeNames",
+  "ROUTE_NAMES"
+ ],
+ "STAG_PARTNER_COOKIE": [
+  "consts/stag",
+  "STAG_PARTNER_COOKIE"
+ ],
+ "STAG_PARTNER_KEY": [
+  "consts/stag",
+  "STAG_PARTNER_KEY"
+ ],
+ "REFERRER_COOKIE_NAME": [
+  "consts/stag",
+  "REFERRER_COOKIE_NAME"
+ ],
+ "CUSTOM_PAGE_TYPE": [
+  "consts/staticPages",
+  "CUSTOM_PAGE_TYPE"
+ ],
+ "TOP_MENU_TYPE": [
+  "consts/staticPages",
+  "TOP_MENU_TYPE"
+ ],
+ "PAGE_FOR_TEST": [
+  "consts/staticPages",
+  "PAGE_FOR_TEST"
+ ],
+ "PAGE_FOR_VIP": [
+  "consts/staticPages",
+  "PAGE_FOR_VIP"
+ ],
+ "BOTTOM_MENU": [
+  "consts/staticPages",
+  "BOTTOM_MENU"
+ ],
+ "PAGE": [
+  "consts/staticPages",
+  "PAGE"
+ ],
+ "SEO_PAGE": [
+  "consts/staticPages",
+  "SEO_PAGE"
+ ],
+ "NO_REG": [
+  "consts/staticPages",
+  "NO_REG"
+ ],
+ "CoveryController": [
+  "controllers/CoveryController",
+  "default"
+ ],
+ "WebsocketController": [
+  "controllers/WebsocketController",
+  "default"
+ ],
+ "IndexedDBController": [
+  "controllers/indexedDB/indexedDBCreator",
+  "default"
+ ],
+ "getAutocompleteForm": [
+  "controllers/AutocompleteFormController",
+  "getAutocompleteForm"
+ ],
+ "setAutocompleteField": [
+  "controllers/AutocompleteFormController",
+  "setAutocompleteField"
+ ],
+ "clearAllAutocompleteForm": [
+  "controllers/AutocompleteFormController",
+  "clearAllAutocompleteForm"
+ ],
+ "removeCurrentAutocompleteForm": [
+  "controllers/AutocompleteFormController",
+  "removeCurrentAutocompleteForm"
+ ],
+ "LOCAL_STORAGE_NAME": [
+  "controllers/AutocompleteFormController",
+  "LOCAL_STORAGE_NAME"
+ ],
+ "AUTOCOMPLETE_FORM_NAME": [
+  "controllers/AutocompleteFormController",
+  "AUTOCOMPLETE_FORM_NAME"
+ ],
+ "IAutocompleteField": [
+  "controllers/AutocompleteFormController",
+  "IAutocompleteField"
+ ],
+ "IAutocompleteForm": [
+  "controllers/AutocompleteFormController",
+  "IAutocompleteForm"
+ ],
+ "ICookieOptions": [
+  "controllers/CookieController",
+  "ICookieOptions"
+ ],
+ "CookieController": [
+  "controllers/CookieController",
+  "CookieController"
+ ],
+ "cioIdentifyUser": [
+  "controllers/CustomerIO",
+  "cioIdentifyUser"
+ ],
+ "EmailServiceType": [
+  "controllers/EmailServiceType",
+  "EmailServiceType"
+ ],
+ "IdleTitle": [
+  "controllers/IdleTitle",
+  "IdleTitle"
+ ],
+ "log": [
+  "controllers/Logger",
+  "log"
+ ],
+ "generateStaticRoutes": [
+  "controllers/RouterController",
+  "generateStaticRoutes"
+ ],
+ "getStaticRoutes": [
+  "controllers/RouterController",
+  "getStaticRoutes"
+ ],
+ "getSmartico": [
+  "controllers/Smartico",
+  "getSmartico"
+ ],
+ "useSmartico": [
+  "controllers/Smartico",
+  "useSmartico"
+ ],
+ "handleSmarticoIdentify": [
+  "controllers/Smartico",
+  "handleSmarticoIdentify"
+ ],
+ "trackSmarticoAction": [
+  "controllers/Smartico",
+  "trackSmarticoAction"
+ ],
+ "useSmarticoView": [
+  "controllers/Smartico",
+  "useSmarticoView"
+ ],
+ "SmarticoAction": [
+  "controllers/Smartico",
+  "SmarticoAction"
+ ],
+ "useSmarticoInboxController": [
+  "controllers/SmarticoInbox",
+  "useSmarticoInboxController"
+ ],
+ "StagController": [
+  "controllers/StagController",
+  "StagController"
+ ],
+ "StateType": [
+  "controllers/StateType",
+  "StateType"
+ ],
+ "StatesType": [
+  "controllers/StateType",
+  "StatesType"
+ ],
+ "TabType": [
+  "controllers/TabType",
+  "TabType"
+ ],
+ "TabsType": [
+  "controllers/TabType",
+  "TabsType"
+ ],
+ "ValdemoroController": [
+  "controllers/ValdemoroController",
+  "ValdemoroController"
+ ],
+ "CHANNELS_TYPE_PUBLIC": [
+  "controllers/WebsocketController",
+  "CHANNELS_TYPE_PUBLIC"
+ ],
+ "CHANNELS_TYPE_PRIVATE": [
+  "controllers/WebsocketController",
+  "CHANNELS_TYPE_PRIVATE"
+ ],
+ "setAffiliateToCookie": [
+  "controllers/affiliateParam",
+  "setAffiliateToCookie"
+ ],
+ "getAffiliateToCookie": [
+  "controllers/affiliateParam",
+  "getAffiliateToCookie"
+ ],
+ "useGlobalHandler": [
+  "controllers/handlerGlobalAttrs",
+  "useGlobalHandler"
+ ],
+ "IndexedDBEvents": [
+  "controllers/indexedDB/consts",
+  "IndexedDBEvents"
+ ],
+ "IndexedDBNames": [
+  "controllers/indexedDB/consts",
+  "IndexedDBNames"
+ ],
+ "IndexedDBStoreNames": [
+  "controllers/indexedDB/consts",
+  "IndexedDBStoreNames"
+ ],
+ "useNotificationDB": [
+  "controllers/indexedDB/notificationsDB",
+  "useNotificationDB"
+ ],
+ "IWaitingShowWelcomePack": [
+  "controllers/useWelcomePack",
+  "IWaitingShowWelcomePack"
+ ],
+ "useWelcomePack": [
+  "controllers/useWelcomePack",
+  "useWelcomePack"
+ ],
+ "useUserTermsAcceptingPopup": [
+  "controllers/userTermsAcceptingPopup",
+  "useUserTermsAcceptingPopup"
+ ],
+ "getUtmParamsFromCookies": [
+  "controllers/utmParams",
+  "getUtmParamsFromCookies"
+ ],
+ "UTM_PARAMS": [
+  "controllers/utmParams",
+  "UTM_PARAMS"
+ ],
+ "countryCodes": [
+  "helpers/PhoneHelpers/countryCodes",
+  "default"
+ ],
+ "bodyDisableScroll": [
+  "helpers/bodyDisableScroll",
+  "default"
+ ],
+ "filterOnlyPositiveNumbers": [
+  "helpers/filterOnlyPositiveNumbers",
+  "default"
+ ],
+ "isSupportedBrowserPWA": [
+  "helpers/isSupportedBrowserPWA",
+  "default"
+ ],
+ "replaceStringHelper": [
+  "helpers/replaceStringHelper",
+  "default"
+ ],
+ "vipStatusHelper": [
+  "helpers/vipStatusHelper",
+  "default"
+ ],
+ "getBaseUrl": [
+  "helpers/BaseUrlHelper",
+  "getBaseUrl"
+ ],
+ "replaceBaseUrl": [
+  "helpers/BaseUrlHelper",
+  "replaceBaseUrl"
+ ],
+ "debounce": [
+  "helpers/DebounceHelper",
+  "debounce"
+ ],
+ "getCountryByPhone": [
+  "helpers/PhoneHelpers/index",
+  "getCountryByPhone"
+ ],
+ "getPhoneCodeOfCountry": [
+  "helpers/PhoneHelpers/index",
+  "getPhoneCodeOfCountry"
+ ],
+ "filterByStatus": [
+  "helpers/PromoSorting",
+  "filterByStatus"
+ ],
+ "throttle": [
+  "helpers/ThrottleHelper",
+  "throttle"
+ ],
+ "isAchievement": [
+  "helpers/achievementHelpers",
+  "isAchievement"
+ ],
+ "containAchievIdInUserStatuses": [
+  "helpers/achievementHelpers",
+  "containAchievIdInUserStatuses"
+ ],
+ "betSunCompletedInTour": [
+  "helpers/achievementHelpers",
+  "betSunCompletedInTour"
+ ],
+ "ApiError": [
+  "helpers/apiErrors",
+  "ApiError"
+ ],
+ "isApiError": [
+  "helpers/apiErrors",
+  "isApiError"
+ ],
+ "getActionsByStatus": [
+  "helpers/bannerHelpers",
+  "getActionsByStatus"
+ ],
+ "isSameHost": [
+  "helpers/bannerHelpers",
+  "isSameHost"
+ ],
+ "sortBanners": [
+  "helpers/bannerHelpers",
+  "sortBanners"
+ ],
+ "getCssGradient": [
+  "helpers/bannerHelpers",
+  "getCssGradient"
+ ],
+ "TYPE_ACTION_BUTTON": [
+  "helpers/bannerHelpers",
+  "TYPE_ACTION_BUTTON"
+ ],
+ "COUNT_SATOSHI_BY_CURRENCY": [
+  "helpers/currencyHelper",
+  "COUNT_SATOSHI_BY_CURRENCY"
+ ],
+ "currencyView": [
+  "helpers/currencyHelper",
+  "currencyView"
+ ],
+ "sanitizeNumber": [
+  "helpers/currencyHelper",
+  "sanitizeNumber"
+ ],
+ "parseFloatFromString": [
+  "helpers/currencyHelper",
+  "parseFloatFromString"
+ ],
+ "currencyOfCountry": [
+  "helpers/currencyOfCountry",
+  "currencyOfCountry"
+ ],
+ "isValidCurrency": [
+  "helpers/currencyOfCountry",
+  "isValidCurrency"
+ ],
+ "CurrencyCodesOfCountry": [
+  "helpers/currencyOfCountry",
+  "CurrencyCodesOfCountry"
+ ],
+ "CountryCode": [
+  "helpers/currencyOfCountry",
+  "CountryCode"
+ ],
+ "dayjs": [
+  "helpers/dayjs",
+  "dayjs"
+ ],
+ "getFirstErrorMessage": [
+  "helpers/documentsValidationsServerErrors",
+  "getFirstErrorMessage"
+ ],
+ "getErrorMessage": [
+  "helpers/formErrorMessageHelper",
+  "getErrorMessage"
+ ],
+ "formatDate": [
+  "helpers/formatDate",
+  "formatDate"
+ ],
+ "formatDateL": [
+  "helpers/formatDate",
+  "formatDateL"
+ ],
+ "formatDateUS": [
+  "helpers/formatDate",
+  "formatDateUS"
+ ],
+ "dayMonthYear": [
+  "helpers/formatDate",
+  "dayMonthYear"
+ ],
+ "timeUTC": [
+  "helpers/formatDate",
+  "timeUTC"
+ ],
+ "timeFromNow": [
+  "helpers/formatDate",
+  "timeFromNow"
+ ],
+ "timeFromNowUTC": [
+  "helpers/formatDate",
+  "timeFromNowUTC"
+ ],
+ "parseCmsDate": [
+  "helpers/formatDate",
+  "parseCmsDate"
+ ],
+ "getEventStatus": [
+  "helpers/formatDate",
+  "getEventStatus"
+ ],
+ "wait": [
+  "helpers/functionsHelper",
+  "wait"
+ ],
+ "addScript": [
+  "helpers/functionsHelper",
+  "addScript"
+ ],
+ "findGameBySeoTittleAndProducer": [
+  "helpers/gameHelpers",
+  "findGameBySeoTittleAndProducer"
+ ],
+ "defaultCollection": [
+  "helpers/gameHelpers",
+  "defaultCollection"
+ ],
+ "isProviderAllowed": [
+  "helpers/gameHelpers",
+  "isProviderAllowed"
+ ],
+ "isGameAllowed": [
+  "helpers/gameHelpers",
+  "isGameAllowed"
+ ],
+ "filterProviders": [
+  "helpers/gameHelpers",
+  "filterProviders"
+ ],
+ "filterGames": [
+  "helpers/gameHelpers",
+  "filterGames"
+ ],
+ "matchGamesAlias": [
+  "helpers/gameHelpers",
+  "matchGamesAlias"
+ ],
+ "isLoaded": [
+  "helpers/gameHelpers",
+  "isLoaded"
+ ],
+ "processGame": [
+  "helpers/gameHelpers",
+  "processGame"
+ ],
+ "processGameForNewAPI": [
+  "helpers/gameHelpers",
+  "processGameForNewAPI"
+ ],
+ "hasGameDemo": [
+  "helpers/gameHelpers",
+  "hasGameDemo"
+ ],
+ "paramsUrlGamePage": [
+  "helpers/gameHelpers",
+  "paramsUrlGamePage"
+ ],
+ "IGameBadge": [
+  "helpers/gameHelpers",
+  "IGameBadge"
+ ],
+ "IGameItem": [
+  "helpers/gameHelpers",
+  "IGameItem"
+ ],
+ "IGameItemFilter": [
+  "helpers/gameHelpers",
+  "IGameItemFilter"
+ ],
+ "IParamsUrlGame": [
+  "helpers/gameHelpers",
+  "IParamsUrlGame"
+ ],
+ "getGameTemplates": [
+  "helpers/gameHelpers",
+  "getGameTemplates"
+ ],
+ "getGameImagePath": [
+  "helpers/gameImage",
+  "getGameImagePath"
+ ],
+ "getGameCategoryImagePath": [
+  "helpers/gameImage",
+  "getGameCategoryImagePath"
+ ],
+ "IBadge": [
+  "helpers/getActiveClassNavMenu",
+  "IBadge"
+ ],
+ "IItemMenu": [
+  "helpers/getActiveClassNavMenu",
+  "IItemMenu"
+ ],
+ "useGetActiveClass": [
+  "helpers/getActiveClassNavMenu",
+  "useGetActiveClass"
+ ],
+ "getAffiliate": [
+  "helpers/getAffiliate",
+  "getAffiliate"
+ ],
+ "getDefaultLocaleByHostname": [
+  "helpers/getDefaultLocaleByHostname",
+  "getDefaultLocaleByHostname"
+ ],
+ "getDomainName": [
+  "helpers/getDomainName",
+  "getDomainName"
+ ],
+ "getGaUserId": [
+  "helpers/getGaUserId",
+  "getGaUserId"
+ ],
+ "getTitleFromIdentifier": [
+  "helpers/getTitleFromIdentifier",
+  "getTitleFromIdentifier"
+ ],
+ "inIframe": [
+  "helpers/iframeHelpers",
+  "inIframe"
+ ],
+ "sendPostMessageToParent": [
+  "helpers/iframeHelpers",
+  "sendPostMessageToParent"
+ ],
+ "PostMessagesType": [
+  "helpers/iframeHelpers",
+  "PostMessagesType"
+ ],
+ "isElementInViewport": [
+  "helpers/isElementInViewport",
+  "isElementInViewport"
+ ],
+ "isElementInViewportHorizontally": [
+  "helpers/isElementInViewport",
+  "isElementInViewportHorizontally"
+ ],
+ "isExistData": [
+  "helpers/isExistData",
+  "isExistData"
+ ],
+ "jackpotPrizePool": [
+  "helpers/jackpotsHelpers",
+  "jackpotPrizePool"
+ ],
+ "prepareJackpotsBanners": [
+  "helpers/jackpotsHelpers",
+  "prepareJackpotsBanners"
+ ],
+ "isLastByIndex": [
+  "helpers/lastItem",
+  "isLastByIndex"
+ ],
+ "getLocale": [
+  "helpers/localeInCookies",
+  "getLocale"
+ ],
+ "filterIssuedLootBoxes": [
+  "helpers/lootBoxes",
+  "filterIssuedLootBoxes"
+ ],
+ "MART_WHEEL_GROUP_KEY": [
+  "helpers/lootBoxes",
+  "MART_WHEEL_GROUP_KEY"
+ ],
+ "DEPOSIT_WHEEL_GROUP_KEY": [
+  "helpers/lootBoxes",
+  "DEPOSIT_WHEEL_GROUP_KEY"
+ ],
+ "metaHrefLangsLink": [
+  "helpers/metaHrefLangsLink",
+  "metaHrefLangsLink"
+ ],
+ "getCookieValue": [
+  "helpers/mirrorsAutologin",
+  "getCookieValue"
+ ],
+ "setStoredMirrorsAutologinRecoveryToken": [
+  "helpers/mirrorsAutologin",
+  "setStoredMirrorsAutologinRecoveryToken"
+ ],
+ "getStoredMirrorsAutologinRecoveryToken": [
+  "helpers/mirrorsAutologin",
+  "getStoredMirrorsAutologinRecoveryToken"
+ ],
+ "persistMirrorsAutologinRecoveryToken": [
+  "helpers/mirrorsAutologin",
+  "persistMirrorsAutologinRecoveryToken"
+ ],
+ "isValidMirrorsAutologinBackUrl": [
+  "helpers/mirrorsAutologin",
+  "isValidMirrorsAutologinBackUrl"
+ ],
+ "MIRRORS_AUTOLOGIN_DB_NAME": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_DB_NAME"
+ ],
+ "MIRRORS_AUTOLOGIN_STORE_NAME": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_STORE_NAME"
+ ],
+ "MIRRORS_AUTOLOGIN_RECOVERY_TOKEN_KEY": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_RECOVERY_TOKEN_KEY"
+ ],
+ "MIRRORS_AUTOLOGIN_COOKIE_NAME": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_COOKIE_NAME"
+ ],
+ "MIRRORS_AUTOLOGIN_HANDOVER_PATH": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_HANDOVER_PATH"
+ ],
+ "MIRRORS_AUTOLOGIN_REDEEM_PATH": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_REDEEM_PATH"
+ ],
+ "MIRRORS_AUTOLOGIN_ACCEPT_HEADER": [
+  "helpers/mirrorsAutologin",
+  "MIRRORS_AUTOLOGIN_ACCEPT_HEADER"
+ ],
+ "normalizeCmsHtml": [
+  "helpers/normalizeCmsHtml",
+  "normalizeCmsHtml"
+ ],
+ "getAllPaths": [
+  "helpers/objectsHelpers",
+  "getAllPaths"
+ ],
+ "concatValues": [
+  "helpers/objectsHelpers",
+  "concatValues"
+ ],
+ "parseJson": [
+  "helpers/parseJson",
+  "parseJson"
+ ],
+ "parseNoticeText": [
+  "helpers/parseNoticeText",
+  "parseNoticeText"
+ ],
+ "mobilePhoneAutoEditorForAU": [
+  "helpers/phoneNumberHelper",
+  "mobilePhoneAutoEditorForAU"
+ ],
+ "mobilePhoneAUWithDoubleCode": [
+  "helpers/phoneNumberHelper",
+  "mobilePhoneAUWithDoubleCode"
+ ],
+ "isAndroidUserAgent": [
+  "helpers/platformHelpers",
+  "isAndroidUserAgent"
+ ],
+ "isIOSUserAgent": [
+  "helpers/platformHelpers",
+  "isIOSUserAgent"
+ ],
+ "getBrowserName": [
+  "helpers/platformHelpers",
+  "getBrowserName"
+ ],
+ "promiseMemoizer": [
+  "helpers/promiseHelpers",
+  "promiseMemoizer"
+ ],
+ "promiseAll": [
+  "helpers/promiseHelpers",
+  "promiseAll"
+ ],
+ "loadStartData": [
+  "helpers/promiseHelpers",
+  "loadStartData"
+ ],
+ "promoFilterAndSettings": [
+  "helpers/promoHelpers",
+  "promoFilterAndSettings"
+ ],
+ "statusForTournament": [
+  "helpers/promoHelpers",
+  "statusForTournament"
+ ],
+ "clearAllDepositePromocodeStorage": [
+  "helpers/promocodeStorageHelper",
+  "clearAllDepositePromocodeStorage"
+ ],
+ "depositMinValueStorage": [
+  "helpers/promocodeStorageHelper",
+  "depositMinValueStorage"
+ ],
+ "depositPromocodeShowedStorage": [
+  "helpers/promocodeStorageHelper",
+  "depositPromocodeShowedStorage"
+ ],
+ "depositPromocodeStorage": [
+  "helpers/promocodeStorageHelper",
+  "depositPromocodeStorage"
+ ],
+ "giftPromocodeStorage": [
+  "helpers/promocodeStorageHelper",
+  "giftPromocodeStorage"
+ ],
+ "isQuest": [
+  "helpers/questHelpers",
+  "isQuest"
+ ],
+ "questSlugById": [
+  "helpers/questHelpers",
+  "questSlugById"
+ ],
+ "questSizeById": [
+  "helpers/questHelpers",
+  "questSizeById"
+ ],
+ "getCurrentLevelData": [
+  "helpers/questHelpers",
+  "getCurrentLevelData"
+ ],
+ "findNextLevelData": [
+  "helpers/questHelpers",
+  "findNextLevelData"
+ ],
+ "random": [
+  "helpers/random",
+  "random"
+ ],
+ "generateCaptcha": [
+  "helpers/recaptchaHelper",
+  "generateCaptcha"
+ ],
+ "redirectToLang": [
+  "helpers/redirectToLang",
+  "redirectToLang"
+ ],
+ "getDocumentReferrer": [
+  "helpers/referrerHelper",
+  "getDocumentReferrer"
+ ],
+ "getReferrerHostname": [
+  "helpers/referrerHelper",
+  "getReferrerHostname"
+ ],
+ "getAIReferrer": [
+  "helpers/referrerHelper",
+  "getAIReferrer"
+ ],
+ "useContentParser": [
+  "helpers/replaceContentVariables",
+  "useContentParser"
+ ],
+ "replaceCurrentYearPlaceholder": [
+  "helpers/replaceStringHelper",
+  "replaceCurrentYearPlaceholder"
+ ],
+ "TemplateType": [
+  "helpers/replaceStringHelper",
+  "TemplateType"
+ ],
+ "IParams": [
+  "helpers/replaceStringHelper",
+  "IParams"
+ ],
+ "isServer": [
+  "helpers/ssrHelpers",
+  "isServer"
+ ],
+ "prepareMapStaticPages": [
+  "helpers/staticPages",
+  "prepareMapStaticPages"
+ ],
+ "filterStaticPages": [
+  "helpers/staticPages",
+  "filterStaticPages"
+ ],
+ "resolveUrlFromRoute": [
+  "helpers/staticPages",
+  "resolveUrlFromRoute"
+ ],
+ "normalizeUrl": [
+  "helpers/staticPages",
+  "normalizeUrl"
+ ],
+ "nicknameReplace": [
+  "helpers/textFilters",
+  "nicknameReplace"
+ ],
+ "sanitizeUserTourStatuses": [
+  "helpers/tournaments",
+  "sanitizeUserTourStatuses"
+ ],
+ "getUrlSearchParams": [
+  "helpers/urlHelpers",
+  "getUrlSearchParams"
+ ],
+ "useCurrencyConfig": [
+  "helpers/useCurrencyConfig",
+  "useCurrencyConfig"
+ ],
+ "UsePing": [
+  "helpers/usePinger",
+  "UsePing"
+ ],
+ "IPlatformState": [
+  "helpers/userAgentPlatform",
+  "IPlatformState"
+ ],
+ "getUserAgentPlatform": [
+  "helpers/userAgentPlatform",
+  "getUserAgentPlatform"
+ ],
+ "localeHostname": [
+  "helpers/workbox",
+  "localeHostname"
+ ],
+ "getResponseConfig": [
+  "helpers/workbox",
+  "getResponseConfig"
+ ],
+ "IPageCMSPrepare": [
+  "models/CMS",
+  "IPageCMSPrepare"
+ ],
+ "ICurrentPageMeta": [
+  "models/CMS",
+  "ICurrentPageMeta"
+ ],
+ "ICurrentPage": [
+  "models/CMS",
+  "ICurrentPage"
+ ],
+ "IStaticPage": [
+  "models/CMS",
+  "IStaticPage"
+ ],
+ "CurrentPage": [
+  "models/CMS",
+  "CurrentPage"
+ ],
+ "PaymentLibMethodsTypes": [
+  "models/PaymentsLib",
+  "PaymentLibMethodsTypes"
+ ],
+ "ISavedProfile": [
+  "models/PaymentsLib",
+  "ISavedProfile"
+ ],
+ "IPaymentsMethod": [
+  "models/PaymentsLib",
+  "IPaymentsMethod"
+ ],
+ "IGetMethodFieldsResult": [
+  "models/PaymentsLib",
+  "IGetMethodFieldsResult"
+ ],
+ "IPayloadMethodFields": [
+  "models/PaymentsLib",
+  "IPayloadMethodFields"
+ ],
+ "WSNotificationName": [
+  "models/WSnotices",
+  "WSNotificationName"
+ ],
+ "WSBettingNotificationName": [
+  "models/WSnotices",
+  "WSBettingNotificationName"
+ ],
+ "EventsNotice": [
+  "models/WSnotices",
+  "EventsNotice"
+ ],
+ "IConfigNotice": [
+  "models/WSnotices",
+  "IConfigNotice"
+ ],
+ "INotificationContent": [
+  "models/WSnotices",
+  "INotificationContent"
+ ],
+ "INotification": [
+  "models/WSnotices",
+  "INotification"
+ ],
+ "INoticeTournamentStarted": [
+  "models/WSnotices",
+  "INoticeTournamentStarted"
+ ],
+ "INoticePlayerJoinedLeaderboard": [
+  "models/WSnotices",
+  "INoticePlayerJoinedLeaderboard"
+ ],
+ "INoticePlayerKickedFromLeaderboard": [
+  "models/WSnotices",
+  "INoticePlayerKickedFromLeaderboard"
+ ],
+ "INoticePersonalNotifications": [
+  "models/WSnotices",
+  "INoticePersonalNotifications"
+ ],
+ "INoticePaymentsChanges": [
+  "models/WSnotices",
+  "INoticePaymentsChanges"
+ ],
+ "TournamentNotice": [
+  "models/WSnotices",
+  "TournamentNotice"
+ ],
+ "IUserAuthProvider": [
+  "models/authProviders",
+  "IUserAuthProvider"
+ ],
+ "AUTH_PROVIDERS_MAP": [
+  "models/authProviders",
+  "AUTH_PROVIDERS_MAP"
+ ],
+ "AuthProviders": [
+  "models/authProviders",
+  "AuthProviders"
+ ],
+ "IAuthProvider": [
+  "models/authProviders",
+  "IAuthProvider"
+ ],
+ "BannerWeekday": [
+  "models/banners",
+  "BannerWeekday"
+ ],
+ "IBannerConfig": [
+  "models/banners",
+  "IBannerConfig"
+ ],
+ "IViewedGTMBanners": [
+  "models/banners",
+  "IViewedGTMBanners"
+ ],
+ "IBannerCMSConfig": [
+  "models/banners",
+  "IBannerCMSConfig"
+ ],
+ "BeforeInstallPromptEvent": [
+  "models/browser",
+  "BeforeInstallPromptEvent"
+ ],
+ "IBus": [
+  "models/browser",
+  "IBus"
+ ],
+ "CurrencyCode": [
+  "models/cashbox",
+  "CurrencyCode"
+ ],
+ "Step": [
+  "models/cashbox",
+  "Step"
+ ],
+ "CurrencyConfig": [
+  "models/cashbox",
+  "CurrencyConfig"
+ ],
+ "PaymentType": [
+  "models/cashbox",
+  "PaymentType"
+ ],
+ "CurrencyData": [
+  "models/cashbox",
+  "CurrencyData"
+ ],
+ "IPaymentHistoryPayload": [
+  "models/cashbox",
+  "IPaymentHistoryPayload"
+ ],
+ "IClientContext": [
+  "models/clientContext",
+  "IClientContext"
+ ],
+ "CloudflareChallengeReason": [
+  "models/cloudflareChallenge",
+  "CloudflareChallengeReason"
+ ],
+ "CloudflareChallengeContext": [
+  "models/cloudflareChallenge",
+  "CloudflareChallengeContext"
+ ],
+ "CloudflareChallengeRequiredPayload": [
+  "models/cloudflareChallenge",
+  "CloudflareChallengeRequiredPayload"
+ ],
+ "IMapImages": [
+  "models/common",
+  "IMapImages"
+ ],
+ "EnumFormFields": [
+  "models/common",
+  "EnumFormFields"
+ ],
+ "EnumContextFields": [
+  "models/common",
+  "EnumContextFields"
+ ],
+ "IFieldConfig": [
+  "models/common",
+  "IFieldConfig"
+ ],
+ "IPlayerFieldsInfo": [
+  "models/common",
+  "IPlayerFieldsInfo"
+ ],
+ "ICreateAppOptions": [
+  "models/common",
+  "ICreateAppOptions"
+ ],
+ "AppContext": [
+  "models/common",
+  "AppContext"
+ ],
+ "OddsType": [
+  "models/common",
+  "OddsType"
+ ],
+ "IRespIbizaService": [
+  "models/common",
+  "IRespIbizaService"
+ ],
+ "IStagByReferName": [
+  "models/configs",
+  "IStagByReferName"
+ ],
+ "ISurveyConfig": [
+  "models/configs",
+  "ISurveyConfig"
+ ],
+ "IBettingConfig": [
+  "models/configs",
+  "IBettingConfig"
+ ],
+ "IGamesAlias": [
+  "models/configs",
+  "IGamesAlias"
+ ],
+ "IGamesAliasesConfig": [
+  "models/configs",
+  "IGamesAliasesConfig"
+ ],
+ "IGameSearchMetaTagsConfig": [
+  "models/configs",
+  "IGameSearchMetaTagsConfig"
+ ],
+ "IReferralProgramConfig": [
+  "models/configs",
+  "IReferralProgramConfig"
+ ],
+ "allType": [
+  "models/enums/compPoints",
+  "allType"
+ ],
+ "CompPointsTypes": [
+  "models/enums/compPoints",
+  "CompPointsTypes"
+ ],
+ "CompPointRatesTypes": [
+  "models/enums/compPoints",
+  "CompPointRatesTypes"
+ ],
+ "CompPointTypes": [
+  "models/enums/compPoints",
+  "CompPointTypes"
+ ],
+ "Currencies": [
+  "models/enums/currencies",
+  "Currencies"
+ ],
+ "currencyCodesOfCountry": [
+  "models/enums/currencies",
+  "currencyCodesOfCountry"
+ ],
+ "currencyCodes": [
+  "models/enums/currencies",
+  "currencyCodes"
+ ],
+ "ICurrencyCode": [
+  "models/enums/currencies",
+  "ICurrencyCode"
+ ],
+ "FormFields": [
+  "models/enums/formFields",
+  "FormFields"
+ ],
+ "GameMode": [
+  "models/enums/gamesConsts",
+  "GameMode"
+ ],
+ "SlugCategoriesGames": [
+  "models/enums/gamesConsts",
+  "SlugCategoriesGames"
+ ],
+ "IbizaKeysValidation": [
+  "models/enums/ibiza",
+  "IbizaKeysValidation"
+ ],
+ "EnumLootboxState": [
+  "models/enums/lootboxes",
+  "EnumLootboxState"
+ ],
+ "Mode": [
+  "models/enums/lootboxes",
+  "Mode"
+ ],
+ "GiftLevelTypes": [
+  "models/enums/lootboxes",
+  "GiftLevelTypes"
+ ],
+ "PromoType": [
+  "models/enums/tournaments",
+  "PromoType"
+ ],
+ "STATUS_PROMO": [
+  "models/enums/tournaments",
+  "STATUS_PROMO"
+ ],
+ "TournamentStrategy": [
+  "models/enums/tournaments",
+  "TournamentStrategy"
+ ],
+ "keyForPoints": [
+  "models/enums/tournaments",
+  "keyForPoints"
+ ],
+ "GameDevices": [
+  "models/game",
+  "GameDevices"
+ ],
+ "IGameCurrencies": [
+  "models/game",
+  "IGameCurrencies"
+ ],
+ "IRecentGames": [
+  "models/game",
+  "IRecentGames"
+ ],
+ "GameFavoriteIds": [
+  "models/game",
+  "GameFavoriteIds"
+ ],
+ "IGame": [
+  "models/game",
+  "IGame"
+ ],
+ "IGamesProvider": [
+  "models/game",
+  "IGamesProvider"
+ ],
+ "GameDisableGeoStatus": [
+  "models/game",
+  "GameDisableGeoStatus"
+ ],
+ "IDisabledGamesProvider": [
+  "models/game",
+  "IDisabledGamesProvider"
+ ],
+ "IEnabledGames": [
+  "models/game",
+  "IEnabledGames"
+ ],
+ "IGamesProviderCollection": [
+  "models/game",
+  "IGamesProviderCollection"
+ ],
+ "ICollectionItem": [
+  "models/game",
+  "ICollectionItem"
+ ],
+ "ProvidersNames": [
+  "models/game",
+  "ProvidersNames"
+ ],
+ "ICollections": [
+  "models/game",
+  "ICollections"
+ ],
+ "VipLevelSave": [
+  "models/levels",
+  "VipLevelSave"
+ ],
+ "Level": [
+  "models/levels",
+  "Level"
+ ],
+ "ILevelCard": [
+  "models/levels",
+  "ILevelCard"
+ ],
+ "RewardConfig": [
+  "models/levels",
+  "RewardConfig"
+ ],
+ "Reward": [
+  "models/levels",
+  "Reward"
+ ],
+ "Rewards": [
+  "models/levels",
+  "Rewards"
+ ],
+ "LevelConfig": [
+  "models/levels",
+  "LevelConfig"
+ ],
+ "IVipProgramConfig": [
+  "models/levels",
+  "IVipProgramConfig"
+ ],
+ "ILevel": [
+  "models/levels",
+  "ILevel"
+ ],
+ "IGroup": [
+  "models/levels",
+  "IGroup"
+ ],
+ "LimitsDepositMinDep": [
+  "models/limitsDepositConfig",
+  "LimitsDepositMinDep"
+ ],
+ "LimitsDepositConfigData": [
+  "models/limitsDepositConfig",
+  "LimitsDepositConfigData"
+ ],
+ "ILootboxLevel": [
+  "models/lootboxes",
+  "ILootboxLevel"
+ ],
+ "promocodes": [
+  "models/lootboxes",
+  "promocodes"
+ ],
+ "ModeLootbox": [
+  "models/lootboxes",
+  "ModeLootbox"
+ ],
+ "LootboxMap": [
+  "models/lootboxes",
+  "LootboxMap"
+ ],
+ "RocketLootboxSkin": [
+  "models/lootboxes",
+  "RocketLootboxSkin"
+ ],
+ "Widgets": [
+  "models/mainWidget",
+  "Widgets"
+ ],
+ "MainWidgetItem": [
+  "models/mainWidget",
+  "MainWidgetItem"
+ ],
+ "IMainWidgetConfigItem": [
+  "models/mainWidget",
+  "IMainWidgetConfigItem"
+ ],
+ "IMainWidgetConfig": [
+  "models/mainWidget",
+  "IMainWidgetConfig"
+ ],
+ "IModalOptions": [
+  "models/modalOptions",
+  "IModalOptions"
+ ],
+ "BettingPlayerSettings": [
+  "models/player",
+  "BettingPlayerSettings"
+ ],
+ "IProvidersList": [
+  "models/providers",
+  "IProvidersList"
+ ],
+ "IUserStatusQuest": [
+  "models/quest",
+  "IUserStatusQuest"
+ ],
+ "IQuestItem": [
+  "models/quest",
+  "IQuestItem"
+ ],
+ "IQuestData": [
+  "models/quest",
+  "IQuestData"
+ ],
+ "ICurrentUserQuestsStatus": [
+  "models/quest",
+  "ICurrentUserQuestsStatus"
+ ],
+ "InboxMarkMessageAction": [
+  "models/smarticoInbox",
+  "InboxMarkMessageAction"
+ ],
+ "SmarticoGlobal": [
+  "models/smarticoInbox",
+  "SmarticoGlobal"
+ ],
+ "TInboxMessage": [
+  "models/smarticoInbox",
+  "TInboxMessage"
+ ],
+ "TInboxMessageBody": [
+  "models/smarticoInbox",
+  "TInboxMessageBody"
+ ],
+ "InboxCategories": [
+  "models/smarticoInbox",
+  "InboxCategories"
+ ],
+ "InboxReadStatus": [
+  "models/smarticoInbox",
+  "InboxReadStatus"
+ ],
+ "SmarticoInboxReadFilter": [
+  "models/smarticoInbox",
+  "SmarticoInboxReadFilter"
+ ],
+ "IUserStatus": [
+  "models/user",
+  "IUserStatus"
+ ],
+ "IUserInfo": [
+  "models/user",
+  "IUserInfo"
+ ],
+ "IUserData": [
+  "models/user",
+  "IUserData"
+ ],
+ "UserGroup": [
+  "models/user",
+  "UserGroup"
+ ],
+ "IUserFormData": [
+  "models/user",
+  "IUserFormData"
+ ],
+ "IUserGameHistoryItem": [
+  "models/user",
+  "IUserGameHistoryItem"
+ ],
+ "IUserSession": [
+  "models/user",
+  "IUserSession"
+ ],
+ "IDataForUpdatePass": [
+  "models/user",
+  "IDataForUpdatePass"
+ ],
+ "ITwoFactorAuthData": [
+  "models/user",
+  "ITwoFactorAuthData"
+ ],
+ "ISeasonStartPoints": [
+  "models/user",
+  "ISeasonStartPoints"
+ ],
+ "IActiveSeason": [
+  "models/user",
+  "IActiveSeason"
+ ],
+ "IActiveSeasonResponse": [
+  "models/user",
+  "IActiveSeasonResponse"
+ ],
+ "IDepositInsuranceConditionState": [
+  "models/user",
+  "IDepositInsuranceConditionState"
+ ],
+ "IDepositInsuranceStatus": [
+  "models/user",
+  "IDepositInsuranceStatus"
+ ],
+ "IDepositInsuranceClaimResponse": [
+  "models/user",
+  "IDepositInsuranceClaimResponse"
+ ],
+ "IUtmMetrics": [
+  "models/utmMetrics",
+  "IUtmMetrics"
+ ],
+ "IVipAdventuresDayConfig": [
+  "models/vipAdventures",
+  "IVipAdventuresDayConfig"
+ ],
+ "IVipManager": [
+  "models/vipManagers",
+  "IVipManager"
+ ],
+ "IJackpotWinner": [
+  "models/winner",
+  "IJackpotWinner"
+ ],
+ "CURRENCY": [
+  "models/winners",
+  "CURRENCY"
+ ],
+ "IWinner": [
+  "models/winners",
+  "IWinner"
+ ],
+ "IWinnerResponse": [
+  "models/winners",
+  "IWinnerResponse"
+ ],
+ "EventBus": [
+  "plugins/EventBus",
+  "EventBus"
+ ],
+ "BUS_EVENTS": [
+  "plugins/EventBus",
+  "BUS_EVENTS"
+ ],
+ "eventBusPlugin": [
+  "plugins/EventBus",
+  "eventBusPlugin"
+ ],
+ "i18nMessages": [
+  "services/api/i18nMessages",
+  "default"
+ ],
+ "loadStaticPages": [
+  "services/CMS",
+  "loadStaticPages"
+ ],
+ "loadCMSSnippets": [
+  "services/CMS",
+  "loadCMSSnippets"
+ ],
+ "fetchCmsPageOnce": [
+  "services/CMS",
+  "fetchCmsPageOnce"
+ ],
+ "loadCurrentStaticPage": [
+  "services/CMS",
+  "loadCurrentStaticPage"
+ ],
+ "loadCMSPages": [
+  "services/CMS",
+  "loadCMSPages"
+ ],
+ "IFileCMS": [
+  "services/api/DTO/CMS",
+  "IFileCMS"
+ ],
+ "IPageItemCMS": [
+  "services/api/DTO/CMS",
+  "IPageItemCMS"
+ ],
+ "IPageItemConfig": [
+  "services/api/DTO/CMS",
+  "IPageItemConfig"
+ ],
+ "ISnippetItemCMS": [
+  "services/api/DTO/CMS",
+  "ISnippetItemCMS"
+ ],
+ "PWAEvent": [
+  "services/api/DTO/PWAEvent",
+  "PWAEvent"
+ ],
+ "BonusType": [
+  "services/api/DTO/bets",
+  "BonusType"
+ ],
+ "BonusStatus": [
+  "services/api/DTO/bets",
+  "BonusStatus"
+ ],
+ "BonusComputedStatus": [
+  "services/api/DTO/bets",
+  "BonusComputedStatus"
+ ],
+ "TriggerKey": [
+  "services/api/DTO/bets",
+  "TriggerKey"
+ ],
+ "SportType": [
+  "services/api/DTO/bets",
+  "SportType"
+ ],
+ "FreebetType": [
+  "services/api/DTO/bets",
+  "FreebetType"
+ ],
+ "INamedEntityRef": [
+  "services/api/DTO/bets",
+  "INamedEntityRef"
+ ],
+ "IBonusBannerMedia": [
+  "services/api/DTO/bets",
+  "IBonusBannerMedia"
+ ],
+ "IBonusBanners": [
+  "services/api/DTO/bets",
+  "IBonusBanners"
+ ],
+ "IEventCondition": [
+  "services/api/DTO/bets",
+  "IEventCondition"
+ ],
+ "IComboboostRange": [
+  "services/api/DTO/bets",
+  "IComboboostRange"
+ ],
+ "IComboboostIssued": [
+  "services/api/DTO/bets",
+  "IComboboostIssued"
+ ],
+ "IComboboostDetails": [
+  "services/api/DTO/bets",
+  "IComboboostDetails"
+ ],
+ "IFreebetIssued": [
+  "services/api/DTO/bets",
+  "IFreebetIssued"
+ ],
+ "IFreebetDetails": [
+  "services/api/DTO/bets",
+  "IFreebetDetails"
+ ],
+ "IHuntingFarmingStats": [
+  "services/api/DTO/bets",
+  "IHuntingFarmingStats"
+ ],
+ "IHuntingIssued": [
+  "services/api/DTO/bets",
+  "IHuntingIssued"
+ ],
+ "IHuntingDetails": [
+  "services/api/DTO/bets",
+  "IHuntingDetails"
+ ],
+ "ILootboxDetails": [
+  "services/api/DTO/bets",
+  "ILootboxDetails"
+ ],
+ "ITournamentStats": [
+  "services/api/DTO/bets",
+  "ITournamentStats"
+ ],
+ "IHuntingTournamentIssued": [
+  "services/api/DTO/bets",
+  "IHuntingTournamentIssued"
+ ],
+ "IHuntingTournamentDetails": [
+  "services/api/DTO/bets",
+  "IHuntingTournamentDetails"
+ ],
+ "BonusDetails": [
+  "services/api/DTO/bets",
+  "BonusDetails"
+ ],
+ "IBettingBonus": [
+  "services/api/DTO/bets",
+  "IBettingBonus"
+ ],
+ "ActionsTransaction": [
+  "services/api/DTO/cashbox",
+  "ActionsTransaction"
+ ],
+ "TypeSystemPayment": [
+  "services/api/DTO/cashbox",
+  "TypeSystemPayment"
+ ],
+ "IPlayerPaymentState": [
+  "services/api/DTO/cashbox",
+  "IPlayerPaymentState"
+ ],
+ "IPlayerPayment": [
+  "services/api/DTO/cashbox",
+  "IPlayerPayment"
+ ],
+ "TransactionMetricInfo": [
+  "services/api/DTO/cashbox",
+  "TransactionMetricInfo"
+ ],
+ "ICashboxPresets": [
+  "services/api/DTO/cashbox",
+  "ICashboxPresets"
+ ],
+ "IWithdrawRestrictionsConfig": [
+  "services/api/DTO/cashbox",
+  "IWithdrawRestrictionsConfig"
+ ],
+ "IManageWithdrawConfig": [
+  "services/api/DTO/cashbox",
+  "IManageWithdrawConfig"
+ ],
+ "IExchange": [
+  "services/api/DTO/compPoints",
+  "IExchange"
+ ],
+ "IRate": [
+  "services/api/DTO/compPoints",
+  "IRate"
+ ],
+ "IExchangeMoneyRate": [
+  "services/api/DTO/compPoints",
+  "IExchangeMoneyRate"
+ ],
+ "ICompPoints": [
+  "services/api/DTO/compPoints",
+  "ICompPoints"
+ ],
+ "IExchangeMoneyRateList": [
+  "services/api/DTO/compPoints",
+  "IExchangeMoneyRateList"
+ ],
+ "IMoneyRate": [
+  "services/api/DTO/compPoints",
+  "IMoneyRate"
+ ],
+ "IRedeemableCards": [
+  "services/api/DTO/compPoints",
+  "IRedeemableCards"
+ ],
+ "IWelcomeOfferConfigDTO": [
+  "services/api/DTO/configsDTO",
+  "IWelcomeOfferConfigDTO"
+ ],
+ "IActiveCouponResp": [
+  "services/api/DTO/couponePromoCodes",
+  "IActiveCouponResp"
+ ],
+ "UserCouponStatuses": [
+  "services/api/DTO/couponePromoCodes",
+  "UserCouponStatuses"
+ ],
+ "ICurrentIP": [
+  "services/api/DTO/current-ip",
+  "ICurrentIP"
+ ],
+ "DocumentType": [
+  "services/api/DTO/documents",
+  "DocumentType"
+ ],
+ "DocumentStatuses": [
+  "services/api/DTO/documents",
+  "DocumentStatuses"
+ ],
+ "IDocument": [
+  "services/api/DTO/documents",
+  "IDocument"
+ ],
+ "IJackpots": [
+  "services/api/DTO/gamesDTO",
+  "IJackpots"
+ ],
+ "IPlayedGame": [
+  "services/api/DTO/gamesDTO",
+  "IPlayedGame"
+ ],
+ "IGameCollection": [
+  "services/api/DTO/gamesDTO",
+  "IGameCollection"
+ ],
+ "IGameFilter": [
+  "services/api/DTO/gamesDTO",
+  "IGameFilter"
+ ],
+ "IGameFilterResponse": [
+  "services/api/DTO/gamesDTO",
+  "IGameFilterResponse"
+ ],
+ "ICollectionRecord": [
+  "services/api/DTO/gamesDTO",
+  "ICollectionRecord"
+ ],
+ "AcceptsGamesVariants": [
+  "services/api/DTO/gamesDTO",
+  "AcceptsGamesVariants"
+ ],
+ "AcceptGamesVersion": [
+  "services/api/DTO/gamesDTO",
+  "AcceptGamesVersion"
+ ],
+ "ResponseGamesByVersion": [
+  "services/api/DTO/gamesDTO",
+  "ResponseGamesByVersion"
+ ],
+ "IRandomGameFilter": [
+  "services/api/DTO/gamesDTO",
+  "IRandomGameFilter"
+ ],
+ "IGamesProvidersFilter": [
+  "services/api/DTO/gamesDTO",
+  "IGamesProvidersFilter"
+ ],
+ "IGameLaunchOptions": [
+  "services/api/DTO/gamesDTO",
+  "IGameLaunchOptions"
+ ],
+ "GiftState": [
+  "services/api/DTO/gifts",
+  "GiftState"
+ ],
+ "IGiftModifyConfig": [
+  "services/api/DTO/gifts",
+  "IGiftModifyConfig"
+ ],
+ "IGift": [
+  "services/api/DTO/gifts",
+  "IGift"
+ ],
+ "IGiftDeposit": [
+  "services/api/DTO/gifts",
+  "IGiftDeposit"
+ ],
+ "IGiftFreeSpins": [
+  "services/api/DTO/gifts",
+  "IGiftFreeSpins"
+ ],
+ "GiftAllItem": [
+  "services/api/DTO/gifts",
+  "GiftAllItem"
+ ],
+ "IDailyGiftConfig": [
+  "services/api/DTO/gifts",
+  "IDailyGiftConfig"
+ ],
+ "ICancelInfoGifts": [
+  "services/api/DTO/gifts",
+  "ICancelInfoGifts"
+ ],
+ "ICountries": [
+  "services/api/DTO/info",
+  "ICountries"
+ ],
+ "ICurrencies": [
+  "services/api/DTO/info",
+  "ICurrencies"
+ ],
+ "IProjectInfo": [
+  "services/api/DTO/info",
+  "IProjectInfo"
+ ],
+ "ICryptoExchangeRates": [
+  "services/api/DTO/info",
+  "ICryptoExchangeRates"
+ ],
+ "IJackpotLevel": [
+  "services/api/DTO/jackpot",
+  "IJackpotLevel"
+ ],
+ "IJackpotItem": [
+  "services/api/DTO/jackpot",
+  "IJackpotItem"
+ ],
+ "IVipProgramConfigDTO": [
+  "services/api/DTO/levels",
+  "IVipProgramConfigDTO"
+ ],
+ "ILogoConfig": [
+  "services/api/DTO/logo",
+  "ILogoConfig"
+ ],
+ "ILootboxItemConfig": [
+  "services/api/DTO/lootboxes",
+  "ILootboxItemConfig"
+ ],
+ "ILootbox": [
+  "services/api/DTO/lootboxes",
+  "ILootbox"
+ ],
+ "ILootboxesFileConfig": [
+  "services/api/DTO/lootboxes",
+  "ILootboxesFileConfig"
+ ],
+ "ILotteriesItem": [
+  "services/api/DTO/lotteriesDTO",
+  "ILotteriesItem"
+ ],
+ "ILotteriesList": [
+  "services/api/DTO/lotteriesDTO",
+  "ILotteriesList"
+ ],
+ "ILotteriesStatusesItem": [
+  "services/api/DTO/lotteriesDTO",
+  "ILotteriesStatusesItem"
+ ],
+ "ILotteriesStatusesList": [
+  "services/api/DTO/lotteriesDTO",
+  "ILotteriesStatusesList"
+ ],
+ "SideMetricsErrorsValidationForm": [
+  "services/api/DTO/metrics",
+  "SideMetricsErrorsValidationForm"
+ ],
+ "FormComponentName": [
+  "services/api/DTO/metrics",
+  "FormComponentName"
+ ],
+ "IFormErrorsCollection": [
+  "services/api/DTO/metrics",
+  "IFormErrorsCollection"
+ ],
+ "IFormErrorsCollectionMetric": [
+  "services/api/DTO/metrics",
+  "IFormErrorsCollectionMetric"
+ ],
+ "IErrorsValidationForm": [
+  "services/api/DTO/metrics",
+  "IErrorsValidationForm"
+ ],
+ "IMetricsErrorsValidationForm": [
+  "services/api/DTO/metrics",
+  "IMetricsErrorsValidationForm"
+ ],
+ "LocaleName": [
+  "services/api/DTO/multilang",
+  "LocaleName"
+ ],
+ "ILocale": [
+  "services/api/DTO/multilang",
+  "ILocale"
+ ],
+ "Locales": [
+  "services/api/DTO/multilang",
+  "Locales"
+ ],
+ "INotificationCenterSubscription": [
+  "services/api/DTO/notificationCenter",
+  "INotificationCenterSubscription"
+ ],
+ "IGameObserveDTO": [
+  "services/api/DTO/performanceDTO",
+  "IGameObserveDTO"
+ ],
+ "IUserAccountCompatibility": [
+  "services/api/DTO/playerDTO",
+  "IUserAccountCompatibility"
+ ],
+ "IUserAccount": [
+  "services/api/DTO/playerDTO",
+  "IUserAccount"
+ ],
+ "UserAccountLicense": [
+  "services/api/DTO/playerDTO",
+  "UserAccountLicense"
+ ],
+ "IUserSettings": [
+  "services/api/DTO/playerDTO",
+  "IUserSettings"
+ ],
+ "ISubscriptions": [
+  "services/api/DTO/playerDTO",
+  "ISubscriptions"
+ ],
+ "IPlayerStats": [
+  "services/api/DTO/playerDTO",
+  "IPlayerStats"
+ ],
+ "BettingPlayerSettingsDTO": [
+  "services/api/DTO/playerDTO",
+  "BettingPlayerSettingsDTO"
+ ],
+ "IReferralCodeDTO": [
+  "services/api/DTO/referralDTO",
+  "IReferralCodeDTO"
+ ],
+ "ReferralCodeCreateErrorCode": [
+  "services/api/DTO/referralDTO",
+  "ReferralCodeCreateErrorCode"
+ ],
+ "ReferralCodesLoadErrorCode": [
+  "services/api/DTO/referralDTO",
+  "ReferralCodesLoadErrorCode"
+ ],
+ "ReferralCodeClaimErrorCode": [
+  "services/api/DTO/referralDTO",
+  "ReferralCodeClaimErrorCode"
+ ],
+ "IReferralCodeErrorDTO": [
+  "services/api/DTO/referralDTO",
+  "IReferralCodeErrorDTO"
+ ],
+ "IReferralCodesResponseDTO": [
+  "services/api/DTO/referralDTO",
+  "IReferralCodesResponseDTO"
+ ],
+ "SourceOfFundsSurveyAnswers": [
+  "services/api/DTO/sourceOfFundsSurvey",
+  "SourceOfFundsSurveyAnswers"
+ ],
+ "SourceOfFundsSurveyQuestions": [
+  "services/api/DTO/sourceOfFundsSurvey",
+  "SourceOfFundsSurveyQuestions"
+ ],
+ "SourceOfFundsSurveyTicketPayload": [
+  "services/api/DTO/sourceOfFundsSurvey",
+  "SourceOfFundsSurveyTicketPayload"
+ ],
+ "SourceOfFundsSurveyTicketResponse": [
+  "services/api/DTO/sourceOfFundsSurvey",
+  "SourceOfFundsSurveyTicketResponse"
+ ],
+ "IStatuses": [
+  "services/api/DTO/statuses",
+  "IStatuses"
+ ],
+ "Condition": [
+  "services/api/DTO/statuses",
+  "Condition"
+ ],
+ "PersistentCompPoints": [
+  "services/api/DTO/statuses",
+  "PersistentCompPoints"
+ ],
+ "ITournamentsList": [
+  "services/api/DTO/tournamentsDTO",
+  "ITournamentsList"
+ ],
+ "IPlayersList": [
+  "services/api/DTO/tournamentsDTO",
+  "IPlayersList"
+ ],
+ "IPlayerConfirmation": [
+  "services/api/DTO/tournamentsDTO",
+  "IPlayerConfirmation"
+ ],
+ "ITournament": [
+  "services/api/DTO/tournamentsDTO",
+  "ITournament"
+ ],
+ "IPlayer": [
+  "services/api/DTO/tournamentsDTO",
+  "IPlayer"
+ ],
+ "ILimitAccount": [
+  "services/api/DTO/userLimits",
+  "ILimitAccount"
+ ],
+ "IUserLimit": [
+  "services/api/DTO/userLimits",
+  "IUserLimit"
+ ],
+ "IPrizeConfigItem": [
+  "services/api/DTO/vipAdventuresDTO",
+  "IPrizeConfigItem"
+ ],
+ "IVipAdventuresConfig": [
+  "services/api/DTO/vipAdventuresDTO",
+  "IVipAdventuresConfig"
+ ],
+ "IVipProgress": [
+  "services/api/DTO/vipAdventuresDTO",
+  "IVipProgress"
+ ],
+ "IToken": [
+  "services/api/DTO/websocketDTO",
+  "IToken"
+ ],
+ "IAuthData": [
+  "services/api/DTO/websocketDTO",
+  "IAuthData"
+ ],
+ "http": [
+  "services/api/http",
+  "http"
+ ],
+ "RequestConfig": [
+  "services/api/http",
+  "RequestConfig"
+ ],
+ "HttpResponse": [
+  "services/api/http",
+  "HttpResponse"
+ ],
+ "HttpError": [
+  "services/api/http",
+  "HttpError"
+ ],
+ "isHttpError": [
+  "services/api/http",
+  "isHttpError"
+ ],
+ "loadCMSPagesReq": [
+  "services/api/requests/CMS",
+  "loadCMSPagesReq"
+ ],
+ "loadCMSSnippetsReq": [
+  "services/api/requests/CMS",
+  "loadCMSSnippetsReq"
+ ],
+ "loadAllFilesFromCMSReq": [
+  "services/api/requests/CMS",
+  "loadAllFilesFromCMSReq"
+ ],
+ "loadPageContentFromCmsReq": [
+  "services/api/requests/CMS",
+  "loadPageContentFromCmsReq"
+ ],
+ "checkEmail": [
+  "services/api/requests/auth",
+  "checkEmail"
+ ],
+ "signIn": [
+  "services/api/requests/auth",
+  "signIn"
+ ],
+ "signOut": [
+  "services/api/requests/auth",
+  "signOut"
+ ],
+ "registerUser": [
+  "services/api/requests/auth",
+  "registerUser"
+ ],
+ "userAccessCheckReq": [
+  "services/api/requests/auth",
+  "userAccessCheckReq"
+ ],
+ "loadBannersConfigReq": [
+  "services/api/requests/banners",
+  "loadBannersConfigReq"
+ ],
+ "sendTransactionMetricReq": [
+  "services/api/requests/cashbox",
+  "sendTransactionMetricReq"
+ ],
+ "sendContactMessageReq": [
+  "services/api/requests/common",
+  "sendContactMessageReq"
+ ],
+ "fetchCurrentIPReq": [
+  "services/api/requests/common",
+  "fetchCurrentIPReq"
+ ],
+ "sendPWAEventReq": [
+  "services/api/requests/common",
+  "sendPWAEventReq"
+ ],
+ "exchangeToMoneyReq": [
+  "services/api/requests/compPoints",
+  "exchangeToMoneyReq"
+ ],
+ "loadRatesMoneyReq": [
+  "services/api/requests/compPoints",
+  "loadRatesMoneyReq"
+ ],
+ "loadUserCompPointsReq": [
+  "services/api/requests/compPoints",
+  "loadUserCompPointsReq"
+ ],
+ "loadCompPointRateBySlug": [
+  "services/api/requests/compPoints",
+  "loadCompPointRateBySlug"
+ ],
+ "exchangeCompPointRateBySlug": [
+  "services/api/requests/compPoints",
+  "exchangeCompPointRateBySlug"
+ ],
+ "loadAdditionalDepositGiftsConfigReq": [
+  "services/api/requests/configs",
+  "loadAdditionalDepositGiftsConfigReq"
+ ],
+ "loadBettingConfigReq": [
+  "services/api/requests/configs",
+  "loadBettingConfigReq"
+ ],
+ "loadCashboxPresetsReq": [
+  "services/api/requests/configs",
+  "loadCashboxPresetsReq"
+ ],
+ "loadCurrencyConfigReq": [
+  "services/api/requests/configs",
+  "loadCurrencyConfigReq"
+ ],
+ "loadDailyBonusConfigReq": [
+  "services/api/requests/configs",
+  "loadDailyBonusConfigReq"
+ ],
+ "loadDisabledBonusesConfigReq": [
+  "services/api/requests/configs",
+  "loadDisabledBonusesConfigReq"
+ ],
+ "loadDisabledProvidersConfigReq": [
+  "services/api/requests/configs",
+  "loadDisabledProvidersConfigReq"
+ ],
+ "loadEnabledGamesConfigReq": [
+  "services/api/requests/configs",
+  "loadEnabledGamesConfigReq"
+ ],
+ "loadExcludedPromoStagsReq": [
+  "services/api/requests/configs",
+  "loadExcludedPromoStagsReq"
+ ],
+ "loadFooterPaymentsConfigReq": [
+  "services/api/requests/configs",
+  "loadFooterPaymentsConfigReq"
+ ],
+ "loadGamesAliasesConfigReq": [
+  "services/api/requests/configs",
+  "loadGamesAliasesConfigReq"
+ ],
+ "loadGamesSearchMetaTagsConfigReq": [
+  "services/api/requests/configs",
+  "loadGamesSearchMetaTagsConfigReq"
+ ],
+ "loadLimitsDepositConfigReq": [
+  "services/api/requests/configs",
+  "loadLimitsDepositConfigReq"
+ ],
+ "loadMainWidgetConfigReq": [
+  "services/api/requests/configs",
+  "loadMainWidgetConfigReq"
+ ],
+ "loadManagersConfigReq": [
+  "services/api/requests/configs",
+  "loadManagersConfigReq"
+ ],
+ "loadManageWithdrawConfigReq": [
+  "services/api/requests/configs",
+  "loadManageWithdrawConfigReq"
+ ],
+ "loadModifyGiftsConfigReq": [
+  "services/api/requests/configs",
+  "loadModifyGiftsConfigReq"
+ ],
+ "loadReferralProgramConfigReq": [
+  "services/api/requests/configs",
+  "loadReferralProgramConfigReq"
+ ],
+ "loadStagByReferNameReq": [
+  "services/api/requests/configs",
+  "loadStagByReferNameReq"
+ ],
+ "loadSurveyConfigReq": [
+  "services/api/requests/configs",
+  "loadSurveyConfigReq"
+ ],
+ "loadVipAdventuresConfigReq": [
+  "services/api/requests/configs",
+  "loadVipAdventuresConfigReq"
+ ],
+ "loadVipProgramConfigReq": [
+  "services/api/requests/configs",
+  "loadVipProgramConfigReq"
+ ],
+ "loadWelcomeOfferConfigReq": [
+  "services/api/requests/configs",
+  "loadWelcomeOfferConfigReq"
+ ],
+ "getClientContext": [
+  "services/api/requests/context",
+  "getClientContext"
+ ],
+ "activeCouponReq": [
+  "services/api/requests/couponePromoCodes",
+  "activeCouponReq"
+ ],
+ "loadDocuments": [
+  "services/api/requests/documents",
+  "loadDocuments"
+ ],
+ "uploadDocuments": [
+  "services/api/requests/documents",
+  "uploadDocuments"
+ ],
+ "deleteDocument": [
+  "services/api/requests/documents",
+  "deleteDocument"
+ ],
+ "loadGamesJackpotsReq": [
+  "services/api/requests/games",
+  "loadGamesJackpotsReq"
+ ],
+ "loadLastGamesReq": [
+  "services/api/requests/games",
+  "loadLastGamesReq"
+ ],
+ "loadRandomGame": [
+  "services/api/requests/games",
+  "loadRandomGame"
+ ],
+ "loadGamesCategoriesReq": [
+  "services/api/requests/games",
+  "loadGamesCategoriesReq"
+ ],
+ "loadFilteredGames": [
+  "services/api/requests/games",
+  "loadFilteredGames"
+ ],
+ "loadGamesCategoryReq": [
+  "services/api/requests/games",
+  "loadGamesCategoryReq"
+ ],
+ "loadGamesDataByFilter": [
+  "services/api/requests/games",
+  "loadGamesDataByFilter"
+ ],
+ "loadPlayaRecommendationsReq": [
+  "services/api/requests/games",
+  "loadPlayaRecommendationsReq"
+ ],
+ "loadGamesProvidersReq": [
+  "services/api/requests/games",
+  "loadGamesProvidersReq"
+ ],
+ "loadCategoriesFileConfigRequest": [
+  "services/api/requests/games",
+  "loadCategoriesFileConfigRequest"
+ ],
+ "fetchFavoriteGames": [
+  "services/api/requests/games",
+  "fetchFavoriteGames"
+ ],
+ "fetchAddFavoriteGamesCount": [
+  "services/api/requests/games",
+  "fetchAddFavoriteGamesCount"
+ ],
+ "fetchDeleteGameFromFavorites": [
+  "services/api/requests/games",
+  "fetchDeleteGameFromFavorites"
+ ],
+ "loadGameBySeoTitleReq": [
+  "services/api/requests/games",
+  "loadGameBySeoTitleReq"
+ ],
+ "loadGamesByIdsReq": [
+  "services/api/requests/games",
+  "loadGamesByIdsReq"
+ ],
+ "loadGameBySlugReq": [
+  "services/api/requests/games",
+  "loadGameBySlugReq"
+ ],
+ "loadGameLaunchOptionsReq": [
+  "services/api/requests/games",
+  "loadGameLaunchOptionsReq"
+ ],
+ "loadFoundGames": [
+  "services/api/requests/gamesSearch",
+  "loadFoundGames"
+ ],
+ "getPlayerBonusesReq": [
+  "services/api/requests/gifts",
+  "getPlayerBonusesReq"
+ ],
+ "getPlayerFreespinsReq": [
+  "services/api/requests/gifts",
+  "getPlayerFreespinsReq"
+ ],
+ "getDepositBonusesReq": [
+  "services/api/requests/gifts",
+  "getDepositBonusesReq"
+ ],
+ "getRegistrationBonusesReq": [
+  "services/api/requests/gifts",
+  "getRegistrationBonusesReq"
+ ],
+ "cancelFreespinsReq": [
+  "services/api/requests/gifts",
+  "cancelFreespinsReq"
+ ],
+ "cancelBonusesReq": [
+  "services/api/requests/gifts",
+  "cancelBonusesReq"
+ ],
+ "activateFreespinsReq": [
+  "services/api/requests/gifts",
+  "activateFreespinsReq"
+ ],
+ "activateBonusesReq": [
+  "services/api/requests/gifts",
+  "activateBonusesReq"
+ ],
+ "cancelDepositBonusesReq": [
+  "services/api/requests/gifts",
+  "cancelDepositBonusesReq"
+ ],
+ "cancelRegistrationBonusesReq": [
+  "services/api/requests/gifts",
+  "cancelRegistrationBonusesReq"
+ ],
+ "cancelInfoBonusesReq": [
+  "services/api/requests/gifts",
+  "cancelInfoBonusesReq"
+ ],
+ "loadCountriesReq": [
+  "services/api/requests/info",
+  "loadCountriesReq"
+ ],
+ "loadCurrenciesReq": [
+  "services/api/requests/info",
+  "loadCurrenciesReq"
+ ],
+ "loadProjectInfoReq": [
+  "services/api/requests/info",
+  "loadProjectInfoReq"
+ ],
+ "loadCryptoExchangeRatesReq": [
+  "services/api/requests/info",
+  "loadCryptoExchangeRatesReq"
+ ],
+ "loadJackpotsList": [
+  "services/api/requests/jackpots",
+  "loadJackpotsList"
+ ],
+ "getJackpotWinnersReq": [
+  "services/api/requests/jackpots",
+  "getJackpotWinnersReq"
+ ],
+ "loadLogoConfigReq": [
+  "services/api/requests/logo",
+  "loadLogoConfigReq"
+ ],
+ "loadMockLootboxWheelConfigs": [
+  "services/api/requests/lootbox",
+  "loadMockLootboxWheelConfigs"
+ ],
+ "loadMockLootboxWheelSegmentsConfigs": [
+  "services/api/requests/lootbox",
+  "loadMockLootboxWheelSegmentsConfigs"
+ ],
+ "getLootboxesReq": [
+  "services/api/requests/lootbox",
+  "getLootboxesReq"
+ ],
+ "activateLootboxReq": [
+  "services/api/requests/lootbox",
+  "activateLootboxReq"
+ ],
+ "loadBetBonusReq": [
+  "services/api/requests/lootbox",
+  "loadBetBonusReq"
+ ],
+ "loadLotteriesListReq": [
+  "services/api/requests/lotteries",
+  "loadLotteriesListReq"
+ ],
+ "loadLotteriesStatusesReq": [
+  "services/api/requests/lotteries",
+  "loadLotteriesStatusesReq"
+ ],
+ "getLotteryByIDReq": [
+  "services/api/requests/lotteries",
+  "getLotteryByIDReq"
+ ],
+ "getLotteryStatusByIDReq": [
+  "services/api/requests/lotteries",
+  "getLotteryStatusByIDReq"
+ ],
+ "loadManagePagesConfigReq": [
+  "services/api/requests/managePages",
+  "loadManagePagesConfigReq"
+ ],
+ "sendMetricsErrorsValidationForm": [
+  "services/api/requests/metrics",
+  "sendMetricsErrorsValidationForm"
+ ],
+ "sendTransactionToCovery": [
+  "services/api/requests/metrics",
+  "sendTransactionToCovery"
+ ],
+ "sendUtmSetMetrics": [
+  "services/api/requests/metrics",
+  "sendUtmSetMetrics"
+ ],
+ "sendUtmSendMetrics": [
+  "services/api/requests/metrics",
+  "sendUtmSendMetrics"
+ ],
+ "getUtmMetricsLogAction": [
+  "services/api/requests/metrics",
+  "getUtmMetricsLogAction"
+ ],
+ "UtmMetricsActions": [
+  "services/api/requests/metrics",
+  "UtmMetricsActions"
+ ],
+ "loadLocalesReq": [
+  "services/api/requests/multilang",
+  "loadLocalesReq"
+ ],
+ "updateLocalesReq": [
+  "services/api/requests/multilang",
+  "updateLocalesReq"
+ ],
+ "loadNotificationCenterSubscriptionReq": [
+  "services/api/requests/notificationCenter",
+  "loadNotificationCenterSubscriptionReq"
+ ],
+ "gameStartObserve": [
+  "services/api/requests/performance",
+  "gameStartObserve"
+ ],
+ "changePlayerGroup": [
+  "services/api/requests/player",
+  "changePlayerGroup"
+ ],
+ "loadPlayerPayments": [
+  "services/api/requests/player",
+  "loadPlayerPayments"
+ ],
+ "cancelWithdrawRequestByID": [
+  "services/api/requests/player",
+  "cancelWithdrawRequestByID"
+ ],
+ "loadUserBalanceReq": [
+  "services/api/requests/player",
+  "loadUserBalanceReq"
+ ],
+ "selectUserWalletReq": [
+  "services/api/requests/player",
+  "selectUserWalletReq"
+ ],
+ "putUserSubscriptionReq": [
+  "services/api/requests/player",
+  "putUserSubscriptionReq"
+ ],
+ "loadUserProfileReq": [
+  "services/api/requests/player",
+  "loadUserProfileReq"
+ ],
+ "loadUserSettingsReq": [
+  "services/api/requests/player",
+  "loadUserSettingsReq"
+ ],
+ "sendUserDataReq": [
+  "services/api/requests/player",
+  "sendUserDataReq"
+ ],
+ "restorePasswordRequestReq": [
+  "services/api/requests/player",
+  "restorePasswordRequestReq"
+ ],
+ "restorePasswordRestoreReq": [
+  "services/api/requests/player",
+  "restorePasswordRestoreReq"
+ ],
+ "confirmPlayerReq": [
+  "services/api/requests/player",
+  "confirmPlayerReq"
+ ],
+ "confirmEmailResendReg": [
+  "services/api/requests/player",
+  "confirmEmailResendReg"
+ ],
+ "getAuthProvidersReq": [
+  "services/api/requests/player",
+  "getAuthProvidersReq"
+ ],
+ "getUserAuthProvidersReq": [
+  "services/api/requests/player",
+  "getUserAuthProvidersReq"
+ ],
+ "disconnectAuthProviderReq": [
+  "services/api/requests/player",
+  "disconnectAuthProviderReq"
+ ],
+ "updateAuthDetailsProvidersReq": [
+  "services/api/requests/player",
+  "updateAuthDetailsProvidersReq"
+ ],
+ "loadFreshChatRestoreIdReq": [
+  "services/api/requests/player",
+  "loadFreshChatRestoreIdReq"
+ ],
+ "sendFreshChatRestoreIdReq": [
+  "services/api/requests/player",
+  "sendFreshChatRestoreIdReq"
+ ],
+ "loadUserSubscriptionsReq": [
+  "services/api/requests/player",
+  "loadUserSubscriptionsReq"
+ ],
+ "loadUserStatsReq": [
+  "services/api/requests/player",
+  "loadUserStatsReq"
+ ],
+ "loadUserBettingBonuses": [
+  "services/api/requests/player",
+  "loadUserBettingBonuses"
+ ],
+ "loadAvailableBonusesReq": [
+  "services/api/requests/player",
+  "loadAvailableBonusesReq"
+ ],
+ "loadPlayerFieldsInfoRequest": [
+  "services/api/requests/player",
+  "loadPlayerFieldsInfoRequest"
+ ],
+ "loadBettingPlayerSettingsRequest": [
+  "services/api/requests/player",
+  "loadBettingPlayerSettingsRequest"
+ ],
+ "loadUserGameHistoryReq": [
+  "services/api/requests/player",
+  "loadUserGameHistoryReq"
+ ],
+ "setDepositBonusCodeReq": [
+  "services/api/requests/player",
+  "setDepositBonusCodeReq"
+ ],
+ "deleteDepositBonusCodeReq": [
+  "services/api/requests/player",
+  "deleteDepositBonusCodeReq"
+ ],
+ "updateBonusSettingsReq": [
+  "services/api/requests/player",
+  "updateBonusSettingsReq"
+ ],
+ "activateUserCouponReq": [
+  "services/api/requests/player",
+  "activateUserCouponReq"
+ ],
+ "loadUserActiveSessionsReq": [
+  "services/api/requests/player",
+  "loadUserActiveSessionsReq"
+ ],
+ "closeUserSessionByIdReq": [
+  "services/api/requests/player",
+  "closeUserSessionByIdReq"
+ ],
+ "updateUserPasswordReq": [
+  "services/api/requests/player",
+  "updateUserPasswordReq"
+ ],
+ "loadTwoFactorReq": [
+  "services/api/requests/player",
+  "loadTwoFactorReq"
+ ],
+ "activateTwoFactorReq": [
+  "services/api/requests/player",
+  "activateTwoFactorReq"
+ ],
+ "deleteTwoFactorReq": [
+  "services/api/requests/player",
+  "deleteTwoFactorReq"
+ ],
+ "leadPlayerStartSeasonInfoReq": [
+  "services/api/requests/player",
+  "leadPlayerStartSeasonInfoReq"
+ ],
+ "seasonsActiveReq": [
+  "services/api/requests/player",
+  "seasonsActiveReq"
+ ],
+ "depositInsuranceStatusReq": [
+  "services/api/requests/player",
+  "depositInsuranceStatusReq"
+ ],
+ "depositInsuranceClaimReq": [
+  "services/api/requests/player",
+  "depositInsuranceClaimReq"
+ ],
+ "IPlayerGroup": [
+  "services/api/requests/player",
+  "IPlayerGroup"
+ ],
+ "LoadPlayerPaymentsParams": [
+  "services/api/requests/player",
+  "LoadPlayerPaymentsParams"
+ ],
+ "PlayerPaymentsResponse": [
+  "services/api/requests/player",
+  "PlayerPaymentsResponse"
+ ],
+ "AvailableBonusesResponse": [
+  "services/api/requests/player",
+  "AvailableBonusesResponse"
+ ],
+ "loadReferralCodesReq": [
+  "services/api/requests/referral",
+  "loadReferralCodesReq"
+ ],
+ "createReferralCodeReq": [
+  "services/api/requests/referral",
+  "createReferralCodeReq"
+ ],
+ "claimReferralCodeReq": [
+  "services/api/requests/referral",
+  "claimReferralCodeReq"
+ ],
+ "CreateReferralCodeError": [
+  "services/api/requests/referral",
+  "CreateReferralCodeError"
+ ],
+ "LoadReferralCodesError": [
+  "services/api/requests/referral",
+  "LoadReferralCodesError"
+ ],
+ "ClaimReferralCodeError": [
+  "services/api/requests/referral",
+  "ClaimReferralCodeError"
+ ],
+ "createSourceOfFundsSurveyTicketReq": [
+  "services/api/requests/sourceOfFundsSurvey",
+  "createSourceOfFundsSurveyTicketReq"
+ ],
+ "loadWinnersReq": [
+  "services/api/requests/stats",
+  "loadWinnersReq"
+ ],
+ "loadAllStatuses": [
+  "services/api/requests/statuses",
+  "loadAllStatuses"
+ ],
+ "getSumsubTokenReq": [
+  "services/api/requests/sumsub",
+  "getSumsubTokenReq"
+ ],
+ "getSumsubAccessTokenDirectReq": [
+  "services/api/requests/sumsub",
+  "getSumsubAccessTokenDirectReq"
+ ],
+ "getSumsubVerificationStatusReq": [
+  "services/api/requests/sumsub",
+  "getSumsubVerificationStatusReq"
+ ],
+ "loadTournamentsListReq": [
+  "services/api/requests/tournaments",
+  "loadTournamentsListReq"
+ ],
+ "loadTournamentByIdReq": [
+  "services/api/requests/tournaments",
+  "loadTournamentByIdReq"
+ ],
+ "chooseTournamentReq": [
+  "services/api/requests/tournaments",
+  "chooseTournamentReq"
+ ],
+ "loadUserTournamentsReq": [
+  "services/api/requests/tournaments",
+  "loadUserTournamentsReq"
+ ],
+ "loadQuestDataReq": [
+  "services/api/requests/tournaments",
+  "loadQuestDataReq"
+ ],
+ "updateUserStatusesReq": [
+  "services/api/requests/tournaments",
+  "updateUserStatusesReq"
+ ],
+ "loadRecentTournamentsReq": [
+  "services/api/requests/tournaments",
+  "loadRecentTournamentsReq"
+ ],
+ "loadBatchTournamentStatusesReq": [
+  "services/api/requests/tournaments",
+  "loadBatchTournamentStatusesReq"
+ ],
+ "loadUserLimitsReq": [
+  "services/api/requests/userLimits",
+  "loadUserLimitsReq"
+ ],
+ "createNewUserLimitReq": [
+  "services/api/requests/userLimits",
+  "createNewUserLimitReq"
+ ],
+ "updateUserLimitReq": [
+  "services/api/requests/userLimits",
+  "updateUserLimitReq"
+ ],
+ "deleteUserLimitReq": [
+  "services/api/requests/userLimits",
+  "deleteUserLimitReq"
+ ],
+ "confirmUserLimitChangeReq": [
+  "services/api/requests/userLimits",
+  "confirmUserLimitChangeReq"
+ ],
+ "loadVipAdventuresConfigFile": [
+  "services/api/requests/vipAdventures",
+  "loadVipAdventuresConfigFile"
+ ],
+ "loadVipStatusProgress": [
+  "services/api/requests/vipAdventures",
+  "loadVipStatusProgress"
+ ],
+ "loadWebsocketTokenReq": [
+  "services/api/requests/websocket",
+  "loadWebsocketTokenReq"
+ ],
+ "loadWebsocketAuthorizeReq": [
+  "services/api/requests/websocket",
+  "loadWebsocketAuthorizeReq"
+ ],
+ "checkEmailVerify": [
+  "services/auth",
+  "checkEmailVerify"
+ ],
+ "createLoginTwoFactor": [
+  "services/auth",
+  "createLoginTwoFactor"
+ ],
+ "createLogin": [
+  "services/auth",
+  "createLogin"
+ ],
+ "createLogout": [
+  "services/auth",
+  "createLogout"
+ ],
+ "createRegistration": [
+  "services/auth",
+  "createRegistration"
+ ],
+ "loadAuthProviders": [
+  "services/authProviders",
+  "loadAuthProviders"
+ ],
+ "loadUserAuthProviders": [
+  "services/authProviders",
+  "loadUserAuthProviders"
+ ],
+ "disconnectAuthProvider": [
+  "services/authProviders",
+  "disconnectAuthProvider"
+ ],
+ "loadBanners": [
+  "services/banners",
+  "loadBanners"
+ ],
+ "loadSocketConnection": [
+  "services/betting",
+  "loadSocketConnection"
+ ],
+ "addBonusNotificationItem": [
+  "services/betting",
+  "addBonusNotificationItem"
+ ],
+ "useCashBoxService": [
+  "services/cashbox",
+  "useCashBoxService"
+ ],
+ "loadCurrentIP": [
+  "services/common",
+  "loadCurrentIP"
+ ],
+ "checkIsNativePWA": [
+  "services/common",
+  "checkIsNativePWA"
+ ],
+ "subscribeToStandaloneMQL": [
+  "services/common",
+  "subscribeToStandaloneMQL"
+ ],
+ "sendPWAEvent": [
+  "services/common",
+  "sendPWAEvent"
+ ],
+ "loadStagByReferName": [
+  "services/common",
+  "loadStagByReferName"
+ ],
+ "loadCountries": [
+  "services/common",
+  "loadCountries"
+ ],
+ "loadCurrencies": [
+  "services/common",
+  "loadCurrencies"
+ ],
+ "loadProjectInfo": [
+  "services/common",
+  "loadProjectInfo"
+ ],
+ "loadCryptoExchangeRates": [
+  "services/common",
+  "loadCryptoExchangeRates"
+ ],
+ "sortRates": [
+  "services/compPoints",
+  "sortRates"
+ ],
+ "exchangeBySlug": [
+  "services/compPoints",
+  "exchangeBySlug"
+ ],
+ "loadRates": [
+  "services/compPoints",
+  "loadRates"
+ ],
+ "getGameInfo": [
+  "services/compPoints",
+  "getGameInfo"
+ ],
+ "loadUserCompPoints": [
+  "services/compPoints",
+  "loadUserCompPoints"
+ ],
+ "exchangeToMoney": [
+  "services/compPoints",
+  "exchangeToMoney"
+ ],
+ "loadRatesMoney": [
+  "services/compPoints",
+  "loadRatesMoney"
+ ],
+ "loadExcludedPromoStags": [
+  "services/configs",
+  "loadExcludedPromoStags"
+ ],
+ "loadCurrencyConfig": [
+  "services/configs",
+  "loadCurrencyConfig"
+ ],
+ "loadLimitsDepositConfig": [
+  "services/configs",
+  "loadLimitsDepositConfig"
+ ],
+ "loadMainWidgetConfig": [
+  "services/configs",
+  "loadMainWidgetConfig"
+ ],
+ "loadBettingConfig": [
+  "services/configs",
+  "loadBettingConfig"
+ ],
+ "loadVipProgramConfig": [
+  "services/configs",
+  "loadVipProgramConfig"
+ ],
+ "loadWelcomeOfferConfig": [
+  "services/configs",
+  "loadWelcomeOfferConfig"
+ ],
+ "loadSearchMetaTagsConfig": [
+  "services/configs",
+  "loadSearchMetaTagsConfig"
+ ],
+ "loadReferralProgramConfig": [
+  "services/configs",
+  "loadReferralProgramConfig"
+ ],
+ "useFooterPayments": [
+  "services/footerPayments",
+  "useFooterPayments"
+ ],
+ "getMenuCategoriesBySlug": [
+  "services/games",
+  "getMenuCategoriesBySlug"
+ ],
+ "loadCategoriesFileConfig": [
+  "services/games",
+  "loadCategoriesFileConfig"
+ ],
+ "loadEnableGamesConfig": [
+  "services/games",
+  "loadEnableGamesConfig"
+ ],
+ "loadGamesJackpots": [
+  "services/games",
+  "loadGamesJackpots"
+ ],
+ "loadLastGames": [
+  "services/games",
+  "loadLastGames"
+ ],
+ "loadGamesCategories": [
+  "services/games",
+  "loadGamesCategories"
+ ],
+ "loadData": [
+  "services/games",
+  "loadData"
+ ],
+ "initCollection": [
+  "services/games",
+  "initCollection"
+ ],
+ "loadGamesProviders": [
+  "services/games",
+  "loadGamesProviders"
+ ],
+ "loadFavoriteGames": [
+  "services/games",
+  "loadFavoriteGames"
+ ],
+ "addGameToFavorites": [
+  "services/games",
+  "addGameToFavorites"
+ ],
+ "deleteGameFromFavorites": [
+  "services/games",
+  "deleteGameFromFavorites"
+ ],
+ "loadGameBySeoTitle": [
+  "services/games",
+  "loadGameBySeoTitle"
+ ],
+ "loadGameBySlug": [
+  "services/games",
+  "loadGameBySlug"
+ ],
+ "loadGamesCategory": [
+  "services/games",
+  "loadGamesCategory"
+ ],
+ "getRandomGame": [
+  "services/games",
+  "getRandomGame"
+ ],
+ "loadGameLaunchUrl": [
+  "services/games",
+  "loadGameLaunchUrl"
+ ],
+ "loadGiftsData": [
+  "services/gifts",
+  "loadGiftsData"
+ ],
+ "loadDisabledBonuses": [
+  "services/gifts",
+  "loadDisabledBonuses"
+ ],
+ "loadModifyGiftsConfig": [
+  "services/gifts",
+  "loadModifyGiftsConfig"
+ ],
+ "loadAdditionalDepositGifts": [
+  "services/gifts",
+  "loadAdditionalDepositGifts"
+ ],
+ "loadDepositGiftsData": [
+  "services/gifts",
+  "loadDepositGiftsData"
+ ],
+ "loadRegistrationGiftsData": [
+  "services/gifts",
+  "loadRegistrationGiftsData"
+ ],
+ "loadFSGiftsData": [
+  "services/gifts",
+  "loadFSGiftsData"
+ ],
+ "cancelsFreespins": [
+  "services/gifts",
+  "cancelsFreespins"
+ ],
+ "activationFreespins": [
+  "services/gifts",
+  "activationFreespins"
+ ],
+ "cancelsBonus": [
+  "services/gifts",
+  "cancelsBonus"
+ ],
+ "activationBonus": [
+  "services/gifts",
+  "activationBonus"
+ ],
+ "loadDailyBonusConfig": [
+  "services/gifts",
+  "loadDailyBonusConfig"
+ ],
+ "loadCancelInfo": [
+  "services/gifts",
+  "loadCancelInfo"
+ ],
+ "loadJackpots": [
+  "services/jackpots",
+  "loadJackpots"
+ ],
+ "getJackpotWinners": [
+  "services/jackpots",
+  "getJackpotWinners"
+ ],
+ "loadLevelsData": [
+  "services/levels",
+  "loadLevelsData"
+ ],
+ "loadLocales": [
+  "services/localization",
+  "loadLocales"
+ ],
+ "updateLocale": [
+  "services/localization",
+  "updateLocale"
+ ],
+ "changeLocale": [
+  "services/localization",
+  "changeLocale"
+ ],
+ "loadLogoConfig": [
+  "services/logo",
+  "loadLogoConfig"
+ ],
+ "loadLootboxesList": [
+  "services/lootboxes",
+  "loadLootboxesList"
+ ],
+ "loadPrizeOfLootbox": [
+  "services/lootboxes",
+  "loadPrizeOfLootbox"
+ ],
+ "loadMockWheel": [
+  "services/lootboxes",
+  "loadMockWheel"
+ ],
+ "loadMockSegmentsWheel": [
+  "services/lootboxes",
+  "loadMockSegmentsWheel"
+ ],
+ "loadPageContentFormCMS": [
+  "services/lootboxes",
+  "loadPageContentFormCMS"
+ ],
+ "loadPageContentFormCMSBySlug": [
+  "services/lootboxes",
+  "loadPageContentFormCMSBySlug"
+ ],
+ "loadRedeemableSpinInfo": [
+  "services/lootboxes",
+  "loadRedeemableSpinInfo"
+ ],
+ "loadLotteriesList": [
+  "services/lotteries",
+  "loadLotteriesList"
+ ],
+ "loadLotteryStatuses": [
+  "services/lotteries",
+  "loadLotteryStatuses"
+ ],
+ "loadLotteryByID": [
+  "services/lotteries",
+  "loadLotteryByID"
+ ],
+ "loadLotteryStatusByID": [
+  "services/lotteries",
+  "loadLotteryStatusByID"
+ ],
+ "loadPagesConfig": [
+  "services/managePages",
+  "loadPagesConfig"
+ ],
+ "usePaymentsAPI": [
+  "services/paymentsAPI",
+  "usePaymentsAPI"
+ ],
+ "loadPlayaPage": [
+  "services/playa",
+  "loadPlayaPage"
+ ],
+ "loadPlayaFallbackPage": [
+  "services/playa",
+  "loadPlayaFallbackPage"
+ ],
+ "IPlayaGamesPage": [
+  "services/playa",
+  "IPlayaGamesPage"
+ ],
+ "loadDisabledGamesProviders": [
+  "services/providers",
+  "loadDisabledGamesProviders"
+ ],
+ "loadReferralCodes": [
+  "services/referral",
+  "loadReferralCodes"
+ ],
+ "createReferralCode": [
+  "services/referral",
+  "createReferralCode"
+ ],
+ "claimReferralCode": [
+  "services/referral",
+  "claimReferralCode"
+ ],
+ "createSourceOfFundsSurveyTicket": [
+  "services/sourceOfFundsSurvey",
+  "createSourceOfFundsSurveyTicket"
+ ],
+ "loadWinners": [
+  "services/stats",
+  "loadWinners"
+ ],
+ "loadQuestsData": [
+  "services/tournaments",
+  "loadQuestsData"
+ ],
+ "loadTournaments": [
+  "services/tournaments",
+  "loadTournaments"
+ ],
+ "loadTournamentBySlug": [
+  "services/tournaments",
+  "loadTournamentBySlug"
+ ],
+ "loadCurrentUserTourStatusesBatch": [
+  "services/tournaments",
+  "loadCurrentUserTourStatusesBatch"
+ ],
+ "loadUserTournaments": [
+  "services/tournaments",
+  "loadUserTournaments"
+ ],
+ "chooseTournament": [
+  "services/tournaments",
+  "chooseTournament"
+ ],
+ "loadRecentTournaments": [
+  "services/tournaments",
+  "loadRecentTournaments"
+ ],
+ "updateUserTourStatuses": [
+  "services/tournaments",
+  "updateUserTourStatuses"
+ ],
+ "loadPlayerFieldsInfo": [
+  "services/user",
+  "loadPlayerFieldsInfo"
+ ],
+ "loadBettingPlayerSettings": [
+  "services/user",
+  "loadBettingPlayerSettings"
+ ],
+ "loadSumsubToken": [
+  "services/user",
+  "loadSumsubToken"
+ ],
+ "loadSumsubVerificationStatus": [
+  "services/user",
+  "loadSumsubVerificationStatus"
+ ],
+ "loadUserDocs": [
+  "services/user",
+  "loadUserDocs"
+ ],
+ "uploadUserDoc": [
+  "services/user",
+  "uploadUserDoc"
+ ],
+ "deleteUserDoc": [
+  "services/user",
+  "deleteUserDoc"
+ ],
+ "loadUserGameHistory": [
+  "services/user",
+  "loadUserGameHistory"
+ ],
+ "setDepositBonusCode": [
+  "services/user",
+  "setDepositBonusCode"
+ ],
+ "deleteDepositBonusCode": [
+  "services/user",
+  "deleteDepositBonusCode"
+ ],
+ "useBonuses": [
+  "services/user",
+  "useBonuses"
+ ],
+ "activateUserCoupon": [
+  "services/user",
+  "activateUserCoupon"
+ ],
+ "activateBettingCoupon": [
+  "services/user",
+  "activateBettingCoupon"
+ ],
+ "loadUserActiveSessions": [
+  "services/user",
+  "loadUserActiveSessions"
+ ],
+ "closeUserSessionById": [
+  "services/user",
+  "closeUserSessionById"
+ ],
+ "updateUserPassword": [
+  "services/user",
+  "updateUserPassword"
+ ],
+ "loadTwoFactor": [
+  "services/user",
+  "loadTwoFactor"
+ ],
+ "activateTwoFactor": [
+  "services/user",
+  "activateTwoFactor"
+ ],
+ "deleteTwoFactor": [
+  "services/user",
+  "deleteTwoFactor"
+ ],
+ "loadUserSubscriptions": [
+  "services/user",
+  "loadUserSubscriptions"
+ ],
+ "putUserSubscription": [
+  "services/user",
+  "putUserSubscription"
+ ],
+ "loadUserSettings": [
+  "services/user",
+  "loadUserSettings"
+ ],
+ "restorePasswordRequest": [
+  "services/user",
+  "restorePasswordRequest"
+ ],
+ "restorePasswordRestore": [
+  "services/user",
+  "restorePasswordRestore"
+ ],
+ "confirmPlayer": [
+  "services/user",
+  "confirmPlayer"
+ ],
+ "confirmEmailResend": [
+  "services/user",
+  "confirmEmailResend"
+ ],
+ "sendFreshChatRestoreId": [
+  "services/user",
+  "sendFreshChatRestoreId"
+ ],
+ "loadUserStats": [
+  "services/user",
+  "loadUserStats"
+ ],
+ "loadUserBonuses": [
+  "services/user",
+  "loadUserBonuses"
+ ],
+ "loadAvailableBonusesStatus": [
+  "services/user",
+  "loadAvailableBonusesStatus"
+ ],
+ "updateAuthDetailsProviders": [
+  "services/user",
+  "updateAuthDetailsProviders"
+ ],
+ "loadFreshChatRestoreId": [
+  "services/user",
+  "loadFreshChatRestoreId"
+ ],
+ "sendUserData": [
+  "services/user",
+  "sendUserData"
+ ],
+ "checkUserState": [
+  "services/user",
+  "checkUserState"
+ ],
+ "loadUserProfile": [
+  "services/user",
+  "loadUserProfile"
+ ],
+ "changeUserToGroup": [
+  "services/user",
+  "changeUserToGroup"
+ ],
+ "loadUserManager": [
+  "services/user",
+  "loadUserManager"
+ ],
+ "loadUserLimits": [
+  "services/user",
+  "loadUserLimits"
+ ],
+ "createNewUserLimit": [
+  "services/user",
+  "createNewUserLimit"
+ ],
+ "updateUserLimit": [
+  "services/user",
+  "updateUserLimit"
+ ],
+ "deleteUserLimit": [
+  "services/user",
+  "deleteUserLimit"
+ ],
+ "confirmUserLimitChange": [
+  "services/user",
+  "confirmUserLimitChange"
+ ],
+ "resetActiveDepositGift": [
+  "services/user",
+  "resetActiveDepositGift"
+ ],
+ "userAccessCheck": [
+  "services/user",
+  "userAccessCheck"
+ ],
+ "leadPlayerStartSeasonInfo": [
+  "services/user",
+  "leadPlayerStartSeasonInfo"
+ ],
+ "loadActiveSeason": [
+  "services/user",
+  "loadActiveSeason"
+ ],
+ "loadDepositInsuranceStatus": [
+  "services/user",
+  "loadDepositInsuranceStatus"
+ ],
+ "claimDepositInsurance": [
+  "services/user",
+  "claimDepositInsurance"
+ ],
+ "useUserBalanceService": [
+  "services/userBalance",
+  "useUserBalanceService"
+ ],
+ "useVipAdventuresService": [
+  "services/vipAdventures",
+  "useVipAdventuresService"
+ ],
+ "useCMS": [
+  "store/CMS",
+  "useCMS"
+ ],
+ "useAchievements": [
+  "store/achievements",
+  "useAchievements"
+ ],
+ "useAuthProvidersStore": [
+  "store/authProviders",
+  "useAuthProvidersStore"
+ ],
+ "useBannerStore": [
+  "store/banners",
+  "useBannerStore"
+ ],
+ "useCashboxStore": [
+  "store/cashboxStore",
+  "useCashboxStore"
+ ],
+ "ICommonStoreDefaultOptions": [
+  "store/common",
+  "ICommonStoreDefaultOptions"
+ ],
+ "useCommon": [
+  "store/common",
+  "useCommon"
+ ],
+ "checkHasAvailableCards": [
+  "store/compPoints/redeemableCompPointsStore",
+  "checkHasAvailableCards"
+ ],
+ "useRedeemableCompPointsStore": [
+  "store/compPoints/redeemableCompPointsStore",
+  "useRedeemableCompPointsStore"
+ ],
+ "useStatusCompPointsStore": [
+  "store/compPoints/statusCompPointsStore",
+  "useStatusCompPointsStore"
+ ],
+ "useConfigStore": [
+  "store/configStore",
+  "useConfigStore"
+ ],
+ "useContextStore": [
+  "store/context",
+  "useContextStore"
+ ],
+ "CHAT_LIVECHAT": [
+  "store/enabledChat",
+  "CHAT_LIVECHAT"
+ ],
+ "DEFAULT_CHAT": [
+  "store/enabledChat",
+  "DEFAULT_CHAT"
+ ],
+ "RESERVE_CHAT": [
+  "store/enabledChat",
+  "RESERVE_CHAT"
+ ],
+ "useEnabledChatStore": [
+  "store/enabledChat",
+  "useEnabledChatStore"
+ ],
+ "useEnvironments": [
+  "store/environments",
+  "useEnvironments"
+ ],
+ "useFreshChatStore": [
+  "store/freshChat",
+  "useFreshChatStore"
+ ],
+ "useGameCurrent": [
+  "store/games/gameCurrent",
+  "useGameCurrent"
+ ],
+ "useGamesCategory": [
+  "store/games/gamesCategory",
+  "useGamesCategory"
+ ],
+ "useGamesFavorite": [
+  "store/games/gamesFavorite",
+  "useGamesFavorite"
+ ],
+ "useGamesProviders": [
+  "store/games/gamesProviders",
+  "useGamesProviders"
+ ],
+ "useGamesCommon": [
+  "store/games/gamesStore",
+  "useGamesCommon"
+ ],
+ "useGiftsStore": [
+  "store/gifts",
+  "useGiftsStore"
+ ],
+ "useJackpots": [
+  "store/jackpots",
+  "useJackpots"
+ ],
+ "useLevelsStore": [
+  "store/levels/levelsStore",
+  "useLevelsStore"
+ ],
+ "ChatMessage": [
+  "store/liveChat",
+  "ChatMessage"
+ ],
+ "useLivechatStore": [
+  "store/liveChat",
+  "useLivechatStore"
+ ],
+ "useLogoStore": [
+  "store/logoStore",
+  "useLogoStore"
+ ],
+ "useLootboxesStore": [
+  "store/lootboxes",
+  "useLootboxesStore"
+ ],
+ "useLotteriesStore": [
+  "store/lotteries",
+  "useLotteriesStore"
+ ],
+ "IDefaultLocaleByCountry": [
+  "store/multilang",
+  "IDefaultLocaleByCountry"
+ ],
+ "IMultilangDefaultParams": [
+  "store/multilang",
+  "IMultilangDefaultParams"
+ ],
+ "useMultilangStore": [
+  "store/multilang",
+  "useMultilangStore"
+ ],
+ "useNoticesStore": [
+  "store/notices",
+  "useNoticesStore"
+ ],
+ "usePWA": [
+  "store/pwa",
+  "usePWA"
+ ],
+ "questMock": [
+  "store/quest/questMock",
+  "questMock"
+ ],
+ "useQuestStore": [
+  "store/quest/questStore",
+  "useQuestStore"
+ ],
+ "useReferral": [
+  "store/referral",
+  "useReferral"
+ ],
+ "useRocketLootboxesStore": [
+  "store/rocketLootboxes",
+  "useRocketLootboxesStore"
+ ],
+ "useRootStore": [
+  "store/root",
+  "useRootStore"
+ ],
+ "useSettings": [
+  "store/settings",
+  "useSettings"
+ ],
+ "useSmarticoInboxStore": [
+  "store/smarticoInbox",
+  "useSmarticoInboxStore"
+ ],
+ "useTournamentsStore": [
+  "store/tournaments/tournamentsStore",
+  "useTournamentsStore"
+ ],
+ "useUIStore": [
+  "store/ui",
+  "useUIStore"
+ ],
+ "useManagePages": [
+  "store/useManagePages",
+  "useManagePages"
+ ],
+ "IStreakConfig": [
+  "store/user/streakRewards",
+  "IStreakConfig"
+ ],
+ "IParsedStreak": [
+  "store/user/streakRewards",
+  "IParsedStreak"
+ ],
+ "IStreakDay": [
+  "store/user/streakRewards",
+  "IStreakDay"
+ ],
+ "StreakWidgetState": [
+  "store/user/streakRewards",
+  "StreakWidgetState"
+ ],
+ "useStreakRewards": [
+  "store/user/streakRewards",
+  "useStreakRewards"
+ ],
+ "useUserBalance": [
+  "store/user/userBalance",
+  "useUserBalance"
+ ],
+ "useUserDocuments": [
+  "store/user/userDocuments",
+  "useUserDocuments"
+ ],
+ "userGamesHistory": [
+  "store/user/userGamesHistory",
+  "userGamesHistory"
+ ],
+ "useUserInfo": [
+  "store/user/userInfo",
+  "useUserInfo"
+ ],
+ "useUserLimits": [
+  "store/user/userLimits",
+  "useUserLimits"
+ ],
+ "useUserSecurity": [
+  "store/user/userSecurity",
+  "useUserSecurity"
+ ],
+ "useUserStatuses": [
+  "store/user/userStatuses",
+  "useUserStatuses"
+ ],
+ "SumsubReviewResult": [
+  "store/user/userVerificationSumsub",
+  "SumsubReviewResult"
+ ],
+ "SumsubDocsStepStatus": [
+  "store/user/userVerificationSumsub",
+  "SumsubDocsStepStatus"
+ ],
+ "SumsubVerificationStatus": [
+  "store/user/userVerificationSumsub",
+  "SumsubVerificationStatus"
+ ],
+ "useUserVerificationSumsub": [
+  "store/user/userVerificationSumsub",
+  "useUserVerificationSumsub"
+ ],
+ "parseAdventuresTitleDayConfig": [
+  "store/user/vipAdventures",
+  "parseAdventuresTitleDayConfig"
+ ],
+ "parseGiftAdventureTitle": [
+  "store/user/vipAdventures",
+  "parseGiftAdventureTitle"
+ ],
+ "useVipAdventures": [
+  "store/user/vipAdventures",
+  "useVipAdventures"
+ ],
+ "useWinners": [
+  "store/winners",
+  "useWinners"
+ ],
+ "useJackpotWinners": [
+  "store/winnersJackpot",
+  "useJackpotWinners"
+ ]
+}

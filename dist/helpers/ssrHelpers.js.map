@@ -1,0 +1,1 @@
+{"version":3,"file":"ssrHelpers.js","sources":["../../src/helpers/ssrHelpers.ts"],"sourcesContent":["export const isServer = typeof window === \"undefined\" || typeof document === \"undefined\";\n"],"names":[],"mappings":"AAAO,MAAM,WAAW,OAAO,WAAW,eAAe,OAAO,aAAa;"}

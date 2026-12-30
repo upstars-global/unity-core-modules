@@ -1,0 +1,1 @@
+{"version":3,"file":"lastItem.js","sources":["../../src/helpers/lastItem.ts"],"sourcesContent":["export const isLastByIndex = (index: number, array: Array<unknown>): boolean => index === array.length - 1;\n"],"names":[],"mappings":"AAAO,MAAM,gBAAgB,CAAC,OAAe,UAAmC,UAAU,MAAM,SAAS;"}

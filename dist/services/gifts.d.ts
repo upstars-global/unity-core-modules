@@ -1,0 +1,14 @@
+import type { IGift } from "./api/DTO/gifts";
+export declare function loadGiftsData(): Promise<IGift[]>;
+export declare function loadDisabledBonuses(): Promise<void>;
+export declare function loadModifyGiftsConfig(): Promise<void>;
+export declare function loadAdditionalDepositGifts(): Promise<void>;
+export declare function loadDepositGiftsData(): Promise<void>;
+export declare function loadRegistrationGiftsData(): Promise<void>;
+export declare function loadFSGiftsData(): Promise<void>;
+export declare function cancelsFreespins(id: number): Promise<void>;
+export declare function activationFreespins(id: number): Promise<import(".").HttpResponse<unknown>> | undefined;
+export declare function cancelsBonus(id: number): Promise<void>;
+export declare function activationBonus(id: number): Promise<void>;
+export declare function loadDailyBonusConfig(): Promise<void>;
+export declare function loadCancelInfo(id: number): Promise<import(".").ICancelInfoGifts | undefined>;

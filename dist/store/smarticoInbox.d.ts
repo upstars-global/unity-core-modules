@@ -1,0 +1,137 @@
+import { type SmarticoInboxReadFilter, type TInboxMessage, type TInboxMessageBody } from "../models/smarticoInbox";
+export declare const useSmarticoInboxStore: import("pinia").StoreDefinition<"smarticoInbox", Pick<{
+    inboxMessages: import("vue").Ref<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[], TInboxMessage[] | {
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    inboxMessageBodies: import("vue").Ref<Record<string, TInboxMessageBody>, Record<string, TInboxMessageBody>>;
+    inboxUnreadCount: import("vue").Ref<number, number>;
+    inboxHasMore: import("vue").Ref<boolean, boolean>;
+    isLoadingMore: import("vue").Ref<boolean, boolean>;
+    isMessagesLoading: import("vue").Ref<boolean, boolean>;
+    isBodiesLoading: import("vue").Ref<boolean, boolean>;
+    inboxReadFilter: import("vue").Ref<SmarticoInboxReadFilter, SmarticoInboxReadFilter>;
+    getInboxMessages: import("vue").ComputedRef<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    getInboxMessageBody: (messageGuid: string) => TInboxMessageBody;
+    getInboxUnreadCount: import("vue").ComputedRef<number>;
+    getInboxHasMore: import("vue").ComputedRef<boolean>;
+    getInboxReadFilter: import("vue").ComputedRef<SmarticoInboxReadFilter>;
+    setInboxMessages: (messages: TInboxMessage[]) => void;
+    setInboxMessageBody: (messageGuid: string, body: TInboxMessageBody) => void;
+    setInboxMessageAsRead: (messageGuid: string) => void;
+    setInboxUnreadCount: (unreadCount: number) => void;
+    setInboxHasMore: (hasMore: boolean) => void;
+    setIsLoadingMore: (value: boolean) => void;
+    setIsMessagesLoading: (value: boolean) => void;
+    setIsBodiesLoading: (value: boolean) => void;
+    setInboxReadFilter: (filter: SmarticoInboxReadFilter) => void;
+    clearInboxUserData: () => void;
+}, "inboxMessages" | "inboxMessageBodies" | "inboxUnreadCount" | "inboxHasMore" | "isLoadingMore" | "isMessagesLoading" | "isBodiesLoading" | "inboxReadFilter">, Pick<{
+    inboxMessages: import("vue").Ref<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[], TInboxMessage[] | {
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    inboxMessageBodies: import("vue").Ref<Record<string, TInboxMessageBody>, Record<string, TInboxMessageBody>>;
+    inboxUnreadCount: import("vue").Ref<number, number>;
+    inboxHasMore: import("vue").Ref<boolean, boolean>;
+    isLoadingMore: import("vue").Ref<boolean, boolean>;
+    isMessagesLoading: import("vue").Ref<boolean, boolean>;
+    isBodiesLoading: import("vue").Ref<boolean, boolean>;
+    inboxReadFilter: import("vue").Ref<SmarticoInboxReadFilter, SmarticoInboxReadFilter>;
+    getInboxMessages: import("vue").ComputedRef<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    getInboxMessageBody: (messageGuid: string) => TInboxMessageBody;
+    getInboxUnreadCount: import("vue").ComputedRef<number>;
+    getInboxHasMore: import("vue").ComputedRef<boolean>;
+    getInboxReadFilter: import("vue").ComputedRef<SmarticoInboxReadFilter>;
+    setInboxMessages: (messages: TInboxMessage[]) => void;
+    setInboxMessageBody: (messageGuid: string, body: TInboxMessageBody) => void;
+    setInboxMessageAsRead: (messageGuid: string) => void;
+    setInboxUnreadCount: (unreadCount: number) => void;
+    setInboxHasMore: (hasMore: boolean) => void;
+    setIsLoadingMore: (value: boolean) => void;
+    setIsMessagesLoading: (value: boolean) => void;
+    setIsBodiesLoading: (value: boolean) => void;
+    setInboxReadFilter: (filter: SmarticoInboxReadFilter) => void;
+    clearInboxUserData: () => void;
+}, "getInboxMessages" | "getInboxUnreadCount" | "getInboxHasMore" | "getInboxReadFilter">, Pick<{
+    inboxMessages: import("vue").Ref<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[], TInboxMessage[] | {
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    inboxMessageBodies: import("vue").Ref<Record<string, TInboxMessageBody>, Record<string, TInboxMessageBody>>;
+    inboxUnreadCount: import("vue").Ref<number, number>;
+    inboxHasMore: import("vue").Ref<boolean, boolean>;
+    isLoadingMore: import("vue").Ref<boolean, boolean>;
+    isMessagesLoading: import("vue").Ref<boolean, boolean>;
+    isBodiesLoading: import("vue").Ref<boolean, boolean>;
+    inboxReadFilter: import("vue").Ref<SmarticoInboxReadFilter, SmarticoInboxReadFilter>;
+    getInboxMessages: import("vue").ComputedRef<{
+        message_guid: string;
+        sent_date: string;
+        read: boolean;
+        favorite: boolean;
+        category_id?: import("@smartico/public-api").InboxCategories | undefined;
+        expire_on_dt?: number | undefined;
+    }[]>;
+    getInboxMessageBody: (messageGuid: string) => TInboxMessageBody;
+    getInboxUnreadCount: import("vue").ComputedRef<number>;
+    getInboxHasMore: import("vue").ComputedRef<boolean>;
+    getInboxReadFilter: import("vue").ComputedRef<SmarticoInboxReadFilter>;
+    setInboxMessages: (messages: TInboxMessage[]) => void;
+    setInboxMessageBody: (messageGuid: string, body: TInboxMessageBody) => void;
+    setInboxMessageAsRead: (messageGuid: string) => void;
+    setInboxUnreadCount: (unreadCount: number) => void;
+    setInboxHasMore: (hasMore: boolean) => void;
+    setIsLoadingMore: (value: boolean) => void;
+    setIsMessagesLoading: (value: boolean) => void;
+    setIsBodiesLoading: (value: boolean) => void;
+    setInboxReadFilter: (filter: SmarticoInboxReadFilter) => void;
+    clearInboxUserData: () => void;
+}, "getInboxMessageBody" | "setInboxMessages" | "setInboxMessageBody" | "setInboxMessageAsRead" | "setInboxUnreadCount" | "setInboxHasMore" | "setIsLoadingMore" | "setIsMessagesLoading" | "setIsBodiesLoading" | "setInboxReadFilter" | "clearInboxUserData">>;

@@ -1,0 +1,1 @@
+{"version":3,"file":"cms.js","sources":["../../src/consts/cms.ts"],"sourcesContent":["import { BOTTOM_MENU, CUSTOM_PAGE_TYPE, SEO_PAGE, TOP_MENU_TYPE } from \"./staticPages\";\n\nexport const enableCategoriesPage = [ BOTTOM_MENU, SEO_PAGE, CUSTOM_PAGE_TYPE, TOP_MENU_TYPE ];\n"],"names":[],"mappings":";AAEO,MAAM,uBAAuB,CAAE,aAAa,UAAU,kBAAkB,aAAc;"}

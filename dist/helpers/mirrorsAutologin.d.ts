@@ -1,0 +1,12 @@
+export declare const MIRRORS_AUTOLOGIN_DB_NAME = "SERVICE_WORKER";
+export declare const MIRRORS_AUTOLOGIN_STORE_NAME = "redirectModule";
+export declare const MIRRORS_AUTOLOGIN_RECOVERY_TOKEN_KEY = "rt";
+export declare const MIRRORS_AUTOLOGIN_COOKIE_NAME = "sso_token";
+export declare const MIRRORS_AUTOLOGIN_HANDOVER_PATH = "/handover";
+export declare const MIRRORS_AUTOLOGIN_REDEEM_PATH = "/api/sso/redeem";
+export declare const MIRRORS_AUTOLOGIN_ACCEPT_HEADER = "application/vnd.s.v1+json";
+export declare function getCookieValue(name: string, cookieSource?: string): string;
+export declare function setStoredMirrorsAutologinRecoveryToken(recoveryToken: string, idb?: IDBFactory | null): Promise<boolean>;
+export declare function getStoredMirrorsAutologinRecoveryToken(idb?: IDBFactory | null): Promise<string>;
+export declare function persistMirrorsAutologinRecoveryToken(): Promise<boolean>;
+export declare function isValidMirrorsAutologinBackUrl(value: string | null): boolean;

@@ -1,0 +1,1 @@
+{"version":3,"file":"limits.js","sources":["../../src/consts/limits.ts"],"sourcesContent":["export const LIMIT_TYPE_DEPOSIT = \"deposit\";\nexport const LIMIT_TYPE_COOLING_OFF = \"coolingoff\";\n"],"names":[],"mappings":"AAAO,MAAM,qBAAqB;AAC3B,MAAM,yBAAyB;"}
