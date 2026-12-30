@@ -71,13 +71,18 @@ export const useRedeemableCompPointsStore = defineStore("redeemableCompPointsSto
 
         // @ts-expect-error -- TS2339: Property 'maxWin' does not exist on type '{}'.
         const maxWin = getPageContent.value?.maxWin;
-        const maxWinByUserCurrency = maxWin[getUserCurrency.value as Currencies];
+        if (!maxWin || typeof maxWin !== "object") {
+            return "";
+        }
+        const maxWinByUserCurrency = maxWin?.[getUserCurrency.value as Currencies];
         const data = {
             // @ts-expect-error -- TS18049: 'currentStaticPage.value' is possibly 'null' or 'undefined'.; TS18048: 'currentStaticPage.value.meta.json' is possibly 'undefined'.; TS2339: Property 'maxWin' does not exist on type 'string'.
-            maxMin: maxWinByUserCurrency || currentStaticPage.value.meta.json.maxWin[Currencies.EUR],
+            maxMin: maxWinByUserCurrency || currentStaticPage.value.meta.json.maxWin?.[Currencies.EUR],
             currency: maxWinByUserCurrency ? getUserCurrency.value : Currencies.EUR,
         };
-
+        if (!data.maxMin) {
+            return "";
+        }
         return `${data.maxMin} ${data.currency}`;
     });
     const getFreeSpinsWager = computed(() => {
