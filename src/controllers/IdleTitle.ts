@@ -1,5 +1,4 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/config' or its corresponding type declarations.
-import config from "@theme/configs/config";
+import { getUnityConfig } from "../core/registry";
 
 class IdleTitleClass {
     private savedTitle: string | null = null;
@@ -58,26 +57,25 @@ class IdleTitleClass {
     }
 }
 
-const titleRepeater = new IdleTitleClass(
-    [],
-    config.idlePageTitle.changeDelay,
-    config.idlePageTitle.idleStartDelay,
-);
+let titleRepeater: IdleTitleClass | null = null;
 
 function visibilityChangeHandler() {
     switch (document.visibilityState) {
         case "hidden":
-            titleRepeater.start();
+            titleRepeater?.start();
             break;
         case "visible":
         default:
-            titleRepeater.stop();
+            titleRepeater?.stop();
             break;
     }
 }
 
 function init(titles: string[]) {
-    if (config.idlePageTitle.enabled) {
+    const { idlePageTitle } = getUnityConfig("app");
+
+    if (idlePageTitle.enabled) {
+        titleRepeater ??= new IdleTitleClass([], idlePageTitle.changeDelay, idlePageTitle.idleStartDelay);
         titleRepeater.titles = titles;
         document.addEventListener("visibilitychange", visibilityChangeHandler, false);
     }

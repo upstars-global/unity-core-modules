@@ -1,14 +1,7 @@
-import {
-    AFFB_ID_COOKIE,
-    AFFB_ID_DEFAULT,
-    AFFB_ID_NEW_PARTNERS,
-    DEFAULT_STAGS_COUNTRY_REFER,
-    REFERRER,
-    STAG_PARTNER_COOKIE,
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/stagConsts' or its corresponding type declarations.
-} from "@theme/configs/stagConsts";
 import { storeToRefs } from "pinia";
 
+import { STAG_PARTNER_COOKIE } from "../consts/stag";
+import { getUnityConfig } from "../core/registry";
 import { getAIReferrer, getDocumentReferrer, getReferrerHostname } from "../helpers/referrerHelper";
 import { isServer } from "../helpers/ssrHelpers";
 import type { IStagByReferName } from "../models/configs";
@@ -35,12 +28,14 @@ const expires = 30 * 86400; // 30 days
 const stagHoldExpires = 8 * 3600; // 8 hours
 
 function getReferSearchEnginesMatch(referrer: string): string {
-    if (referrer === REFERRER.AI) {
+    const { referrers } = getUnityConfig("stag");
+
+    if (referrer === referrers.AI) {
         return referrer;
     }
 
     const hostname = getReferrerHostname(referrer);
-    const searchServices = (Object.values(REFERRER) as string[]).filter((refItem) => refItem !== REFERRER.AI);
+    const searchServices = Object.values(referrers).filter((refItem) => refItem !== referrers.AI);
 
     return searchServices.find((refItem) => hostname.includes(refItem)) || "";
 }
@@ -53,9 +48,10 @@ function getStagByReferrerName({ referrer, stagsByReferName, path, country } = {
             return "";
         }
 
-        const localStagsByReferName = DEFAULT_STAGS_COUNTRY_REFER ? stagsByReferName || {
+        const { defaultStagsCountryRefer } = getUnityConfig("stag");
+        const localStagsByReferName = defaultStagsCountryRefer ? stagsByReferName || {
             pages: null,
-            countries: DEFAULT_STAGS_COUNTRY_REFER,
+            countries: defaultStagsCountryRefer,
         } : stagsByReferName;
 
         const stagReferPathValue = localStagsByReferName?.pages?.[searchEngine]?.[path];
@@ -133,14 +129,14 @@ async function initStag(queryParams: URLSearchParams, path: string, referrer: st
 
 function setAffbId(affb_id: string): void {
     try {
-        CookieController.set(AFFB_ID_COOKIE, affb_id, { expires, path: "/" });
+        CookieController.set(getUnityConfig("stag").affbIdCookie, affb_id, { expires, path: "/" });
     } catch (error) {
         log.error("AFFB_ID_ERROR_SET_COOKIE", error);
     }
 }
 
 function getAffbId(): string | undefined {
-    return CookieController.get(AFFB_ID_COOKIE);
+    return CookieController.get(getUnityConfig("stag").affbIdCookie);
 }
 
 function initAffbId(queryParams: URLSearchParams, referrer: string): void {
@@ -154,8 +150,9 @@ function initAffbId(queryParams: URLSearchParams, referrer: string): void {
         setAffbId(affbIdQuery);
     } else {
         const searchEngine = getReferSearchEnginesMatch(referrer as string);
-        const useNewPartnersId = AFFB_ID_NEW_PARTNERS && searchEngine;
-        const computedAffbId = useNewPartnersId ? AFFB_ID_NEW_PARTNERS : AFFB_ID_DEFAULT;
+        const { affbIdDefault, affbIdNewPartners } = getUnityConfig("stag");
+        const useNewPartnersId = affbIdNewPartners && searchEngine;
+        const computedAffbId = useNewPartnersId ? affbIdNewPartners : affbIdDefault;
 
         setAffbId(computedAffbId);
     }
@@ -170,9 +167,10 @@ function init(): void {
     const url = new URL(window.location.href);
     const path = url.pathname;
     const queryParams = new URLSearchParams(url.search);
-    const referrer = getAIReferrer(queryParams) ? REFERRER.AI : getDocumentReferrer() || "";
+    const { referrers, affbIdCookie } = getUnityConfig("stag");
+    const referrer = getAIReferrer(queryParams) ? referrers.AI : getDocumentReferrer() || "";
 
-    if (AFFB_ID_COOKIE) {
+    if (affbIdCookie) {
         initAffbId(queryParams, referrer);
     }
 

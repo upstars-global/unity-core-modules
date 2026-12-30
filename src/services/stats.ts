@@ -1,7 +1,6 @@
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/gameImage' or its corresponding type declarations.
-import { getGameImagePath } from "@helpers/gameImage";
 import { storeToRefs } from "pinia";
 
+import { getGameImagePath } from "../helpers/gameImage";
 import { useWinners } from "../store/winners";
 import { loadWinnersReq } from "./api/requests/stats";
 

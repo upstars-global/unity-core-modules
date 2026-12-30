@@ -100,9 +100,6 @@ const playerPaymentTemplate: IPlayerPayment = {
     success: false,
 };
 
-vi.mock("@config/cashbox", () => ({
-    srcPaymentImage: vi.fn((item) => item),
-}));
 vi.mock("../../src/plugins/EventBus", () => ({
     EventBus: {
         $emit: vi.fn(),

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { computed, reactive, ref } from "vue";
 
 import { log } from "../../src/controllers/Logger";
+import { setUnityConfig } from "../../src/core/registry";
 import type { IPlayerFieldsInfo } from "../../src/models/common";
 import { EnumFormFields } from "../../src/models/common";
 import type { IUserStatus } from "../../src/models/user";
@@ -15,6 +16,7 @@ import {
     loadUserProfile,
     sendFreshChatRestoreId,
 } from "../../src/services/user";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const changeUserToGroupMock = vi.fn();
 const useUserInfoMock = {
@@ -101,12 +103,10 @@ vi.mock("../../src/controllers/Logger", () => ({
     log: { error: vi.fn() },
 }));
 
-vi.mock("@theme/configs/stateFieldConfig", () => ({
-    getStateByCounty: vi.fn(() => "QC"),
-}));
 
 describe("user service helpers", () => {
     beforeEach(() => {
+        setUnityConfig(createTestUnityConfig({ user: { getStateByCountry: vi.fn(() => "QC") } }));
         setActivePinia(createPinia());
         vi.clearAllMocks();
         userStatuses = [];

@@ -1,14 +1,12 @@
-const supportPopup = defineAsyncComponent(() => {
-    // @ts-expect-error -- TS2307: Cannot find module '@modules/Popups/SupportPopup/SupportPopup.vue' or its corresponding type declarations.
-    return import("@modules/Popups/SupportPopup/SupportPopup.vue");
-});
-
 import { computed, defineAsyncComponent } from "vue";
 
+import { getUnityAdapter } from "../core/registry";
 import { updateAuthDetailsProviders } from "../services/user";
 import { useMultilangStore } from "../store/multilang";
 import { useUIStore } from "../store/ui";
 import { useUserInfo } from "../store/user/userInfo";
+
+const supportPopup = defineAsyncComponent(() => getUnityAdapter("supportPopup"));
 
 interface IUserTermsAcceptingPopupOptions {
     getAcceptTermsExtraFields?: () => Record<string, unknown>;

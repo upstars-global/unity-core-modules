@@ -18,16 +18,8 @@ dayjs.extend(utc);
 dayjs.extend(customParseFormat);
 
 
-const defaultProjectConfig = {
-    vipAdventures: {
-
-    },
-};
-
 vi.mock("../../src/store/configStore", () => ({
-    useConfigStore: () => ({
-        $defaultProjectConfig: defaultProjectConfig,
-    }),
+    useConfigStore: () => ({}),
 }));
 
 let useMockerValue = false;

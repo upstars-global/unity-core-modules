@@ -1,8 +1,8 @@
 import { log } from "../controllers/Logger";
+import { getUnityConfig } from "../core/registry";
 import { Currencies } from "../models/enums/currencies";
 import { loadUserBalanceReq, selectUserWalletReq } from "../services/api/requests/player";
 import { loadUserLimits, loadUserProfile } from "../services/user";
-import { useConfigStore } from "../store/configStore";
 import { useUserBalance } from "../store/user/userBalance";
 
 export function useUserBalanceService() {
@@ -11,8 +11,7 @@ export function useUserBalanceService() {
     async function loadUserBalance() {
         try {
             const balanceData = await loadUserBalanceReq();
-            const { $defaultProjectConfig } = useConfigStore();
-            const disabledCurrencies = $defaultProjectConfig?.disabledCurrencies || [];
+            const disabledCurrencies = getUnityConfig("disabledCurrencies") ?? [];
             const filteredBalanceData = balanceData
                 .filter((balanceItem) => !disabledCurrencies.includes(balanceItem.currency));
 

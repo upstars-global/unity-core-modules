@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/compPoints' or its corresponding type declarations.
-import { CoinShopPageSlug } from "@config/compPoints";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../../core/registry";
 import { CompPointRatesTypes, CompPointsTypes } from "../../models/enums/compPoints";
 import { Currencies } from "../../models/enums/currencies";
 import { type IRedeemableCards } from "../../services/api/DTO/compPoints";
@@ -48,7 +47,7 @@ export const useRedeemableCompPointsStore = defineStore("redeemableCompPointsSto
         }, {} as Record<string, boolean>);
     });
     const getPageContent = computed(() => {
-        return currentStaticPage.value?.meta.json || currentStaticPage.value?.slug === CoinShopPageSlug ?
+        return currentStaticPage.value?.meta.json || currentStaticPage.value?.slug === getUnityConfig("compPoints").coinShopPageSlug ?
             currentStaticPage.value?.meta.json
             : {};
     });

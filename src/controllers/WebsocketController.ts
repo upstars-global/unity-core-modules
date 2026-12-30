@@ -1,7 +1,8 @@
 import { Centrifuge } from "centrifuge";
 import { storeToRefs } from "pinia";
 
-import log from "../controllers/Logger";
+import { log } from "../controllers/Logger";
+import type { IBus } from "../models/browser";
 import { type INotificationCenterSubscription } from "../services/api/DTO/notificationCenter";
 import { loadNotificationCenterSubscriptionReq } from "../services/api/requests/notificationCenter";
 import { addBonusNotificationItem, loadSocketConnection } from "../services/betting";

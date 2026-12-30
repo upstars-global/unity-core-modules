@@ -1,0 +1,51 @@
+name: Build branch
+
+# Every push to a task branch publishes its built artifact to `build/<branch>`,
+# so applications on staging can install `upstars-global/unity-core-modules#build/<branch>`.
+on:
+  push:
+    branches-ignore:
+      - main
+      - release
+      - "build/**"
+  delete:
+
+concurrency:
+  group: build-branch-${{ github.event.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+          cache: "yarn"
+      # the artifact script builds itself; no git hooks on CI
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Publish build branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: node scripts/release-artifact.mjs --branch "$BRANCH" --push
+
+  cleanup:
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch' && !startsWith(github.event.ref, 'build/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Delete build branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF: ${{ github.event.ref }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/build/$REF" || echo "no build/$REF"

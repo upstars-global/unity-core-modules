@@ -1,4 +1,4 @@
-import log from "../../../controllers/Logger";
+import { log } from "../../../controllers/Logger";
 import { INotificationCenterSubscription } from "../DTO/notificationCenter";
 import { http } from "../http";
 

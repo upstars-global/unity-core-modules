@@ -1,10 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/config' or its corresponding type declarations.
-import config from "@theme/configs/config";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/currencies' or its corresponding type declarations.
-import { ENABLE_CURRENCIES } from "@theme/configs/currencies";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import { isValidCurrency } from "../helpers/currencyOfCountry";
 import { getUserAgentPlatform, type IPlatformState } from "../helpers/userAgentPlatform";
 import { CurrencyData } from "../models/cashbox";
@@ -23,11 +20,12 @@ export interface ICommonStoreDefaultOptions {
 }
 
 export const useCommon = defineStore("common", () => {
+    const appConfig = getUnityConfig("app");
     const platform = ref<IPlatformState>();
-    const defaultCurrency = ref(config.currencyDefault);
+    const defaultCurrency = ref(appConfig.currencyDefault);
     const currentIpInfo = ref<ICurrentIP>();
     const currencies = ref<ICurrencies[]>([]);
-    const enableCurrencies = ref<string[]>(ENABLE_CURRENCIES);
+    const enableCurrencies = ref<string[]>(appConfig.enableCurrencies);
     const playerFieldsInfo = ref<IPlayerFieldsInfo>();
     const excludedPromoStags = ref<string[]>([]);
     const currencyConfig = ref<null | CurrencyData>(null);

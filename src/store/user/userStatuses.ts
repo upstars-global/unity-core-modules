@@ -1,17 +1,8 @@
-import {
-    ALL_LEVELS,
-    TEST_GROUP_ID,
-// @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
-} from "@config/user-statuses";
-// @ts-expect-error -- TS2307: Cannot find module '@config/vip-clubs' or its corresponding type declarations.
-import { VIP_CLUB_STATUSES } from "@config/vip-clubs";
-// @ts-expect-error -- TS2307: Cannot find module '@helpers/user' or its corresponding type declarations.
-import { getUserIsDiamond, getUserVipGroup } from "@helpers/user";
-// @ts-expect-error -- TS2307: Cannot find module '@types/levels' or its corresponding type declarations.; TS6137: Cannot import type declaration files. Consider importing 'levels' instead of '@types/levels'.
-import type { ILevel } from "@types/levels";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../../core/registry";
+import type { ILevel } from "../../models/levels";
 import type { IUserStatus, UserGroup } from "../../models/user";
 import { IVipManager } from "../../models/vipManagers";
 import { useLevelsStore } from "../levels/levelsStore";
@@ -48,7 +39,7 @@ export const useUserStatuses = defineStore("userStatuses", () => {
     });
 
     const isUserTester = computed<boolean>(() => {
-        return getUserGroups.value.includes(TEST_GROUP_ID);
+        return getUserGroups.value.includes(getUnityConfig("userStatuses").testGroupId);
     });
 
     const isMultiAccount = computed<boolean>(() => {
@@ -59,23 +50,22 @@ export const useUserStatuses = defineStore("userStatuses", () => {
         return !availableBonuses.value;
     });
 
-    const userVipGroup = computed<string | undefined>(() => {
-        return getUserVipGroup(getUserGroups.value);
+    const userVipGroup = computed<UserGroup | undefined>(() => {
+        return getUnityConfig("userStatuses").vipGroups.find((group) => getUserGroups.value.includes(group));
     });
 
     const isVip = computed<boolean>(() => Boolean(userVipGroup.value));
 
     const userVipStatus = computed<string | null>(() => {
-        return userVipGroup.value ? VIP_CLUB_STATUSES[userVipGroup.value] : null;
+        return userVipGroup.value ? getUnityConfig("userStatuses").vipClubStatuses[userVipGroup.value] : null;
     });
 
     const getUserLevelId = computed(() => {
-        // @ts-expect-error -- TS7006: Parameter 'level' implicitly has an 'any' type.
-        return ALL_LEVELS.find((level) => getUserGroups.value.includes(level));
+        return getUnityConfig("userStatuses").allLevels.find((level) => getUserGroups.value.includes(level));
     });
 
     const isDiamond = computed<boolean>(() => {
-        return getUserIsDiamond(userVipGroup.value);
+        return userVipGroup.value !== undefined && userVipGroup.value === getUnityConfig("userStatuses").diamondGroup;
     });
 
     const isRegisteredViaSocialNetwork = computed<boolean>(() => {

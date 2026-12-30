@@ -1,5 +1,3 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import type { SlugCategoriesGames } from "@theme/configs/categoryesGames";
 
 import { FE_API_PREFIX } from "../../../consts/apiConfig";
 import { log } from "../../../controllers/Logger";
@@ -18,7 +16,7 @@ import {
 } from "../DTO/gamesDTO";
 import { http } from "../http";
 
-export async function loadGamesJackpots(): Promise<IJackpots> {
+export async function loadGamesJackpotsReq(): Promise<IJackpots> {
     try {
         const { data } = await http().get<IJackpots>("/api/games/jackpots");
         return data;
@@ -28,7 +26,7 @@ export async function loadGamesJackpots(): Promise<IJackpots> {
     }
 }
 
-export async function loadLastGames(): Promise<IPlayedGame[]> {
+export async function loadLastGamesReq(): Promise<IPlayedGame[]> {
     try {
         const { data } = await http().get<IPlayedGame[]>("/api/player/played_games");
         return data;
@@ -53,7 +51,7 @@ export async function loadRandomGame(config: IRandomGameFilter): Promise<IGame> 
     }
 }
 
-export async function loadGamesCategories(): Promise<IGameCollection[]> {
+export async function loadGamesCategoriesReq(): Promise<IGameCollection[]> {
     try {
         const { data } = await http().get<IGameCollection[]>("/api/games/collections");
         return data;
@@ -119,7 +117,7 @@ export async function loadGamesProvidersReq(filter?: IGamesProvidersFilter) {
 
 export async function loadCategoriesFileConfigRequest() {
     try {
-        const { data } = await http().get<Record<string, SlugCategoriesGames[]>>(`${ FE_API_PREFIX }/config/menu-categories-games`);
+        const { data } = await http().get<Record<string, string[]>>(`${ FE_API_PREFIX }/config/menu-categories-games`);
 
         return data;
     } catch (err) {

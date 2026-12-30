@@ -1,6 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import {AVAILABLE_LOCALES, MAIN_LOCALES_AND_DOMAINS} from "@theme/configs/constsLocales";
+import { getUnityConfig } from "../core/registry";
 
 interface IAllDomainsHrefLangs {
     rel: string;
@@ -10,13 +8,14 @@ interface IAllDomainsHrefLangs {
 
 export function metaHrefLangsLink(routePath: string): IAllDomainsHrefLangs[] {
     const allDomainsHrefLangs: IAllDomainsHrefLangs[] = [];
+    const { availableLocales, mainLocalesAndDomains = {} } = getUnityConfig("locales");
 
-    Object.keys(MAIN_LOCALES_AND_DOMAINS).forEach((locale) => {
-        if (AVAILABLE_LOCALES[locale] === true) {
+    Object.keys(mainLocalesAndDomains).forEach((locale) => {
+        if (availableLocales[locale] === true) {
             allDomainsHrefLangs.push({
                 rel: "alternate",
                 hreflang: locale,
-                href: `https://${ MAIN_LOCALES_AND_DOMAINS[locale] }${ routePath }`,
+                href: `https://${ mainLocalesAndDomains[locale] }${ routePath }`,
             });
         }
     });

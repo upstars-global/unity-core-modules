@@ -1,16 +1,14 @@
+import { defineStore, storeToRefs } from "pinia";
+import { computed, ref } from "vue";
+
 import {
     BANNER_CATEGORY_131811__HIDE,
     BANNER_CATEGORY_131811_SHOW,
     BANNER_CATEGORY_JACKPOTS,
-    shouldDisplayRegistrationBanner,
-// @ts-expect-error -- TS2307: Cannot find module '@config/banners' or its corresponding type declarations.
-} from "@config/banners";
-import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
-import { defineStore, storeToRefs } from "pinia";
-import { computed, ref } from "vue";
-
+} from "../consts/banners";
 import { useWelcomePack } from "../controllers/useWelcomePack";
+import { getUnityConfig } from "../core/registry";
+import { dayjs } from "../helpers/dayjs";
 import { prepareJackpotsBanners } from "../helpers/jackpotsHelpers";
 import type { BannerWeekday, IBannerConfig, IViewedGTMBanners } from "../models/banners";
 import type { IFileCMS } from "../services/api/DTO/CMS";
@@ -30,8 +28,6 @@ export const useBannerStore = defineStore("bannerStore", () => {
     const viewedGTMBanners = ref<IViewedGTMBanners[]>([]);
 
     const getBannersData = computed(() => {
-        dayjs.extend(customParseFormat);
-
         // @ts-expect-error -- TS2339: Property 'groups' does not exist on type 'IBannerConfig'.
         let bannersFilteredByConfigsFile = welcomePackBannersFilter(banners.value).filter(({ groups, liveTime }) => {
             if (liveTime) {
@@ -65,7 +61,7 @@ export const useBannerStore = defineStore("bannerStore", () => {
         const { isCryptoDomain } = storeToRefs(useSettings());
 
         bannersFilteredByConfigsFile = bannersFilteredByConfigsFile
-            .filter(shouldDisplayRegistrationBanner({
+            .filter(getUnityConfig("banners").shouldDisplayRegistrationBanner({
                 userIsLogged: getIsLogged.value,
                 isCryptoDomain: isCryptoDomain.value,
                 isCryptoUserCurrency: isCryptoUserCurrency.value,

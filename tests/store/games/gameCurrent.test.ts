@@ -1,17 +1,17 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../../src/core/registry";
 import { useGameCurrent } from "../../../src/store/games/gameCurrent";
+import { createTestUnityConfig } from "../../mocks/unityConfig";
 
 vi.mock("@theme/configs/constantsFreshChat", () => ({
     PROJECT: "project",
 }));
-vi.mock("@helpers/gameImage", () => ({
-    getGameImagePath: vi.fn((id: string) => `/images/${id}.png`),
-}));
-
 describe("store/games/gameCurrent", () => {
     beforeEach(() => {
+        const config = createTestUnityConfig();
+        setUnityConfig({ ...config, games: { ...config.games, cdnImageBasePath: "/images/" } });
         setActivePinia(createPinia());
     });
 

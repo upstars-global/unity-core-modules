@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import { CONFIG_DEFAULT_COLLECTIONS_MENU_SLUGS, SlugCategoriesGames } from "@theme/configs/categoryesGames";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { getUnityConfig } from "../../core/registry";
 import { currencyView } from "../../helpers/currencyHelper";
 import { processGame } from "../../helpers/gameHelpers";
 import { filterGames, findGameBySeoTittleAndProducer } from "../../helpers/gameHelpers";
@@ -19,7 +18,7 @@ interface ISearchCachedGameKey {
 }
 
 interface IGamesCommonStoreDefaultOptions {
-  defaultMenuGameCategories: Record<string, SlugCategoriesGames[]>;
+  defaultMenuGameCategories: Record<string, string[]>;
 }
 
 export const useGamesCommon = defineStore("gamesCommon", () => {
@@ -33,8 +32,8 @@ export const useGamesCommon = defineStore("gamesCommon", () => {
     const userInfoStore = useUserInfo();
     const { getUserCurrency } = storeToRefs(userInfoStore);
     const getGamesCategories = computed(() => gamesCategories.value);
-    const menuGameCategories = ref<Record<string, SlugCategoriesGames[]>>({});
-    const defaultMenuGameCategories = ref<Record<string, SlugCategoriesGames[]>>(CONFIG_DEFAULT_COLLECTIONS_MENU_SLUGS);
+    const menuGameCategories = ref<Record<string, string[]>>({});
+    const defaultMenuGameCategories = ref<Record<string, string[]>>(getUnityConfig("games").defaultMenuCategories);
     const enabledGamesConfig = ref<IEnabledGames>({});
     const { disabledGamesProviders } = storeToRefs(useConfigStore());
 
@@ -68,7 +67,7 @@ export const useGamesCommon = defineStore("gamesCommon", () => {
         return category ? category.name : "";
     }
 
-    function setMenuGameCategories(categories: Record<string, SlugCategoriesGames[]>): void {
+    function setMenuGameCategories(categories: Record<string, string[]>): void {
         menuGameCategories.value = categories;
     }
 

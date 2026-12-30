@@ -1,11 +1,8 @@
-import {
-    GROUP_HIDE_SOFORT,
-    PAYMENT_HIDE_SOFORT,
-// @ts-expect-error -- TS2307: Cannot find module '@config/cashbox' or its corresponding type declarations.
-} from "@config/cashbox";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { PAYMENT_HIDE_SOFORT } from "../consts/cashbox";
+import { getUnityConfig } from "../core/registry";
 import type { IPaymentsMethod } from "../models/PaymentsLib";
 import type { UserGroup } from "../models/user";
 import type { IPlayerPayment } from "../services/api/DTO/cashbox";
@@ -75,7 +72,7 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
             paymentSystems.value,
             userStatuses.getUserGroups,
             PAYMENT_HIDE_SOFORT,
-            GROUP_HIDE_SOFORT,
+            getUnityConfig("cashbox").hideSofortGroupId,
         );
     });
 
@@ -84,7 +81,7 @@ export const useCashboxStore = defineStore("cashboxStore", () => {
             payoutSystems.value,
             userStatuses.getUserGroups,
             PAYMENT_HIDE_SOFORT,
-            GROUP_HIDE_SOFORT,
+            getUnityConfig("cashbox").hideSofortGroupId,
         );
     });
 

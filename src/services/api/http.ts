@@ -1,7 +1,6 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import { COOKIE_BY_LOCALE } from "@theme/configs/constsLocales";
 
 import { log } from "../../controllers/Logger";
+import { getUnityConfig } from "../../core/registry";
 import { isServer } from "../../helpers/ssrHelpers";
 import {
     type CloudflareChallengeContext,
@@ -320,7 +319,7 @@ export function http({ headers, locale }: IHttpParams = {}): HttpClient {
     };
 
     if (isServer && locale) {
-        clientHeaders.Cookie = `locale=${ COOKIE_BY_LOCALE[locale] };`;
+        clientHeaders.Cookie = `locale=${ getUnityConfig("locales").cookieByLocale[locale] };`;
     }
 
     const client = new HttpClient({

@@ -23,12 +23,12 @@ import {
     loadGameBySlugReq,
     loadGameLaunchOptionsReq,
     loadGamesByIdsReq,
-    loadGamesCategories,
+    loadGamesCategoriesReq,
     loadGamesCategoryReq,
     loadGamesDataByFilter,
-    loadGamesJackpots,
+    loadGamesJackpotsReq,
     loadGamesProvidersReq,
-    loadLastGames,
+    loadLastGamesReq,
     loadPlayaRecommendationsReq,
     loadRandomGame,
 } from "../../../../src/services/api/requests/games";
@@ -48,9 +48,9 @@ describe("games GET requests", () => {
     });
 
     it.each([
-        { name: "jackpots", run: loadGamesJackpots, url: "/api/games/jackpots", data: { USD: { provider: 100 } }, fallback: {}, errorLabel: "LOAD_GAMES_JACKPOTS_ERROR" },
-        { name: "played games", run: loadLastGames, url: "/api/player/played_games", data: [{ identifier: "game", last_activity_at: null }], fallback: [], errorLabel: "LOAD_LAST_GAMES_ERROR" },
-        { name: "game categories", run: loadGamesCategories, url: "/api/games/collections", data: [{ id: "slots", title: "Slots", games_count: 2 }], fallback: [], errorLabel: "LOAD_GAMES_CATEGORIES_ERROR" },
+        { name: "jackpots", run: loadGamesJackpotsReq, url: "/api/games/jackpots", data: { USD: { provider: 100 } }, fallback: {}, errorLabel: "LOAD_GAMES_JACKPOTS_ERROR" },
+        { name: "played games", run: loadLastGamesReq, url: "/api/player/played_games", data: [{ identifier: "game", last_activity_at: null }], fallback: [], errorLabel: "LOAD_LAST_GAMES_ERROR" },
+        { name: "game categories", run: loadGamesCategoriesReq, url: "/api/games/collections", data: [{ id: "slots", title: "Slots", games_count: 2 }], fallback: [], errorLabel: "LOAD_GAMES_CATEGORIES_ERROR" },
     ])("returns $name data and handles request failures", async ({ run, url, data, fallback, errorLabel }) => {
         getMock.mockResolvedValueOnce({ data });
 

@@ -2,9 +2,12 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { DEFAULT_QUEST_SIZE } from "../../src/consts/quest";
+import { setUnityConfig } from "../../src/core/registry";
 import { promoFilterAndSettings } from "../../src/helpers/promoHelpers";
 import { questSizeById } from "../../src/helpers/questHelpers";
 import { useQuestStore } from "../../src/store/quest/questStore";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const mockLevels = {
     1: {
@@ -36,10 +39,6 @@ const mockLevels = {
     },
 };
 
-vi.mock("@config/quest", () => ({
-    default: vi.fn(() => ({ mockLevels })),
-    DEFAULT_QUEST_SIZE: "default",
-}));
 
 vi.mock("../../src/helpers/promoHelpers", () => ({
     promoFilterAndSettings: vi.fn((items) => items),
@@ -57,6 +56,7 @@ describe("questStore", () => {
     let store = useQuestStore();
 
     beforeEach(() => {
+        setUnityConfig(createTestUnityConfig({ quest: { getQuestConfig: () => ({ mockLevels }) } }));
         setActivePinia(createPinia());
         store = useQuestStore();
     });
@@ -83,7 +83,7 @@ describe("questStore", () => {
             { id: 10, frontend_identifier: "quest--size--slug", group_ids: [], currency: "USD" },
         ]);
 
-        expect(store.getQuestsList[0].questSize).toBe("default");
+        expect(store.getQuestsList[0].questSize).toBe(DEFAULT_QUEST_SIZE);
     });
 
     it("setCurrentQuestFromList should set questData by slug", () => {

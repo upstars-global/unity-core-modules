@@ -1,6 +1,4 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/categoryesGames' or its corresponding type declarations.
-import { SlugCategoriesGames } from "@theme/configs/categoryesGames";
-import { storeToRefs } from "pinia";
+import { getActivePinia, storeToRefs } from "pinia";
 import { UnwrapRef } from "vue";
 
 import { log } from "../controllers/Logger";
@@ -14,9 +12,9 @@ import {
     isLoaded,
 } from "../helpers/gameHelpers";
 import { isExistData } from "../helpers/isExistData";
+import { SlugCategoriesGames } from "../models/enums/gamesConsts";
 import { ICollectionItem, IGame, IGamesProvider, IRecentGames } from "../models/game";
 import { useConfigStore } from "../store/configStore";
-import { useGameCurrent } from "../store/games/gameCurrent";
 import { useGamesCategory } from "../store/games/gamesCategory";
 import { useGamesFavorite } from "../store/games/gamesFavorite";
 import { useGamesProviders } from "../store/games/gamesProviders";
@@ -34,16 +32,16 @@ import {
     loadGameBySeoTitleReq,
     loadGameBySlugReq,
     loadGameLaunchOptionsReq,
-    loadGamesCategories as loadGamesCategoriesReq,
+    loadGamesCategoriesReq,
     loadGamesCategoryReq,
     loadGamesDataByFilter,
-    loadGamesJackpots as loadGamesJackpotsReq,
+    loadGamesJackpotsReq,
     loadGamesProvidersReq,
-    loadLastGames as loadLastGamesReq,
+    loadLastGamesReq,
     loadRandomGame,
 } from "./api/requests/games";
 
-export function getMenuCategoriesBySlug(slug: string): SlugCategoriesGames[] {
+export function getMenuCategoriesBySlug(slug: string): string[] {
     const jackpotsStore = useJackpots();
     const gamesStore = useGamesCommon();
 
@@ -305,10 +303,18 @@ export async function deleteGameFromFavorites(idGame: number) {
     trackSmarticoAction("GAME_REMOVED_FROM_FAVORITES", { game_id: idGame });
 }
 
+/** The current game store is needed only on the game page, so it is imported on demand. */
+async function loadGameCurrentStore() {
+    const pinia = getActivePinia();
+    const { useGameCurrent } = await import("../store/games/gameCurrent");
+
+    return useGameCurrent(pinia);
+}
+
 // @ts-expect-error -- TS2366: Function lacks ending return statement and return type does not include 'undefined'.
 export async function loadGameBySeoTitle(seoTitle: string, producer: string, restrict: boolean = false): Promise<IGame> {
     const { setGameToCache, getGameFromCache } = useGamesCommon();
-    const { setToCurrentGame } = useGameCurrent();
+    const { setToCurrentGame } = await loadGameCurrentStore();
     const gameFromCache = getGameFromCache({ seoTitle, producer });
 
     if (gameFromCache) {
@@ -332,7 +338,7 @@ export async function loadGameBySeoTitle(seoTitle: string, producer: string, res
 
 export async function loadGameBySlug(slug: string) {
     const { setGameToCache, getGameFromCache } = useGamesCommon();
-    const { setToCurrentGame } = useGameCurrent();
+    const { setToCurrentGame } = await loadGameCurrentStore();
     const gameInCache = getGameFromCache({ identifier: slug });
 
     if (gameInCache) {

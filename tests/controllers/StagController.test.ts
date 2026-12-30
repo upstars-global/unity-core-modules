@@ -1,15 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@theme/configs/stagConsts", async () => {
-    const actual = await vi.importActual<typeof import("../mocks/theme/configs/stagConsts")>("../mocks/theme/configs/stagConsts");
-
-    return {
-        ...actual,
-        STAG_PARTNER_COOKIE: "partner-stag",
-        AFFB_ID_COOKIE: "affb_id",
-        AFFB_ID_NEW_PARTNERS: 222,
-    };
-});
 
 vi.mock("../../src/helpers/ssrHelpers", () => ({
     isServer: false,
@@ -41,8 +31,16 @@ import { DEFAULT_STAGS_COUNTRY_REFER, REFERRER } from "@theme/configs/stagConsts
 
 import { CookieController } from "../../src/controllers/CookieController";
 import { StagController } from "../../src/controllers/StagController";
+import { setUnityConfig } from "../../src/core/registry";
 import { getAIReferrer, getDocumentReferrer } from "../../src/helpers/referrerHelper";
 import { COUNTRIES } from "../mocks/theme/configs/constsLocales";
+import { createTestUnityConfig } from "../mocks/unityConfig";
+
+beforeEach(() => {
+    const config = createTestUnityConfig();
+
+    setUnityConfig({ ...config, stag: { ...config.stag, affbIdCookie: "affb_id", affbIdNewPartners: "222" } });
+});
 
 describe("StagController.getStagByReferrerName function", () => {
     beforeEach(() => {
@@ -280,9 +278,9 @@ describe("StagController.init affb_id", () => {
     });
 
     it.each([
-        [ "", 111 ],
-        [ "https://www.thailand-travel.com/", 111 ],
-        [ "https://www.google.com/search?q=test", 222 ],
+        [ "", "111" ],
+        [ "https://www.thailand-travel.com/", "111" ],
+        [ "https://www.google.com/search?q=test", "222" ],
     ])("should set affb_id for referrer '%s' without throwing", (referrer, affbId) => {
         vi.mocked(getAIReferrer).mockReturnValue(undefined);
         vi.mocked(getDocumentReferrer).mockReturnValue(referrer);
@@ -299,7 +297,7 @@ describe("StagController.init affb_id", () => {
 
         StagController.init();
 
-        expect(setSpy).toHaveBeenCalledWith("affb_id", 222, { expires: 30 * 86400, path: "/" });
+        expect(setSpy).toHaveBeenCalledWith("affb_id", "222", { expires: 30 * 86400, path: "/" });
     });
 });
 

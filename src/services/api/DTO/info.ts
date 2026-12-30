@@ -1,5 +1,4 @@
-// @ts-expect-error -- TS2614: Module '"./cashbox"' has no exported member 'Currencies'. Did you mean to use 'import Currencies from "./cashbox"' instead?
-import { Currencies } from "./cashbox";
+import type { Currencies } from "../../../models/enums/currencies";
 import { UserAccountLicense } from "./playerDTO";
 
 export interface ICountries {

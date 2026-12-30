@@ -1,14 +1,13 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/stagConsts' or its corresponding type declarations.
-import { WELCOME_PACK_STAG_ID } from "@theme/configs/stagConsts";
 import { storeToRefs } from "pinia";
 import { computed, watchEffect } from "vue";
 
+import { getUnityConfig } from "../core/registry";
 import { wait } from "../helpers/functionsHelper";
 import { useUserInfo } from "../store/user/userInfo";
 import { useUserStatuses } from "../store/user/userStatuses";
 import { StagController } from "./StagController";
 
-type StagIdWelcomePack = keyof typeof WELCOME_PACK_STAG_ID;
+type StagIdWelcomePack = string | number;
 
 export type IWaitingShowWelcomePack = Promise<StagIdWelcomePack | null>;
 
@@ -17,15 +16,17 @@ export const useWelcomePack = () => {
 
     const nameForWelcomePackByUserStatus = computed<StagIdWelcomePack | null>(() => {
         const { getUserStatuses } = useUserStatuses();
+        const { welcomePackStagIds } = getUnityConfig("stag");
         return getUserStatuses.find(({ name }) => {
-            return WELCOME_PACK_STAG_ID[name];
+            return welcomePackStagIds[name];
         })?.name || null;
     });
 
     const nameForWelcomePackByStagId = computed<StagIdWelcomePack | null>(() => {
         const stagInfo = StagController.getStagInfo();
+        const { welcomePackStagIds } = getUnityConfig("stag");
 
-        return (stagInfo?.stagId && WELCOME_PACK_STAG_ID[stagInfo.stagId]) ? stagInfo?.stagId : null;
+        return (stagInfo?.stagId && welcomePackStagIds[stagInfo.stagId]) ? stagInfo?.stagId : null;
     });
 
     const showWelcomePack = computed<StagIdWelcomePack | null>(() => {

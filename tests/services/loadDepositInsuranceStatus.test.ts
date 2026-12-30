@@ -1,10 +1,12 @@
-import { IRON_STATUS } from "@config/user-statuses";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
 import type { IDepositInsuranceStatus } from "../../src/models/user";
 import { useGiftsStore } from "../../src/store/gifts";
+import { createTestUnityConfig } from "../mocks/unityConfig";
+
+const IRON_STATUS = String(createTestUnityConfig().userStatuses.ironStatus);
 
 const getIsLogged = ref(true);
 const getUserCurrency = ref("EUR");
@@ -58,6 +60,8 @@ function minimalDepositInsuranceStatus(): IDepositInsuranceStatus {
 describe("loadDepositInsuranceStatus", () => {
     beforeEach(async () => {
         vi.resetModules();
+        const { setUnityConfig } = await import("../../src/core/registry");
+        setUnityConfig(createTestUnityConfig());
         setActivePinia(createPinia());
         getIsLogged.value = true;
         isVip.value = true;

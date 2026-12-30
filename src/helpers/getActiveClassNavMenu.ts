@@ -1,6 +1,6 @@
-// @ts-expect-error -- TS2307: Cannot find module '@router/routeNames' or its corresponding type declarations.
-import { routeNames } from "@router/routeNames";
 import { useRoute } from "vue-router";
+
+import { ROUTE_NAMES } from "../consts/routeNames";
 
 export interface IBadge {
     background: string;
@@ -35,28 +35,24 @@ export const useGetActiveClass = () => {
         }
         item.routeName = item.routeName || null;
 
-        if (item.routeName === routeNames.main) {
+        if (item.routeName === ROUTE_NAMES.main) {
             active = $route.fullPath === "/" ||
                 $route.fullPath.startsWith("/categories") ||
                 $route.fullPath.startsWith("/games");
         }
 
-        if (item.routeName === routeNames.categoryPokiesAll) {
+        if (item.routeName === ROUTE_NAMES.categoryPokiesAll) {
             active = $route.fullPath.startsWith("/pokies");
         }
 
-        if (item.routeName === routeNames.categoryLiveAll) {
+        if (item.routeName === ROUTE_NAMES.categoryLiveAll) {
             active = $route.fullPath.startsWith("/live");
-        }
-        if (item.routeName === routeNames.categorySlotsAll) {
-            active = $route.fullPath.startsWith("/slots");
         }
 
         if (
-            item.routeName === routeNames.arena ||
-            item.routeName === routeNames.action ||
-            item.routeName === routeNames.tournaments ||
-            item.routeName === routeNames.quests
+            item.routeName === ROUTE_NAMES.arena ||
+            item.routeName === ROUTE_NAMES.action ||
+            item.routeName === ROUTE_NAMES.tournaments
         ) {
             const currentRoute = $route.fullPath;
             active = (currentRoute.startsWith("/arena") ||

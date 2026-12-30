@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useUserTermsAcceptingPopup } from "../../src/controllers/userTermsAcceptingPopup";
+import { setUnityAdapters } from "../../src/core/registry";
 import { updateAuthDetailsProviders } from "../../src/services/user";
 import { useMultilangStore } from "../../src/store/multilang";
 import { useUIStore } from "../../src/store/ui";
@@ -111,5 +112,20 @@ describe("useUserTermsAcceptingPopup", () => {
                 country: "US",
             },
         });
+    });
+
+    it("loads the support popup through the supportPopup adapter", async () => {
+        const SupportPopup = { name: "SupportPopup" };
+        setUnityAdapters({ supportPopup: () => SupportPopup });
+        const userInfoStore = useUserInfo();
+        const uiStore = useUIStore();
+        const setShowModalSpy = vi.spyOn(uiStore, "setShowModal");
+
+        userInfoStore.updateUserInfo({ auth_fields_missed: [ "terms_acceptance" ] });
+        useUserTermsAcceptingPopup().runShowingTermsPopup();
+
+        const { component } = setShowModalSpy.mock.calls[0][0] as { component: { __asyncLoader: () => Promise<unknown> } };
+
+        await expect(component.__asyncLoader()).resolves.toBe(SupportPopup);
     });
 });

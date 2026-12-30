@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setUnityConfig } from "../../src/core/registry";
+import { createTestUnityConfig } from "../mocks/unityConfig";
+
 const loadLocalesReqMock = vi.fn();
 const updateLocalesReqMock = vi.fn();
 const getUrlSearchParamsMock = vi.fn();
@@ -48,20 +51,11 @@ vi.mock("../../src/store/multilang", () => ({
     })),
 }));
 
-const configStoreState = {
-    $defaultProjectConfig: {
-        referralStag: "224448_69d4c6b3e69e08fffd0bb573",
-    },
-};
-
-vi.mock("../../src/store/configStore", () => ({
-    useConfigStore: vi.fn(() => configStoreState),
-}));
 
 describe("localization service referral stag handling", () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        configStoreState.$defaultProjectConfig.referralStag = "224448_69d4c6b3e69e08fffd0bb573";
+        setUnityConfig(createTestUnityConfig({ referralStag: "224448_69d4c6b3e69e08fffd0bb573" }));
 
         getUrlSearchParamsMock.mockReturnValue(new URLSearchParams());
         getAffbIdMock.mockReturnValue(undefined);
@@ -82,7 +76,7 @@ describe("localization service referral stag handling", () => {
         await loadLocales();
 
         expect(setStagMock).toHaveBeenCalledWith("224448_69d4c6b3e69e08fffd0bb573");
-        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&partner-stag=224448_69d4c6b3e69e08fffd0bb573");
+        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&stag=224448_69d4c6b3e69e08fffd0bb573");
     });
 
     it("keeps existing stag when hold cookie exists", async () => {
@@ -95,7 +89,7 @@ describe("localization service referral stag handling", () => {
         await loadLocales();
 
         expect(setStagMock).not.toHaveBeenCalled();
-        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&partner-stag=existing_stag");
+        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&stag=existing_stag");
     });
 
     it("replaces existing stag when hold cookie is missing", async () => {
@@ -110,11 +104,11 @@ describe("localization service referral stag handling", () => {
         await loadLocales();
 
         expect(setStagMock).toHaveBeenCalledWith("224448_69d4c6b3e69e08fffd0bb573");
-        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&partner-stag=224448_69d4c6b3e69e08fffd0bb573");
+        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&stag=224448_69d4c6b3e69e08fffd0bb573");
     });
 
     it("does not set referral stag when project config has no referralStag", async () => {
-        configStoreState.$defaultProjectConfig.referralStag = undefined;
+        setUnityConfig(createTestUnityConfig({ referralStag: undefined }));
         getUrlSearchParamsMock.mockReturnValue(new URLSearchParams("ref_code=ref123"));
         getStagMock.mockReturnValue("old_stag");
         getStagHoldMock.mockReturnValue(undefined);
@@ -124,7 +118,7 @@ describe("localization service referral stag handling", () => {
         await loadLocales();
 
         expect(setStagMock).not.toHaveBeenCalled();
-        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&partner-stag=old_stag");
+        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&stag=old_stag");
     });
 
     it("includes affb_id together with actual stag", async () => {
@@ -137,7 +131,7 @@ describe("localization service referral stag handling", () => {
 
         await loadLocales();
 
-        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&affb_id=777&partner-stag=existing_stag");
+        expect(loadLocalesReqMock).toHaveBeenCalledWith("ref_code=ref123&affb_id=777&stag=existing_stag");
     });
 
     it("redirects to the locale configured for the current hostname", async () => {

@@ -1,33 +1,22 @@
 import { VIP_CLUB_IDS } from "@config/vip-clubs";
-import { getUserIsDiamond, getUserVipGroup } from "@helpers/user";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { setUnityConfig } from "../../src/core/registry";
 import type { IUserStatus } from "../../src/models/user";
 import { useLevelsStore } from "../../src/store/levels/levelsStore";
 import { useUserInfo } from "../../src/store/user/userInfo";
 import { useUserStatuses } from "../../src/store/user/userStatuses";
+import { createTestUnityConfig } from "../mocks/unityConfig";
 
 const ALL_LEVELS = [ 10, 20, 30 ];
-const ID_GROUP_FOR_MULTI_ACC = 77;
 const TEST_GROUP_ID = 11;
 
 const mockUserInfo = ref<{ statuses: IUserStatus[] }>({
     statuses: [],
 });
 const mockGetLevelsById = vi.fn();
-
-vi.mock("@config/user-statuses", () => ({
-    ALL_LEVELS: [ 10, 20, 30 ],
-    ID_GROUP_FOR_MULTI_ACC: 77,
-    TEST_GROUP_ID: 11,
-}));
-
-vi.mock("@helpers/user", () => ({
-    getUserVipGroup: vi.fn(),
-    getUserIsDiamond: vi.fn(),
-}));
 
 vi.mock("../../src/store/levels/levelsStore", () => ({
     useLevelsStore: vi.fn(),
@@ -38,16 +27,22 @@ vi.mock("../../src/store/user/userInfo", () => ({
 }));
 
 describe("useUserStatuses", () => {
-    const mockedGetUserVipGroup = vi.mocked(getUserVipGroup);
-    const mockedGetUserIsDiamond = vi.mocked(getUserIsDiamond);
-
     beforeEach(() => {
+        const config = createTestUnityConfig();
+        setUnityConfig({
+            ...config,
+            userStatuses: {
+                ...config.userStatuses,
+                allLevels: ALL_LEVELS,
+                testGroupId: TEST_GROUP_ID,
+                vipGroups: [ VIP_CLUB_IDS.GOLD, VIP_CLUB_IDS.DIAMOND ],
+                diamondGroup: VIP_CLUB_IDS.DIAMOND,
+            },
+        });
         setActivePinia(createPinia());
         vi.clearAllMocks();
         mockUserInfo.value = { statuses: [] };
         mockGetLevelsById.mockReset();
-        mockedGetUserVipGroup.mockReset();
-        mockedGetUserIsDiamond.mockReset();
 
         vi.mocked(useUserInfo).mockReturnValue({ getUserInfo: mockUserInfo });
         vi.mocked(useLevelsStore).mockReturnValue({ getLevelsById: mockGetLevelsById });
@@ -113,20 +108,15 @@ describe("useUserStatuses", () => {
         expect(mockGetLevelsById).toHaveBeenCalledWith(levelStatus.id);
     });
 
-    it("derives vip data using helper functions", () => {
+    it("derives vip data from the configured vip groups", () => {
         const vipGroup = VIP_CLUB_IDS.GOLD;
         mockUserInfo.value = {
             statuses: [ { id: vipGroup, name: "Gold" } ],
         };
-        mockedGetUserVipGroup.mockReturnValue(vipGroup);
-        mockedGetUserIsDiamond.mockImplementation((group) => {
-            return group === VIP_CLUB_IDS.DIAMOND;
-        });
 
         const store = useUserStatuses();
 
         expect(store.userVipGroup).toBe(vipGroup);
-        expect(mockedGetUserVipGroup).toHaveBeenCalledWith([ vipGroup ]);
         expect(store.isVip).toBe(true);
         expect(store.userVipStatus).toBe("Gold");
         expect(store.isDiamond).toBe(false);
@@ -134,8 +124,19 @@ describe("useUserStatuses", () => {
         mockUserInfo.value = {
             statuses: [ { id: VIP_CLUB_IDS.DIAMOND, name: "Diamond" } ],
         };
-        mockedGetUserVipGroup.mockReturnValue(VIP_CLUB_IDS.DIAMOND);
         expect(store.isDiamond).toBe(true);
+    });
+
+    it("is not vip without a configured vip group", () => {
+        mockUserInfo.value = {
+            statuses: [ { id: VIP_CLUB_IDS.SILVER, name: "Silver" } ],
+        };
+
+        const store = useUserStatuses();
+
+        expect(store.userVipGroup).toBeUndefined();
+        expect(store.isVip).toBe(false);
+        expect(store.isDiamond).toBe(false);
     });
 
     it("finds user level id from available levels", () => {

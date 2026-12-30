@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { LIMIT_TYPE_COOLING_OFF } from "../../src/consts/limits";
 import { Currencies } from "../../src/models/enums/currencies";
 import { type ICurrencies } from "../../src/services/api/DTO/info";
 import { type ILimitAccount, type IUserLimit } from "../../src/services/api/DTO/userLimits";
@@ -117,7 +118,7 @@ describe("useUserLimits store", () => {
         userInfoStore.info.currency = Currencies.USD;
         const store = useUserLimits();
         store.setUserLimits([
-            createLimit({ type: "cooling_off" }),
+            createLimit({ type: LIMIT_TYPE_COOLING_OFF }),
             createLimit({
                 id: 20,
                 type: "withdrawal",

@@ -1,6 +1,4 @@
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsCookies' or its corresponding type declarations.
-import { REFERRER_COOKIE_NAME } from "@theme/configs/constsCookies";
-
+import { REFERRER_COOKIE_NAME } from "../consts/stag";
 import { CookieController } from "../controllers/CookieController";
 import { isServer } from "../helpers/ssrHelpers";
 

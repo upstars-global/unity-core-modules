@@ -1,16 +1,9 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/user-statuses' or its corresponding type declarations.
-import { IRON_STATUS } from "@config/user-statuses";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constantsFreshChat' or its corresponding type declarations.
-import { PROJECT } from "@theme/configs/constantsFreshChat";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/constsLocales' or its corresponding type declarations.
-import { AVAILABLE_LOCALES } from "@theme/configs/constsLocales";
-// @ts-expect-error -- TS2307: Cannot find module '@theme/configs/stateFieldConfig' or its corresponding type declarations.
-import { getStateByCounty } from "@theme/configs/stateFieldConfig";
-import { storeToRefs } from "pinia";
+import { getActivePinia, storeToRefs } from "pinia";
 
 import CoveryController from "../controllers/CoveryController";
 import { cioIdentifyUser } from "../controllers/CustomerIO";
 import { log } from "../controllers/Logger";
+import { getUnityConfig } from "../core/registry";
 import { isApiError } from "../helpers/apiErrors";
 import { EnumContextFields, EnumFormFields, type IPlayerFieldsInfo } from "../models/common";
 import { type IDataForUpdatePass, type IDepositInsuranceClaimResponse, type ITwoFactorAuthData } from "../models/user";
@@ -19,13 +12,8 @@ import { useCommon } from "../store/common";
 import { useConfigStore } from "../store/configStore";
 import { useGiftsStore } from "../store/gifts";
 import { useMultilangStore } from "../store/multilang";
-import { useUserDocuments } from "../store/user/userDocuments";
-import { userGamesHistory } from "../store/user/userGamesHistory";
 import { useUserInfo } from "../store/user/userInfo";
-import { useUserLimits } from "../store/user/userLimits";
-import { useUserSecurity } from "../store/user/userSecurity";
 import { useUserStatuses } from "../store/user/userStatuses";
-import { useUserVerificationSumsub } from "../store/user/userVerificationSumsub";
 import { type IUserLimit } from "./api/DTO/userLimits";
 import { isHttpError } from "./api/http";
 import { userAccessCheckReq } from "./api/requests/auth";
@@ -111,8 +99,26 @@ export async function loadBettingPlayerSettings() {
     }
 }
 
+/*
+ * Stores of profile pages are imported on demand, so the startup chunk does not carry them.
+ * The active pinia is taken before the import: after an `await` it may belong to another SSR request.
+ */
+async function loadSumsubStore() {
+    const pinia = getActivePinia();
+    const { useUserVerificationSumsub } = await import("../store/user/userVerificationSumsub");
+
+    return useUserVerificationSumsub(pinia);
+}
+
+async function loadSecurityStore() {
+    const pinia = getActivePinia();
+    const { useUserSecurity } = await import("../store/user/userSecurity");
+
+    return useUserSecurity(pinia);
+}
+
 export async function loadSumsubToken(levelName?: string): Promise<string> {
-    const { setAccessToken } = useUserVerificationSumsub();
+    const { setAccessToken } = await loadSumsubStore();
     const response = await getSumsubTokenReq(levelName);
 
     if (response?.access_token) {
@@ -123,8 +129,8 @@ export async function loadSumsubToken(levelName?: string): Promise<string> {
 }
 
 export async function loadSumsubVerificationStatus(): Promise<void> {
-    const sumsubStore = useUserVerificationSumsub();
     const userInfoStore = useUserInfo();
+    const sumsubStore = await loadSumsubStore();
     const { getUserInfo } = storeToRefs(userInfoStore);
 
     const userId = getUserInfo.value.id;
@@ -152,7 +158,9 @@ export async function loadSumsubVerificationStatus(): Promise<void> {
 
 
 export async function loadUserDocs({ reload = false } = {}) {
-    const userDocumentsStore = useUserDocuments();
+    const pinia = getActivePinia();
+    const { useUserDocuments } = await import("../store/user/userDocuments");
+    const userDocumentsStore = useUserDocuments(pinia);
     const { documents } = storeToRefs(userDocumentsStore);
 
     try {
@@ -194,8 +202,11 @@ export async function deleteUserDoc(id: string): Promise<void> {
 }
 
 export async function loadUserGameHistory() {
+    const pinia = getActivePinia();
+
     try {
-        const userGamesHistoryStore = userGamesHistory();
+        const { userGamesHistory } = await import("../store/user/userGamesHistory");
+        const userGamesHistoryStore = userGamesHistory(pinia);
 
         const data = await loadUserGameHistoryReq();
 
@@ -258,7 +269,7 @@ export async function activateBettingCoupon(code: string) {
 
 export async function loadUserActiveSessions(): Promise<void> {
     try {
-        const { setUserActiveSessions } = useUserSecurity();
+        const { setUserActiveSessions } = await loadSecurityStore();
         const data = await loadUserActiveSessionsReq();
 
         setUserActiveSessions(data);
@@ -268,9 +279,11 @@ export async function loadUserActiveSessions(): Promise<void> {
 }
 
 export async function closeUserSessionById(sessionId: number): Promise<void> {
+    const securityStorePending = loadSecurityStore();
+
     try {
         await closeUserSessionByIdReq(sessionId);
-        const userSecurityStore = useUserSecurity();
+        const userSecurityStore = await securityStorePending;
         const { userActiveSessions } = storeToRefs(userSecurityStore);
 
         const activeSessions = userActiveSessions.value
@@ -300,7 +313,7 @@ export async function updateUserPassword(
 
 export async function loadTwoFactor(): Promise<ITwoFactorAuthData | null> {
     try {
-        const { setTwoFactorData } = useUserSecurity();
+        const { setTwoFactorData } = await loadSecurityStore();
         const { data, status } = await loadTwoFactorReq();
         if (status === 204) {
             return null;
@@ -315,7 +328,7 @@ export async function loadTwoFactor(): Promise<ITwoFactorAuthData | null> {
 }
 
 export async function activateTwoFactor(code: string): Promise<ITwoFactorAuthData> {
-    const userSecurityStore = useUserSecurity();
+    const userSecurityStore = await loadSecurityStore();
     const { twoFactorData } = storeToRefs(userSecurityStore);
 
     try {
@@ -531,7 +544,7 @@ export async function checkUserState() {
     const userPostCode = getUserInfo.value.postal_code;
 
     if (stateFieldConfig && !userState && userPostCode) {
-        const stateForEdit = getStateByCounty(getUserInfo.value.country as string, userPostCode);
+        const stateForEdit = getUnityConfig("user").getStateByCountry(getUserInfo.value.country as string, userPostCode);
 
         if (stateForEdit) {
             await sendUserData({
@@ -565,7 +578,7 @@ export async function loadUserProfile({ reload = false, route }: { reload?: bool
 
             const responseLang = response.data.language;
 
-            if (responseLang !== multilang.getUserLocale && AVAILABLE_LOCALES[responseLang] && response.data.id) {
+            if (responseLang !== multilang.getUserLocale && getUnityConfig("locales").availableLocales[responseLang] && response.data.id) {
                 // @ts-expect-error -- TS2353: Object literal may only specify known properties, and 'route' does not exist in type '{ lang: string; }'.
                 updateLocale({ lang: responseLang, route });
             }
@@ -583,7 +596,7 @@ export async function loadUserProfile({ reload = false, route }: { reload?: bool
             bus.$emit("user.login", response.data);
             cioIdentifyUser(response.data);
 
-            loadFreshChatRestoreId(PROJECT);
+            loadFreshChatRestoreId(getUnityConfig("app").project);
             loadPlayerFieldsInfo({ reload: true }).then(checkUserState);
         }
 
@@ -657,7 +670,9 @@ export async function loadUserManager() {
 }
 
 export async function loadUserLimits() {
-    const userLimitsStore = useUserLimits();
+    const pinia = getActivePinia();
+    const { useUserLimits } = await import("../store/user/userLimits");
+    const userLimitsStore = useUserLimits(pinia);
 
     try {
         const data = await loadUserLimitsReq();
@@ -803,7 +818,7 @@ export async function loadDepositInsuranceStatus(): Promise<void> {
         }
 
         const eligibleForDepositInsurance =
-            Boolean(isVip.value) && userVipGroup.value !== IRON_STATUS;
+            Boolean(isVip.value) && userVipGroup.value !== getUnityConfig("userStatuses").ironStatus;
 
         if (!eligibleForDepositInsurance) {
             giftsStore.setDepositInsuranceGift(undefined);

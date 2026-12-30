@@ -1,7 +1,7 @@
-import dayjs from "dayjs";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 
+import { dayjs } from "../helpers/dayjs";
 import { EnumLootboxState, Mode } from "../models/enums/lootboxes";
 import { type LootboxMap, ModeLootbox, RocketLootboxSkin } from "../models/lootboxes";
 import type { ILootbox, ILootboxItemConfig } from "../services/api/DTO/lootboxes";

@@ -2,12 +2,14 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
+import { setUnityConfig } from "../../../src/core/registry";
 import { IGameItemFilter, processGameForNewAPI } from "../../../src/helpers/gameHelpers";
 import type { ICollectionItem, IGamesProvider } from "../../../src/models/game";
 import { IEnabledGames } from "../../../src/models/game";
 import { http } from "../../../src/services/api/http";
 import { loadData, loadGamesProviders } from "../../../src/services/games";
 import { useGamesProviders } from "../../../src/store/games/gamesProviders";
+import { createTestUnityConfig } from "../../mocks/unityConfig";
 
 vi.mock("../../../src/services/api/http");
 vi.mock("../../../src/controllers/Logger", () => ({
@@ -46,11 +48,6 @@ vi.mock("../../../src/store/root", () => ({
 vi.mock("../../../src/store/configStore", () => ({
     useConfigStore: () => ({
         gamesPageLimit: ref(20),
-        $defaultProjectConfig: {
-            featureFlags: {
-                enableAllProviders: false,
-            },
-        },
     }),
 }));
 const mockGamesCategories = ref<IGamesProvider[]>([]);
@@ -61,13 +58,13 @@ vi.mock("../../../src/store/games/gamesStore", () => ({
         enabledGamesConfig: mockEnabledGamesConfig,
     }),
 }));
-vi.mock("@theme/configs/games", () => ({
-    SPECIAL_GAME_PROVIDER_NAME: "special_provider",
-}));
 
 describe("store/games/gamesProviders", () => {
     beforeEach(() => {
         setActivePinia(createPinia());
+        const config = createTestUnityConfig({ featureFlags: { enableAllProviders: false } });
+
+        setUnityConfig({ ...config, games: { ...config.games, specialProviderName: "special_provider" } });
         vi.clearAllMocks();
     });
 

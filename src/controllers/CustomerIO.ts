@@ -1,6 +1,4 @@
-// @ts-expect-error -- TS2307: Cannot find module '@config/customerIO' or its corresponding type declarations.
-import { ORGANIZATION_ID, PRODUCT_ID, YOUR_SITE_ID } from "@config/customerIO";
-
+import { getUnityConfig } from "../core/registry";
 import type { IUserInfo } from "../models/user";
 
 /* eslint-disable*/
@@ -23,9 +21,9 @@ function init() {
 
             t.async = true;
             t.id = "cio-tracker";
-            t.setAttribute("data-site-id", YOUR_SITE_ID);
+            t.setAttribute("data-site-id", getUnityConfig("customerIO").siteId);
             t.setAttribute("data-use-array-params", "true");
-            t.setAttribute("data-in-app-org-id", ORGANIZATION_ID);
+            t.setAttribute("data-in-app-org-id", getUnityConfig("customerIO").organizationId);
             t.setAttribute("data-use-in-app", "true");
             t.src = "https://assets.customer.io/assets/track.js";
 
@@ -41,7 +39,7 @@ function cioIdentify({ id: idUser, email, created_at: createdProfile, ...data }:
     const created_at = new Date(createdProfile).getTime() / 1000;
 
     _cio.identify({
-        id: `${ PRODUCT_ID }:${ idUser }`,
+        id: `${ getUnityConfig("customerIO").productId }:${ idUser }`,
         email,
         created_at,
         ...data,

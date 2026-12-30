@@ -1,12 +1,12 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
-export const useLivechatStore = defineStore("livechatStore", () => {
-    interface ChatMessage {
-        timestamp: number;
-        [key: string]: unknown;
-    }
+export interface ChatMessage {
+    timestamp: number;
+    [key: string]: unknown;
+}
 
+export const useLivechatStore = defineStore("livechatStore", () => {
     const openChat = ref(false);
     const messages = ref<ChatMessage[]>([]);
     const newMessagesCount = ref(0);

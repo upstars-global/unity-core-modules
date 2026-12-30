@@ -1,25 +1,9 @@
-import dayjs, { type ConfigType } from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
-import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
-import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
-import isToday from "dayjs/plugin/isToday";
-import quarterOfYear from "dayjs/plugin/quarterOfYear";
-import relativeTime from "dayjs/plugin/relativeTime";
-import utcPlugin from "dayjs/plugin/utc";
-import weekday from "dayjs/plugin/weekday";
+import type { ConfigType } from "dayjs";
 
 import { STATUS_PROMO } from "../models/enums/tournaments";
+import { dayjs } from "./dayjs";
 
 const CMS_DATE_FORMATS = [ "DD/MM/YYYY HH:mm", "DD/MM/YYYY" ];
-
-dayjs.extend(utcPlugin);
-dayjs.extend(weekday);
-dayjs.extend(relativeTime);
-dayjs.extend(isSameOrAfter);
-dayjs.extend(isSameOrBefore);
-dayjs.extend(quarterOfYear);
-dayjs.extend(isToday);
-dayjs.extend(customParseFormat);
 
 export function formatDate(date: ConfigType, format = "YYYY/MM/DD HH:mm") {
     return dayjs(date).format(format);

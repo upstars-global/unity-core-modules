@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 
 import { isServer } from "../helpers/ssrHelpers";
+import type { BeforeInstallPromptEvent } from "../models/browser";
 
 export const usePWA = defineStore("pwa", () => {
     const deferredPWAPrompt = ref<BeforeInstallPromptEvent | null>(null);

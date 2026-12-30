@@ -1,4 +1,4 @@
-import log from "../../../controllers/Logger";
+import { log } from "../../../controllers/Logger";
 import { IWinnerResponse } from "../../../models/winners";
 import { http } from "../http";
 

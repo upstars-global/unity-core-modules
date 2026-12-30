@@ -1,8 +1,7 @@
-// @ts-expect-error -- TS2307: Cannot find module '@modules/Limits/limitConstants' or its corresponding type declarations.
-import { LIMIT_TYPE_COOLING_OFF, LIMIT_TYPE_DEPOSIT } from "@modules/Limits/limitConstants";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
+import { LIMIT_TYPE_COOLING_OFF, LIMIT_TYPE_DEPOSIT } from "../../consts/limits";
 import { type Currencies } from "../../models/enums/currencies";
 import { type IUserLimit } from "../../services/api/DTO/userLimits";
 import { useCommon } from "../common";
