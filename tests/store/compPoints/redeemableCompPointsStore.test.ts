@@ -194,4 +194,29 @@ describe("useRedeemableCompPointsStore", () => {
         const store = useRedeemableCompPointsStore();
         expect(store.getMaxWin).toBe("");
     });
+     it("getMaxWin returns EUR fallback when user currency is CAD and maxWin missing CAD", () => {
+        userCurrency.value = Currencies.CAD;
+        currentStaticPage.value = {
+            slug: "rocket-mart",
+            meta: {
+                json: {
+                    maxWin: { [Currencies.EUR]: 500 },
+                },
+            },
+        };
+        const store = useRedeemableCompPointsStore();
+        expect(store.getMaxWin).toBe("500 EUR");
+    });
+ 
+    it("getMaxWin returns empty string when maxWin is missing entirely", () => {
+        userCurrency.value = Currencies.CAD;
+        currentStaticPage.value = {
+            slug: "rocket-mart",
+            meta: {
+                json: {},
+            },
+        };
+        const store = useRedeemableCompPointsStore();
+        expect(store.getMaxWin).toBe("");
+    });
 });
