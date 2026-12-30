@@ -1,3 +1,16 @@
+## [1.134.2](https://github.com/upstars-global/unity-core-modules/compare/v1.134.1...v1.134.2) (2026-12-30)
+
+### 🔧 Maintenance
+
+* UN-3588 subscribe insufficient_funds ([#438](https://github.com/upstars-global/unity-core-modules/issues/438))
+ ([74581b8](https://github.com/upstars-global/unity-core-modules/commit/74581b8a4454f0ea8e58db6f75f4609a944ceba0))
+
+
+
+    * chore: UN-3588 subscribe insufficient_funds
+
+    * chore: UN-3588 subscribe insufficient_funds
+
 ## [1.134.1](https://github.com/upstars-global/unity-core-modules/compare/v1.134.0...v1.134.1) (2026-12-23)
 
 ### 🐛 Bug Fixes
