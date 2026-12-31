@@ -392,12 +392,7 @@ export async function loadUserSettings() {
 
 // @ts-expect-error Parameter 'data' implicitly has an 'any' type.
 export async function restorePasswordRequest(payload) {
-    try {
-        return await restorePasswordRequestReq(payload);
-    } catch (err) {
-        // @ts-expect-error 'err' is of type 'unknown'.
-        throw err.response;
-    }
+    return await restorePasswordRequestReq(payload);
 }
 
 // @ts-expect-error Parameter 'data' implicitly has an 'any' type.
